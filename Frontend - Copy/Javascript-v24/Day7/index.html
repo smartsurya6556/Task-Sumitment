@@ -161,6 +161,9 @@
 
     </div>
 
+    <!-- Live Step-by-Step Code Reader Studio -->
+    <div id="liveCodeFlowMount"></div>
+
     <!-- Live Console Output Terminal -->
     <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl space-y-0">
       <div class="bg-slate-900/90 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
@@ -169,7 +172,7 @@
           <span class="text-xs font-mono font-bold text-slate-200">Live Console Output (Running: assets/js/script.js)</span>
         </div>
         <button onclick="runDay7Script()" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
-          Re-run Output
+          Re-Run
         </button>
       </div>
       <div id="terminal" class="p-5 font-mono text-xs text-emerald-400 leading-relaxed max-h-80 overflow-y-auto space-y-1 bg-[#090d16]">
@@ -285,5 +288,8 @@
 
     runDay7Script();
   </script>
+  <script src="../../../assets/js/code-flow-studio.js"></script>
+  <script src="../../../assets/js/js-traces.js"></script>
+  <script>if (window.CodeFlowStudio && window.JS_LIVE_TRACES && window.JS_LIVE_TRACES[7]) CodeFlowStudio.mount('#liveCodeFlowMount', window.JS_LIVE_TRACES[7]);</script>
 </body>
 </html>

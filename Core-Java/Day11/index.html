@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java — Day 11: Collection Framework Assignment | DevTask HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes cellPop {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .cell-pop { animation: cellPop 0.2s ease-out both; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #090d16; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .day11-line-active .day11-line-text,
+    .day11-line-active .day11-line-text * {
+      color: #4ade80 !important;
+      font-weight: 800 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="../../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>&larr; DevTask HUB</span>
+        </a>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          Java Tasks &bull; Day 11
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="./CollectionAssignment.java" download="CollectionAssignment.java" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .java</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <div class="space-y-2">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">Assignment 11</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Collection Framework Assignment <span class="text-slate-400 font-semibold text-lg sm:text-2xl">(5 Scenario Programs &bull; Min 5 Records Each)</span>
+      </h1>
+      <p class="text-sm text-slate-400 max-w-3xl">
+        Click any of the <span class="text-amber-300 font-semibold">5 Scenario Questions</span> below to inspect why the collection is chosen, visualize its live elements, and step through the Java code.
+      </p>
+    </div>
+
+    <!-- Clickable 5 Scenario Cards -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 font-mono">
+          Select a Scenario to Render Collection UI &amp; Trace Code
+        </h2>
+        <span class="text-xs font-mono text-slate-500">5 Scenarios (Min 5 Records Each)</span>
+      </div>
+      <div id="taskGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    </div>
+
+    <!-- LIVE SPLIT STUDIO: UI RENDER (LEFT) + BACKGROUND JAVA CODE (RIGHT) -->
+    <section id="liveStudio" class="rounded-2xl border border-amber-500/30 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Studio Top Bar -->
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="studioCategoryBadge" class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            ARRAYLIST
+          </span>
+          <h2 id="studioTitle" class="text-sm sm:text-base font-extrabold text-white">
+            1. Student Marks Management
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap ml-auto justify-end">
+          <button onclick="stepTrace(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Backward">&lsaquo; Step</button>
+          <button onclick="stepTrace(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Forward">Step &rsaquo;</button>
+          <button onclick="resetTraceToFull()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Reset / Show Full Render">Reset</button>
+          <select id="traceSpeedSel" onchange="updateTraceSpeed()" class="px-2 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none cursor-pointer">
+            <option value="850">Slow</option>
+            <option value="450" selected>Normal</option>
+            <option value="180">Fast</option>
+          </select>
+          <span class="hidden sm:inline-block w-px h-5 bg-slate-800 mx-0.5"></span>
+          <button onclick="selectPrevNext(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">&larr; Prev</button>
+          <button onclick="selectPrevNext(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">Next &rarr;</button>
+          <button onclick="copyActiveSnippet()" id="copySnippetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Copy Code
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE CODE READER FLOW BAR -->
+      <div class="px-5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-[11px] font-mono" id="traceStatusBar">
+          <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300" id="traceStepBadge">Full View</span>
+          <span class="text-slate-400 font-semibold" id="traceFlowText">Click Live Run, Step, or any code line</span>
+        </div>
+        <button onclick="togglePlayTrace()" id="playTraceBtn" class="ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg id="playTraceIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playTraceLabel">Live Run</span>
+        </button>
+      </div>
+
+      <!-- Studio Body: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+
+        <!-- LEFT: LIVE UI RENDERER -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-slate-900/60">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 font-mono">Live Collection &amp; Answer</span>
+            </div>
+            <div id="liveVarWatch" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <p id="studioDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+
+          <!-- Chosen Collection Answer Box -->
+          <div id="answerBanner" class="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200"></div>
+
+          <!-- Interactive Visual Render Box -->
+          <div class="rounded-xl bg-[#070b14] border border-slate-800/90 p-4 min-h-[160px] flex flex-col justify-center gap-3 overflow-x-auto custom-scroll">
+            <div id="uiVisualCanvas" class="w-full space-y-2.5"></div>
+          </div>
+
+          <!-- Exact Java Console Output -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Java Console Output (System.out)</span>
+              <span id="recordBadge" class="text-amber-300">5+ Records</span>
+            </div>
+            <pre id="studioConsolePre" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs leading-relaxed overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+
+        <!-- RIGHT: BACKGROUND JAVA SOURCE CODE -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-[#0a0f1d]">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 font-mono">Code Reader &amp; Background Java</span>
+            </div>
+            <span id="studioMethodTag" class="text-[11px] font-mono text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
+              method()
+            </span>
+          </div>
+
+          <!-- Logic Breakdown Pills -->
+          <div id="logicBreakdown" class="flex flex-wrap gap-2"></div>
+
+          <!-- Highlighted Java Method Code -->
+          <div class="rounded-xl bg-[#060911] border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2 bg-slate-950/80 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+              <span>CollectionAssignment.java &mdash; Click any line to jump</span>
+              <span class="text-slate-500">java.util.*</span>
+            </div>
+            <div id="studioCodeContainer" class="p-3 overflow-x-auto custom-scroll max-h-[390px]">
+              <div id="studioCodePre" class="text-xs font-mono leading-relaxed text-slate-200 space-y-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Workspace Tabs -->
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Tabs Header -->
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-950 border-b border-slate-800 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tabTerm" onclick="showTab('term')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer">
+            Terminal Output
+          </button>
+          <button id="tabCode" onclick="showTab('code')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+            Interactive Full Java Code
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="runConsole('selected')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+            Run Selected
+          </button>
+          <button onclick="runConsole('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Re-Run</span>
+          </button>
+          <button id="copyFullBtn" onclick="copyFullCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition hidden cursor-pointer">
+            Copy Full .java
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Terminal Output -->
+      <div id="contentTerm" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[260px] max-h-[520px] custom-scroll">
+        <pre id="outputPre" class="text-emerald-400 whitespace-pre"></pre>
+      </div>
+
+      <!-- Tab 2: Interactive Full Java Code -->
+      <div id="contentCode" class="hidden bg-[#0a0f1d]">
+        <div class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 text-xs text-amber-200 flex items-center justify-between flex-wrap gap-2">
+          <span>Click any scenario method block on the left to inspect its live collection UI on the right.</span>
+          <span class="font-mono text-[11px] text-amber-300">Code &rarr; UI Sync Active</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+          <div id="interactiveCodeList" class="lg:col-span-7 p-4 space-y-3 max-h-[560px] overflow-y-auto custom-scroll"></div>
+          <div class="lg:col-span-5 p-5 bg-slate-900/70 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-xs font-bold font-mono uppercase text-emerald-400">Live Collection Preview</span>
+              <span id="codeTabActiveTitle" class="text-xs font-bold text-white truncate max-w-[200px]"></span>
+            </div>
+            <div id="codeTabUiPreview" class="p-4 rounded-xl bg-[#070b14] border border-slate-800 min-h-[160px] flex flex-col justify-center gap-2 overflow-x-auto custom-scroll"></div>
+            <pre id="codeTabConsolePreview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Hub -->
+    <div class="pt-2 flex justify-between items-center text-xs text-slate-500">
+      <span>Core Java &bull; Java Tasks &bull; Day 11</span>
+      <a href="../../index.html" class="text-amber-400 hover:text-amber-300 transition">&larr; Back to Portal</a>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: EXACT 5 COLLECTION ASSIGNMENT SCENARIOS
+    // =========================================================================
+    const ITEMS = [
+      {
+        id: 'q1', num: '1', collection: 'ArrayList',
+        title: 'Student Marks (Duplicates + Index)',
+        methodName: 'studentMarksArrayList()',
+        answer: 'Use ArrayList<Integer>: allows duplicate marks, keeps insertion order, and supports O(1) index access via get(i).',
+        desc: 'Scenario: Store student marks, allow duplicate marks, and retrieve marks using an index.',
+        logic: ['new ArrayList<>()', 'Add 5 marks (85 appears twice)', 'marks.get(2) -> 85'],
+        consoleOut: 'Collection: ArrayList<Integer> (Allows duplicates + O(1) index access)\nAll Marks: [85, 92, 85, 78, 95]\nMark at index 2: 85',
+        code: `public static void studentMarksArrayList() {
+    ArrayList<Integer> marks = new ArrayList<>();
+    marks.add(85);
+    marks.add(92);
+    marks.add(85); // Duplicate mark allowed
+    marks.add(78);
+    marks.add(95);
+    System.out.println("All Marks: " + marks);
+    System.out.println("Mark at index 2: " + marks.get(2));
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 1, 1, 3, 3, 0],
+        steps: [
+          {
+            line: 2, nextLine: 3, block: 0,
+            note: 'Create empty ArrayList<Integer>',
+            vars: { size: 0 },
+            nodes: [], pills: [{ k: 'Structure', v: 'Resizable Indexed Array' }], console: []
+          },
+          {
+            line: 7, nextLine: 8, block: 1,
+            note: 'Add 5 marks (85 allowed twice at index 0 & 2)',
+            vars: { size: 5, duplicate85: 'allowed' },
+            nodes: [{ k: '[0]', v: '85' }, { k: '[1]', v: '92' }, { k: '[2]', v: '85', dup: true }, { k: '[3]', v: '78' }, { k: '[4]', v: '95' }],
+            pills: [{ k: 'Duplicates', v: 'Allowed', hi: true }], console: []
+          },
+          {
+            line: 9, nextLine: 9, block: 3,
+            note: 'Retrieve index 2 directly -> 85',
+            vars: { 'marks.get(2)': 85 },
+            nodes: [{ k: '[0]', v: '85' }, { k: '[1]', v: '92' }, { k: '[2]', v: '85', hi: true }, { k: '[3]', v: '78' }, { k: '[4]', v: '95' }],
+            pills: [{ k: 'get(2)', v: '85', hi: true }],
+            console: ['All Marks: [85, 92, 85, 78, 95]', 'Mark at index 2: 85']
+          }
+        ]
+      },
+      {
+        id: 'q2', num: '2', collection: 'LinkedList',
+        title: 'Music Player (Deque + Navigation)',
+        methodName: 'musicPlayerLinkedList()',
+        answer: 'Use LinkedList<String>: fast O(1) addFirst() / removeLast() and bidirectional navigation via ListIterator.',
+        desc: 'Scenario: Add songs at the beginning, remove songs from the end, and navigate forward/backward.',
+        logic: ['new LinkedList<>() (5 songs)', 'addFirst() & removeLast()', 'ListIterator next() / previous()'],
+        consoleOut: 'Collection: LinkedList<String> (O(1) addFirst/removeLast + ListIterator)\nRemoved from end: Song E\nNavigated: Intro Track -> Song A <- Song A\nPlaylist: [Intro Track, Song A, Song B, Song C, Song D]',
+        code: `public static void musicPlayerLinkedList() {
+    LinkedList<String> playlist = new LinkedList<>();
+    playlist.add("Song A"); playlist.add("Song B");
+    playlist.add("Song C"); playlist.add("Song D"); playlist.add("Song E");
+    playlist.addFirst("Intro Track");
+    String removed = playlist.removeLast();
+    ListIterator<String> nav = playlist.listIterator();
+    System.out.println("Removed: " + removed + " | First: " + nav.next());
+    System.out.println("Back: " + nav.previous() + " | Playlist: " + playlist);
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 2, 3, 3, 0],
+        steps: [
+          {
+            line: 4, nextLine: 5, block: 1,
+            note: 'Add 5 songs (Song A .. Song E) to LinkedList',
+            vars: { size: 5 },
+            nodes: [{ k: '0', v: 'Song A' }, { k: '1', v: 'Song B' }, { k: '2', v: 'Song C' }, { k: '3', v: 'Song D' }, { k: '4', v: 'Song E' }],
+            pills: [{ k: 'Records', v: 5 }], console: []
+          },
+          {
+            line: 6, nextLine: 7, block: 2,
+            note: 'addFirst("Intro Track") & removeLast() removes "Song E"',
+            vars: { addedFirst: 'Intro Track', removedLast: 'Song E' },
+            nodes: [{ k: 'HEAD', v: 'Intro Track', hi: true }, { k: '1', v: 'Song A' }, { k: '2', v: 'Song B' }, { k: '3', v: 'Song C' }, { k: 'TAIL', v: 'Song D' }, { k: 'DEL', v: 'Song E', skip: true }],
+            pills: [{ k: 'addFirst', v: 'Intro Track', hi: true }, { k: 'removeLast', v: 'Song E' }], console: []
+          },
+          {
+            line: 9, nextLine: 9, block: 3,
+            note: 'Navigate with ListIterator next() / previous()',
+            vars: { current: 'Intro Track' },
+            nodes: [{ k: 'HEAD', v: 'Intro Track', hi: true }, { k: '1', v: 'Song A' }, { k: '2', v: 'Song B' }, { k: '3', v: 'Song C' }, { k: 'TAIL', v: 'Song D' }],
+            pills: [{ k: 'Navigation', v: 'Bidirectional', hi: true }],
+            console: ['Removed: Song E | First: Intro Track', 'Back: Intro Track | Playlist: [Intro Track, Song A, Song B, Song C, Song D]']
+          }
+        ]
+      },
+      {
+        id: 'q3', num: '3', collection: 'Vector',
+        title: 'Multi-Thread Records (Synchronized)',
+        methodName: 'threadSafeVector()',
+        answer: 'Use Vector<String>: every method (add, get, remove) is synchronized, making it safe for multiple threads.',
+        desc: 'Scenario: Multiple threads accessing and modifying a student record collection safely.',
+        logic: ['new Vector<>() (Synchronized)', 'Add 5 student records', 'Thread-safe access'],
+        consoleOut: 'Collection: Vector<String> (Built-in synchronized methods for multi-threading)\nThread-Safe Records (5): [101: Arun, 102: Divya, 103: Karthik, 104: Surya, 105: Meena]',
+        code: `public static void threadSafeVector() {
+    Vector<String> records = new Vector<>();
+    records.add("101: Arun");
+    records.add("102: Divya");
+    records.add("103: Karthik");
+    records.add("104: Surya");
+    records.add("105: Meena");
+    System.out.println("Thread-Safe Records (" + records.size() + "): " + records);
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 1, 1, 3, 0],
+        steps: [
+          {
+            line: 2, nextLine: 3, block: 0,
+            note: 'Create synchronized Vector<String>',
+            vars: { synchronized: true, size: 0 },
+            nodes: [], pills: [{ k: 'Lock', v: 'synchronized methods', hi: true }], console: []
+          },
+          {
+            line: 7, nextLine: 8, block: 1,
+            note: 'Safely add 5 student records across threads',
+            vars: { size: 5, threadSafe: true },
+            nodes: [{ k: '0', v: '101: Arun', hi: true }, { k: '1', v: '102: Divya', hi: true }, { k: '2', v: '103: Karthik', hi: true }, { k: '3', v: '104: Surya', hi: true }, { k: '4', v: '105: Meena', hi: true }],
+            pills: [{ k: 'Records', v: '5 (Thread-Safe)', hi: true }], console: []
+          },
+          {
+            line: 8, nextLine: 8, block: 3,
+            note: 'Print synchronized Vector records',
+            vars: { size: 5 },
+            nodes: [{ k: '0', v: '101: Arun', hi: true }, { k: '1', v: '102: Divya', hi: true }, { k: '2', v: '103: Karthik', hi: true }, { k: '3', v: '104: Surya', hi: true }, { k: '4', v: '105: Meena', hi: true }],
+            pills: [{ k: 'Collection', v: 'Vector<String>', hi: true }],
+            console: ['Thread-Safe Records (5): [101: Arun, 102: Divya, 103: Karthik, 104: Surya, 105: Meena]']
+          }
+        ]
+      },
+      {
+        id: 'q4', num: '4', collection: 'HashSet',
+        title: 'Unique Email Registration',
+        methodName: 'uniqueEmailsHashSet()',
+        answer: 'Use HashSet<String>: implements Set, automatically rejects duplicate email addresses with O(1) lookup.',
+        desc: 'Scenario: A registration system must not allow duplicate email addresses.',
+        logic: ['new HashSet<>()', 'Add 5 unique emails', 'Duplicate add() returns false'],
+        consoleOut: "Collection: HashSet<String> (Rejects duplicates automatically)\nDuplicate 'surya@mail.com' added? false\nUnique Registered Emails (5): [arun@mail.com, divya@mail.com, surya@mail.com, meena@mail.com, kavin@mail.com]",
+        code: `public static void uniqueEmailsHashSet() {
+    HashSet<String> emails = new HashSet<>();
+    emails.add("arun@mail.com");
+    emails.add("divya@mail.com");
+    emails.add("surya@mail.com");
+    emails.add("meena@mail.com");
+    emails.add("kavin@mail.com");
+    boolean dupAdded = emails.add("surya@mail.com");
+    System.out.println("Duplicate added? " + dupAdded);
+    System.out.println("Unique Emails (" + emails.size() + "): " + emails);
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 1, 1, 2, 3, 3, 0],
+        steps: [
+          {
+            line: 7, nextLine: 8, block: 1,
+            note: 'Insert 5 unique emails into HashSet',
+            vars: { size: 5 },
+            nodes: [{ k: '1', v: 'arun@mail.com', hi: true }, { k: '2', v: 'divya@mail.com', hi: true }, { k: '3', v: 'surya@mail.com', hi: true }, { k: '4', v: 'meena@mail.com', hi: true }, { k: '5', v: 'kavin@mail.com', hi: true }],
+            pills: [{ k: 'Unique Size', v: 5 }], console: []
+          },
+          {
+            line: 8, nextLine: 9, block: 2,
+            note: 'Attempt duplicate "surya@mail.com" -> HashSet rejects it (returns false)',
+            vars: { dupAdded: false, size: 5 },
+            nodes: [{ k: '1', v: 'arun@mail.com', hi: true }, { k: '2', v: 'divya@mail.com', hi: true }, { k: '3', v: 'surya@mail.com', hi: true }, { k: '4', v: 'meena@mail.com', hi: true }, { k: '5', v: 'kavin@mail.com', hi: true }, { k: 'DUP', v: 'surya@mail.com', skip: true }],
+            pills: [{ k: 'dupAdded', v: 'false (Rejected)' }], console: []
+          },
+          {
+            line: 10, nextLine: 10, block: 3,
+            note: 'Size remains 5 unique emails',
+            vars: { dupAdded: false, size: 5 },
+            nodes: [{ k: '1', v: 'arun@mail.com', hi: true }, { k: '2', v: 'divya@mail.com', hi: true }, { k: '3', v: 'surya@mail.com', hi: true }, { k: '4', v: 'meena@mail.com', hi: true }, { k: '5', v: 'kavin@mail.com', hi: true }],
+            pills: [{ k: 'No Duplicates', v: 'Guaranteed', hi: true }],
+            console: ['Duplicate added? false', 'Unique Emails (5): [arun@mail.com, divya@mail.com, surya@mail.com, meena@mail.com, kavin@mail.com]']
+          }
+        ]
+      },
+      {
+        id: 'q5', num: '5', collection: 'Stack',
+        title: 'Text Editor Recent Operations (LIFO)',
+        methodName: 'textEditorStack()',
+        answer: 'Use Stack<String>: follows LIFO (Last-In, First-Out), retrieving the latest operation first via peek() / pop().',
+        desc: 'Scenario: Maintain recent editor operations and retrieve the latest operation first.',
+        logic: ['new Stack<>() (LIFO)', 'push() 5 operations', 'peek() / pop() gets latest'],
+        consoleOut: "Collection: Stack<String> (LIFO: latest operation retrieved first)\nLatest Operation (peek): Align Center\nUndo (pop): Align Center\nRemaining Operations: [Type 'Hello', Bold Text, Insert Image, Add Heading]",
+        code: `public static void textEditorStack() {
+    Stack<String> history = new Stack<>();
+    history.push("Type 'Hello'");
+    history.push("Bold Text");
+    history.push("Insert Image");
+    history.push("Add Heading");
+    history.push("Align Center");
+    System.out.println("Latest (peek): " + history.peek());
+    System.out.println("Undo (pop): " + history.pop());
+    System.out.println("Remaining: " + history);
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 1, 1, 3, 3, 3, 0],
+        steps: [
+          {
+            line: 7, nextLine: 8, block: 1,
+            note: 'Push 5 operations onto Stack ("Align Center" is on TOP)',
+            vars: { size: 5, top: 'Align Center' },
+            nodes: [{ k: 'TOP', v: 'Align Center', hi: true }, { k: '4', v: 'Add Heading' }, { k: '3', v: 'Insert Image' }, { k: '2', v: 'Bold Text' }, { k: '1', v: "Type 'Hello'" }],
+            pills: [{ k: 'Order', v: 'LIFO', hi: true }], console: []
+          },
+          {
+            line: 9, nextLine: 10, block: 3,
+            note: 'peek() & pop() retrieve latest operation "Align Center" first!',
+            vars: { popped: 'Align Center', newTop: 'Add Heading' },
+            nodes: [{ k: 'POP', v: 'Align Center', skip: true }, { k: 'TOP', v: 'Add Heading', hi: true }, { k: '3', v: 'Insert Image' }, { k: '2', v: 'Bold Text' }, { k: '1', v: "Type 'Hello'" }],
+            pills: [{ k: 'Latest First', v: 'Align Center', hi: true }],
+            console: ['Latest (peek): Align Center', 'Undo (pop): Align Center', "Remaining: [Type 'Hello', Bold Text, Insert Image, Add Heading]"]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LIVE CODE READER TRACER
+    // =========================================================================
+    let activeId = 'q1';
+    let traceIdx = -1;
+    let traceTimer = null;
+    let traceSpeed = 450;
+
+    const BLOCK_DEFS = [
+      { id: 0, name: '1. Create Collection', pill: 'bg-rose-500/15 text-rose-300 border-rose-500/40', dot: 'bg-rose-400' },
+      { id: 1, name: '2. Add 5 Records', pill: 'bg-amber-500/15 text-amber-300 border-amber-500/40', dot: 'bg-amber-400' },
+      { id: 2, name: '3. Core Operation', pill: 'bg-sky-500/15 text-sky-300 border-sky-500/40', dot: 'bg-sky-400' },
+      { id: 3, name: '4. Output', pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400' }
+    ];
+
+    function stopTracePlay() {
+      if (traceTimer) { clearInterval(traceTimer); traceTimer = null; }
+      const btn = document.getElementById('playTraceBtn');
+      const icon = document.getElementById('playTraceIcon');
+      const lbl = document.getElementById('playTraceLabel');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer';
+      if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      if (lbl) lbl.textContent = 'Live Run';
+    }
+
+    function updateTraceSpeed() {
+      traceSpeed = Number(document.getElementById('traceSpeedSel').value) || 450;
+      if (traceTimer) { stopTracePlay(); togglePlayTrace(); }
+    }
+
+    function renderGrid() {
+      document.getElementById('taskGrid').innerHTML = ITEMS.map(item => {
+        const isActive = item.id === activeId;
+        return `
+          <button onclick="selectItem('${item.id}')" class="group text-left p-3.5 rounded-xl border transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2 ${
+            isActive
+              ? 'bg-amber-500/15 border-amber-400 shadow-lg shadow-amber-500/10 ring-1 ring-amber-400/50'
+              : 'bg-slate-900/90 border-slate-800 hover:border-slate-600 hover:bg-slate-800/80'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-md ${
+                isActive ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400 group-hover:text-slate-200'
+              }">Scenario ${item.num}</span>
+              <span class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">${escapeHtml(item.collection)}</span>
+            </div>
+            <div class="text-xs font-bold leading-snug ${isActive ? 'text-amber-200' : 'text-slate-200 group-hover:text-white'}">
+              ${escapeHtml(item.title)}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectItem(id, scroll = true) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeId = id;
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      if (scroll) document.getElementById('liveStudio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectPrevNext(dir) {
+      const idx = ITEMS.findIndex(x => x.id === activeId);
+      const nextIdx = (idx + dir + ITEMS.length) % ITEMS.length;
+      selectItem(ITEMS[nextIdx].id, false);
+    }
+
+    function renderVisualInto(container, item, step) {
+      const display = step || item.steps[item.steps.length - 1];
+      const nodes = display.nodes || [];
+      let html = `<div class="flex flex-wrap gap-2">`;
+      if (!nodes.length) {
+        html += `<span class="text-xs font-mono text-slate-500 italic">[ ] Empty ${escapeHtml(item.collection)} initialized...</span>`;
+      } else {
+        html += nodes.map(n => {
+          let cls = 'bg-slate-900 border-slate-700 text-slate-200';
+          if (n.hi) cls = 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 font-bold';
+          else if (n.dup) cls = 'bg-amber-500/20 border-amber-400/60 text-amber-300 font-bold';
+          else if (n.skip) cls = 'bg-rose-500/15 border-rose-500/40 text-rose-300 line-through opacity-70';
+          return `<div class="cell-pop px-2.5 py-1.5 rounded-lg border font-mono text-xs flex items-center gap-1.5 ${cls}">
+            <span class="text-[10px] text-slate-400">${escapeHtml(n.k)}</span>
+            <span>${escapeHtml(n.v)}</span>
+          </div>`;
+        }).join('');
+      }
+      html += `</div>`;
+      if (display.pills && display.pills.length) {
+        html += `<div class="flex flex-wrap gap-2 pt-1">
+          ${display.pills.map(p => `
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
+              p.hi ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            }">${escapeHtml(p.k)}: <strong class="text-white">${escapeHtml(String(p.v))}</strong></span>
+          `).join('')}
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderStudio() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('studioCategoryBadge').textContent = item.collection.toUpperCase();
+      document.getElementById('studioTitle').textContent = `${item.num}. ${item.title}`;
+      document.getElementById('studioDesc').textContent = item.desc;
+      document.getElementById('answerBanner').innerHTML = `<strong class="text-emerald-300">Answer:</strong> ${escapeHtml(item.answer)}`;
+      document.getElementById('studioMethodTag').textContent = item.methodName;
+
+      document.getElementById('logicBreakdown').innerHTML = item.logic.map((txt, idx) => {
+        const b = BLOCK_DEFS[idx % BLOCK_DEFS.length];
+        return `<button onclick="jumpToBlock(${b.id})" class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${b.pill} hover:brightness-125 transition cursor-pointer flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full ${b.dot}"></span>
+          <span>${escapeHtml(txt)}</span>
+        </button>`;
+      }).join('');
+
+      applyTraceFrame();
+    }
+
+    function renderCodeLinesWithState(code) {
+      const lines = code.split('\n');
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const activeStep = (traceIdx >= 0 && item.steps[traceIdx]) || null;
+      const activeLineNum = activeStep ? activeStep.line : -1;
+
+      document.getElementById('studioCodePre').innerHTML = lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isActive = lineNum === activeLineNum;
+        const arrow = isActive ? '<span class="w-3 inline-block font-extrabold text-emerald-400 shrink-0">&#9654;</span>' : '<span class="w-3 inline-block shrink-0"></span>';
+        return `<div onclick="jumpToLine(${lineNum})" data-line="${lineNum}" class="flex items-center gap-1.5 px-2 py-0.5 rounded transition-all cursor-pointer hover:bg-slate-800/50 ${isActive ? 'day11-line-active' : ''}">
+          ${arrow}
+          <span class="w-5 text-right select-none shrink-0 text-[11px] ${isActive ? 'text-emerald-400 font-bold' : 'text-slate-600'}">${lineNum}</span>
+          <span class="day11-line-text whitespace-pre transition-colors">${highlightJavaTokens(line)}</span>
+        </div>`;
+      }).join('');
+
+      if (activeLineNum > 0) {
+        const activeEl = document.querySelector(`#studioCodePre [data-line="${activeLineNum}"]`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function applyTraceFrame() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const step = traceIdx >= 0 ? item.steps[traceIdx] : null;
+      const varWatch = document.getElementById('liveVarWatch');
+      const stepBadge = document.getElementById('traceStepBadge');
+      const flowText = document.getElementById('traceFlowText');
+
+      renderVisualInto(document.getElementById('uiVisualCanvas'), item, step);
+
+      if (!step) {
+        varWatch.innerHTML = '';
+        stepBadge.textContent = 'Full View';
+        stepBadge.className = 'px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300';
+        flowText.textContent = 'Click Live Run, Step, or any code line';
+        document.getElementById('studioConsolePre').textContent = item.consoleOut;
+        renderCodeLinesWithState(item.code);
+        return;
+      }
+
+      stepBadge.textContent = `${traceIdx + 1} / ${item.steps.length}`;
+      stepBadge.className = 'px-2 py-0.5 rounded border font-bold bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      flowText.innerHTML = `<span class="text-emerald-400 font-bold">Line ${step.line} &rarr; Line ${step.nextLine}</span> <span class="text-slate-400">&bull; ${escapeHtml(step.note)}</span>`;
+
+      varWatch.innerHTML = Object.entries(step.vars || {}).map(([k, v]) =>
+        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300">${escapeHtml(k)}=<strong class="text-white">${escapeHtml(String(v))}</strong></span>`
+      ).join('');
+
+      document.getElementById('studioConsolePre').textContent = step.console && step.console.length ? step.console.join('\n') : '// Running...';
+      renderCodeLinesWithState(item.code);
+    }
+
+    function togglePlayTrace() {
+      if (traceTimer) { stopTracePlay(); return; }
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx >= item.steps.length - 1) traceIdx = -1;
+      const btn = document.getElementById('playTraceBtn');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-950 hover:bg-red-900 text-red-200 border border-red-600 transition flex items-center gap-1.5 cursor-pointer';
+      document.getElementById('playTraceIcon').innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      document.getElementById('playTraceLabel').textContent = 'Pause';
+
+      const advance = () => {
+        if (traceIdx < item.steps.length - 1) {
+          traceIdx++;
+          applyTraceFrame();
+        } else {
+          stopTracePlay();
+        }
+      };
+      advance();
+      traceTimer = setInterval(advance, traceSpeed);
+    }
+
+    function stepTrace(dir) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx < 0) traceIdx = dir > 0 ? 0 : item.steps.length - 1;
+      else traceIdx = Math.max(0, Math.min(item.steps.length - 1, traceIdx + dir));
+      applyTraceFrame();
+    }
+
+    function resetTraceToFull() {
+      stopTracePlay();
+      traceIdx = -1;
+      applyTraceFrame();
+    }
+
+    function jumpToLine(lineNum) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.line === lineNum);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      } else {
+        const bId = item.lineBlocks[lineNum - 1] ?? 0;
+        jumpToBlock(bId);
+      }
+    }
+
+    function jumpToBlock(blockId) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.block === blockId);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      }
+    }
+
+    function renderInteractiveCodeList() {
+      const container = document.getElementById('interactiveCodeList');
+      container.innerHTML = ITEMS.map(item => {
+        const isSel = item.id === activeId;
+        return `
+          <div onclick="selectItem('${item.id}', false)" class="rounded-xl border transition cursor-pointer overflow-hidden ${
+            isSel ? 'border-amber-400 bg-slate-900 ring-1 ring-amber-400/40' : 'border-slate-800 bg-slate-950/70 hover:border-slate-600'
+          }">
+            <div class="px-3.5 py-2 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${isSel ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${item.collection}</span>
+                <span class="text-xs font-bold text-white">${item.num}. ${escapeHtml(item.title)}</span>
+              </div>
+              <span class="text-[10px] font-mono ${isSel ? 'text-emerald-400' : 'text-slate-500'}">
+                ${isSel ? '● Rendering in UI' : 'Click to Render UI'}
+              </span>
+            </div>
+            <pre class="p-3.5 text-[11px] font-mono leading-relaxed text-slate-300 overflow-x-auto custom-scroll">${escapeHtml(item.code)}</pre>
+          </div>
+        `;
+      }).join('');
+
+      const activeItem = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('codeTabActiveTitle').textContent = `${activeItem.num}. ${activeItem.collection}`;
+      renderVisualInto(document.getElementById('codeTabUiPreview'), activeItem, null);
+      document.getElementById('codeTabConsolePreview').textContent = activeItem.consoleOut;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJavaTokens(line) {
+      const tokenRegex = /(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(public|static|void|int|boolean|String|Integer|ArrayList|LinkedList|ListIterator|Vector|HashSet|Stack|new)\b|\b(System\.out\.println)\b/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      tokenRegex.lastIndex = 0;
+      while ((match = tokenRegex.exec(line)) !== null) {
+        if (match.index > lastIndex) out += escapeHtml(line.slice(lastIndex, match.index));
+        if (match[1]) out += `<span class="text-slate-500 italic">${escapeHtml(match[1])}</span>`;
+        else if (match[2]) out += `<span class="text-emerald-300">${escapeHtml(match[2])}</span>`;
+        else if (match[3]) out += `<span class="text-amber-400 font-semibold">${escapeHtml(match[3])}</span>`;
+        else if (match[4]) out += `<span class="text-sky-300">${escapeHtml(match[4])}</span>`;
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < line.length) out += escapeHtml(line.slice(lastIndex));
+      return out || '&nbsp;';
+    }
+
+    function getFullJavaSource() {
+      const body = ITEMS.map(i => `    // ${i.num}. ${i.title} (${i.collection})\n` + i.code.split('\n').map(l => '    ' + l).join('\n')).join('\n\n');
+      return `// Day 11 - Collection Framework Assignment\nimport java.util.*;\n\npublic class CollectionAssignment {\n\n${body}\n\n    public static void main(String[] args) {\n        studentMarksArrayList();\n        musicPlayerLinkedList();\n        threadSafeVector();\n        uniqueEmailsHashSet();\n        textEditorStack();\n    }\n}`;
+    }
+
+    function showTab(tab) {
+      const isTerm = tab === 'term';
+      document.getElementById('contentTerm').classList.toggle('hidden', !isTerm);
+      document.getElementById('contentCode').classList.toggle('hidden', isTerm);
+      document.getElementById('copyFullBtn').classList.toggle('hidden', isTerm);
+
+      const tabTerm = document.getElementById('tabTerm');
+      const tabCode = document.getElementById('tabCode');
+      if (isTerm) {
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      } else {
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      }
+    }
+
+    function runConsole(mode, switchTab = true) {
+      if (switchTab) showTab('term');
+      const out = document.getElementById('outputPre');
+      let text = `=== Compiling & Running CollectionAssignment.java ===\n\n`;
+      const targets = mode === 'selected' ? [ITEMS.find(x => x.id === activeId) || ITEMS[0]] : ITEMS;
+      targets.forEach(item => {
+        text += `------------------------------------------------------------\n`;
+        text += `  [${item.num}] ${item.collection} — ${item.title}\n`;
+        text += `------------------------------------------------------------\n`;
+        text += item.consoleOut + '\n\n';
+      });
+      out.textContent = text.trimEnd();
+    }
+
+    function copyWithFeedback(text, btn, origLabel) {
+      const done = () => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        setTimeout(() => {
+          btn.textContent = origLabel;
+          btn.classList.remove('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function copyActiveSnippet() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      copyWithFeedback(item.code, document.getElementById('copySnippetBtn'), 'Copy Code');
+    }
+
+    function copyFullCode() {
+      copyWithFeedback(getFullJavaSource(), document.getElementById('copyFullBtn'), 'Copy Full .java');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      runConsole('all', false);
+    });
+  </script>
+</body>
+</html>

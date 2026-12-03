@@ -181,11 +181,14 @@
             </div>
         </div>
 
+        <!-- Live Step-by-Step Code Reader Studio -->
+        <div id="liveCodeFlowMount"></div>
+
         <!-- Live Output Terminal -->
         <div class="terminal-box">
             <div class="terminal-header">
                 <span class="terminal-title">● Live JavaScript Execution Output (All Tasks Executed)</span>
-                <button onclick="runDay14()" style="background:#22c55e; color:#052e16; border:none; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:11px; cursor:pointer;">Re-run All Tasks</button>
+                <button onclick="runDay14()" style="background:#22c55e; color:#052e16; border:none; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:11px; cursor:pointer;">Re-Run</button>
             </div>
             <div id="outputLog" class="terminal-body"></div>
         </div>
@@ -279,6 +282,9 @@
 
         runDay14();
     </script>
+    <script src="../../../assets/js/code-flow-studio.js"></script>
+    <script src="../../../assets/js/js-traces.js"></script>
+    <script>if (window.CodeFlowStudio && window.JS_LIVE_TRACES && window.JS_LIVE_TRACES[14]) CodeFlowStudio.mount('#liveCodeFlowMount', window.JS_LIVE_TRACES[14]);</script>
 </body>
 </html>
 

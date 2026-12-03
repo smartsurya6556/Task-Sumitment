@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java — Day 10: JDBC Assignment | DevTask HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes rowPop {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .row-pop { animation: rowPop 0.2s ease-out both; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #090d16; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .day10-line-active .day10-line-text,
+    .day10-line-active .day10-line-text * {
+      color: #4ade80 !important;
+      font-weight: 800 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="../../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>&larr; DevTask HUB</span>
+        </a>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          Java Tasks &bull; Day 10
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="./JDBCAssignment.java" download="JDBCAssignment.java" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .java</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <div class="space-y-2">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">Assignment 10</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        JDBC Assignment <span class="text-slate-400 font-semibold text-lg sm:text-2xl">(Statement, PreparedStatement, CallableStatement &amp; Transactions)</span>
+      </h1>
+      <p class="text-sm text-slate-400 max-w-3xl">
+        Click any of the <span class="text-amber-300 font-semibold">20 JDBC tasks</span> across Sections A&ndash;D to inspect the simulated in-memory <code class="text-sky-300">student</code> table state, SQL query execution, and line-by-line Java JDBC code.
+      </p>
+    </div>
+
+    <!-- Schema Reference Card (Matching Assignment Table Schema) -->
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">Simulated DB Schema &bull; jdbc:mysql://localhost:3306/school_db</span>
+        </div>
+        <div class="text-xs font-mono text-slate-300 bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2 overflow-x-auto">
+          <span class="text-amber-400 font-bold">CREATE TABLE</span> student ( <span class="text-sky-300">id</span> INT PRIMARY KEY, <span class="text-sky-300">name</span> VARCHAR(50), <span class="text-sky-300">mark</span> INT, <span class="text-sky-300">city</span> VARCHAR(30) );
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[11px] font-mono shrink-0">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/20">A. Statement (5)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">B. PreparedStatement (5)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-300 border border-violet-500/20">C. CallableStatement (5)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">D. Transactions (5)</span>
+      </div>
+    </div>
+
+    <!-- Interactive Section Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2" id="filterBar">
+        <button onclick="setFilter('A')" data-filter="A" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer">
+          A. Statement (5)
+        </button>
+        <button onclick="setFilter('B')" data-filter="B" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          B. PreparedStatement (5)
+        </button>
+        <button onclick="setFilter('C')" data-filter="C" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          C. CallableStatement (5)
+        </button>
+        <button onclick="setFilter('D')" data-filter="D" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          D. Transactions (5)
+        </button>
+      </div>
+      <span id="visibleCountLabel" class="text-xs font-mono text-slate-400">Section A (A1 &ndash; A5)</span>
+    </div>
+
+    <!-- LIVE SPLIT STUDIO: SIMULATED DB TABLE (LEFT) + BACKGROUND JAVA CODE (RIGHT) -->
+    <section id="liveStudio" class="rounded-2xl border border-amber-500/30 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Studio Top Bar -->
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="studioCategoryBadge" class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">
+            A. STATEMENT
+          </span>
+          <h2 id="studioTitle" class="text-sm sm:text-base font-extrabold text-white">
+            A1. Insert a new student record
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap ml-auto justify-end">
+          <button onclick="stepTrace(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Backward">&lsaquo; Step</button>
+          <button onclick="stepTrace(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Forward">Step &rsaquo;</button>
+          <button onclick="resetTraceToFull()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Reset / Show Full Result">Reset</button>
+          <select id="traceSpeedSel" onchange="updateTraceSpeed()" class="px-2 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none cursor-pointer">
+            <option value="850">Slow</option>
+            <option value="450" selected>Normal</option>
+            <option value="180">Fast</option>
+          </select>
+          <span class="hidden sm:inline-block w-px h-5 bg-slate-800 mx-0.5"></span>
+          <button onclick="selectPrevNext(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">&larr; Prev</button>
+          <button onclick="selectPrevNext(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">Next &rarr;</button>
+          <button onclick="copyActiveSnippet()" id="copySnippetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Copy Code
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE CODE READER FLOW BAR -->
+      <div class="px-5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-[11px] font-mono" id="traceStatusBar">
+          <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300" id="traceStepBadge">Full View</span>
+          <span class="text-slate-400 font-semibold" id="traceFlowText">Click Live Run, Step, or any code line</span>
+        </div>
+        <button onclick="togglePlayTrace()" id="playTraceBtn" class="ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg id="playTraceIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playTraceLabel">Live Run</span>
+        </button>
+      </div>
+
+      <!-- Studio Body: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+
+        <!-- LEFT: LIVE DB TABLE & JDBC STATE -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-slate-900/60">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 font-mono">Live DB Table &amp; JDBC State</span>
+            </div>
+            <div id="liveVarWatch" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <p id="studioDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+
+          <!-- Simulated student Table Container -->
+          <div class="rounded-xl bg-[#070b14] border border-slate-800/90 p-3.5 space-y-2.5 overflow-x-auto custom-scroll">
+            <div id="uiVisualCanvas" class="w-full space-y-2.5"></div>
+          </div>
+
+          <!-- Exact Java Console Output -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Java Console Output (System.out)</span>
+              <span id="txBadge" class="text-amber-300">autoCommit: true</span>
+            </div>
+            <pre id="studioConsolePre" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs leading-relaxed overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+
+        <!-- RIGHT: BACKGROUND JAVA JDBC CODE -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-[#0a0f1d]">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 font-mono">Code Reader &amp; Background Java</span>
+            </div>
+            <span id="studioMethodTag" class="text-[11px] font-mono text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
+              method()
+            </span>
+          </div>
+
+          <!-- Logic Breakdown Pills -->
+          <div id="logicBreakdown" class="flex flex-wrap gap-2"></div>
+
+          <!-- Stored Procedure SQL (Shown for Section C tasks) -->
+          <div id="procSqlBox" class="hidden rounded-xl bg-violet-950/30 border border-violet-500/30 p-3 space-y-1">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-300">Database Stored Procedure SQL</div>
+            <pre id="procSqlPre" class="text-[11px] font-mono text-violet-200 whitespace-pre-wrap leading-relaxed"></pre>
+          </div>
+
+          <!-- Highlighted Java Method Code -->
+          <div class="rounded-xl bg-[#060911] border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2 bg-slate-950/80 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+              <span>JDBCAssignment.java &mdash; Click any line to jump</span>
+              <span class="text-slate-500">java.sql.*</span>
+            </div>
+            <div id="studioCodeContainer" class="p-3 overflow-x-auto custom-scroll max-h-[390px]">
+              <div id="studioCodePre" class="text-xs font-mono leading-relaxed text-slate-200 space-y-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Workspace Tabs -->
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Tabs Header -->
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-950 border-b border-slate-800 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tabTerm" onclick="showTab('term')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer">
+            Terminal Output
+          </button>
+          <button id="tabCode" onclick="showTab('code')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+            Interactive Full Java Code
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="runConsole('selected')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+            Run Selected
+          </button>
+          <button onclick="runConsole('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Re-Run</span>
+          </button>
+          <button id="copyFullBtn" onclick="copyFullCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition hidden cursor-pointer">
+            Copy Full .java
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Terminal Output -->
+      <div id="contentTerm" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[260px] max-h-[520px] custom-scroll">
+        <pre id="outputPre" class="text-emerald-400 whitespace-pre"></pre>
+      </div>
+
+      <!-- Tab 2: Interactive Full Java Code -->
+      <div id="contentCode" class="hidden bg-[#0a0f1d]">
+        <div class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 text-xs text-amber-200 flex items-center justify-between flex-wrap gap-2">
+          <span>Click any JDBC method block on the left to inspect its live DB table render on the right.</span>
+          <span class="font-mono text-[11px] text-amber-300">Code &rarr; Table Sync Active</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+          <div id="interactiveCodeList" class="lg:col-span-7 p-4 space-y-3 max-h-[560px] overflow-y-auto custom-scroll"></div>
+          <div class="lg:col-span-5 p-5 bg-slate-900/70 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-xs font-bold font-mono uppercase text-emerald-400">Live DB Table Preview</span>
+              <span id="codeTabActiveTitle" class="text-xs font-bold text-white truncate max-w-[200px]"></span>
+            </div>
+            <div id="codeTabUiPreview" class="p-3.5 rounded-xl bg-[#070b14] border border-slate-800 min-h-[180px] overflow-x-auto custom-scroll space-y-2"></div>
+            <pre id="codeTabConsolePreview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Hub -->
+    <div class="pt-2 flex justify-between items-center text-xs text-slate-500">
+      <span>Core Java &bull; Java Tasks &bull; Day 10</span>
+      <a href="../../index.html" class="text-amber-400 hover:text-amber-300 transition">&larr; Back to Portal</a>
+    </div>
+
+  </div>
+
+  <script>
+    // Base initial rows in simulated student table
+    const BASE_ROWS = [
+      { id: 1, name: 'Arun', mark: 78, city: 'Chennai' },
+      { id: 2, name: 'Surya', mark: 94, city: 'Tenkasi' },
+      { id: 3, name: 'Kavin', mark: 65, city: 'Madurai' }
+    ];
+
+    const SEC_META = {
+      A: { label: 'A. STATEMENT', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+      B: { label: 'B. PREPARED STATEMENT', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+      C: { label: 'C. CALLABLE STATEMENT', badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
+      D: { label: 'D. TRANSACTIONS', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
+    };
+
+    // =========================================================================
+    // DATA MODEL: EXACT 20 JDBC TASKS ACROSS SECTIONS A, B, C, D
+    // =========================================================================
+    const ITEMS = [
+      // --- SECTION A: STATEMENT ---
+      {
+        id: 'a1', num: 'A1', section: 'A',
+        title: 'Insert a new student record',
+        methodName: 'statementInsert(conn)',
+        desc: 'Uses Statement.executeUpdate() to insert a new student record (id=4, Divya, 91, Madurai) into the student table.',
+        logic: ['conn.createStatement()', 'INSERT INTO student VALUES (...)', 'stmt.executeUpdate(sql)'],
+        sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')",
+        consoleOut: 'Inserted 1 record via Statement.',
+        code: `public static void statementInsert(Connection conn) throws SQLException {
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')";
+    try (Statement stmt = conn.createStatement()) {
+        int rows = stmt.executeUpdate(sql);
+        System.out.println("Inserted " + rows + " record via Statement.");
+    }
+}`,
+        lineBlocks: [0, 0, 1, 2, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 3, block: 0, note: 'Prepare static SQL INSERT query', vars: { stmt: 'null' }, tx: 'autoCommit: true', sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')", rows: BASE_ROWS, console: [] },
+          { line: 4, nextLine: 5, block: 2, note: 'Execute INSERT via Statement -> 1 row inserted into student', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')", rows: [...BASE_ROWS, { id: 4, name: 'Divya', mark: 91, city: 'Madurai', tag: 'INSERTED' }], console: [] },
+          { line: 5, nextLine: 5, block: 3, note: 'Print affected row count', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')", rows: [...BASE_ROWS, { id: 4, name: 'Divya', mark: 91, city: 'Madurai', tag: 'INSERTED' }], console: ['Inserted 1 record via Statement.'] }
+        ]
+      },
+      {
+        id: 'a2', num: 'A2', section: 'A',
+        title: 'Display all student records',
+        methodName: 'statementDisplayAll(conn)',
+        desc: 'Executes SELECT * via Statement.executeQuery() and iterates through the ResultSet cursor row by row.',
+        logic: ['stmt.executeQuery(sql)', 'while (rs.next())', 'rs.getInt / rs.getString'],
+        sql: 'SELECT id, name, mark, city FROM student',
+        consoleOut: 'ID | Name | Mark | City\n1 | Arun | 78 | Chennai\n2 | Surya | 94 | Tenkasi\n3 | Kavin | 65 | Madurai',
+        code: `public static void statementDisplayAll(Connection conn) throws SQLException {
+    String sql = "SELECT id, name, mark, city FROM student";
+    try (Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(sql)) {
+        System.out.println("ID | Name | Mark | City");
+        while (rs.next()) {
+            System.out.println(rs.getInt("id") + " | " + rs.getString("name") +
+                " | " + rs.getInt("mark") + " | " + rs.getString("city"));
+        }
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 3, 2, 3, 3, 2, 1, 0],
+        steps: [
+          { line: 4, nextLine: 5, block: 1, note: 'Execute SELECT query and obtain ResultSet cursor before row 1', vars: { cursor: 'beforeFirst' }, tx: 'autoCommit: true', sql: 'SELECT id, name, mark, city FROM student', rows: BASE_ROWS, console: [] },
+          { line: 7, nextLine: 6, block: 3, note: 'rs.next() reads all 3 rows from student table', vars: { rowsRead: 3 }, tx: 'autoCommit: true', sql: 'SELECT id, name, mark, city FROM student', rows: BASE_ROWS.map(r => ({ ...r, tag: 'SELECTED' })), console: ['ID | Name | Mark | City', '1 | Arun | 78 | Chennai', '2 | Surya | 94 | Tenkasi', '3 | Kavin | 65 | Madurai'] }
+        ]
+      },
+      {
+        id: 'a3', num: 'A3', section: 'A',
+        title: "Update Arun's mark to 95",
+        methodName: 'statementUpdateArunMark(conn)',
+        desc: "Executes an UPDATE statement to set Arun's mark from 78 to 95 using Statement.executeUpdate().",
+        logic: ["UPDATE student SET mark = 95", "WHERE name = 'Arun'", 'stmt.executeUpdate(sql)'],
+        sql: "UPDATE student SET mark = 95 WHERE name = 'Arun'",
+        consoleOut: "Updated Arun's mark to 95. Rows affected: 1",
+        code: `public static void statementUpdateArunMark(Connection conn) throws SQLException {
+    String sql = "UPDATE student SET mark = 95 WHERE name = 'Arun'";
+    try (Statement stmt = conn.createStatement()) {
+        int rows = stmt.executeUpdate(sql);
+        System.out.println("Updated Arun's mark to 95. Rows affected: " + rows);
+    }
+}`,
+        lineBlocks: [0, 0, 1, 2, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 4, block: 0, note: "Target row where name = 'Arun' (currently mark = 78)", vars: { target: 'Arun', oldMark: 78 }, tx: 'autoCommit: true', sql: "UPDATE student SET mark = 95 WHERE name = 'Arun'", rows: BASE_ROWS, console: [] },
+          { line: 4, nextLine: 5, block: 2, note: "Update Arun's mark to 95 -> 1 row affected", vars: { rows: 1, newMark: 95 }, tx: 'autoCommit: true • COMMITTED', sql: "UPDATE student SET mark = 95 WHERE name = 'Arun'", rows: [{ id: 1, name: 'Arun', mark: 95, city: 'Chennai', tag: 'UPDATED' }, BASE_ROWS[1], BASE_ROWS[2]], console: ["Updated Arun's mark to 95. Rows affected: 1"] }
+        ]
+      },
+      {
+        id: 'a4', num: 'A4', section: 'A',
+        title: 'Delete student with ID 3',
+        methodName: 'statementDeleteById3(conn)',
+        desc: 'Removes the student row where id = 3 (Kavin) using Statement.executeUpdate().',
+        logic: ['DELETE FROM student', 'WHERE id = 3', 'stmt.executeUpdate(sql)'],
+        sql: 'DELETE FROM student WHERE id = 3',
+        consoleOut: 'Deleted student with ID 3. Rows affected: 1',
+        code: `public static void statementDeleteById3(Connection conn) throws SQLException {
+    String sql = "DELETE FROM student WHERE id = 3";
+    try (Statement stmt = conn.createStatement()) {
+        int rows = stmt.executeUpdate(sql);
+        System.out.println("Deleted student with ID 3. Rows affected: " + rows);
+    }
+}`,
+        lineBlocks: [0, 0, 1, 2, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 4, block: 0, note: 'Locate row id = 3 (Kavin)', vars: { deleteId: 3 }, tx: 'autoCommit: true', sql: 'DELETE FROM student WHERE id = 3', rows: BASE_ROWS, console: [] },
+          { line: 4, nextLine: 5, block: 2, note: 'Execute DELETE -> ID 3 removed from student table', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: 'DELETE FROM student WHERE id = 3', rows: [BASE_ROWS[0], BASE_ROWS[1], { id: 3, name: 'Kavin', mark: 65, city: 'Madurai', tag: 'DELETED' }], console: ['Deleted student with ID 3. Rows affected: 1'] }
+        ]
+      },
+      {
+        id: 'a5', num: 'A5', section: 'A',
+        title: 'Display students who scored above 80',
+        methodName: 'statementDisplayAbove80(conn)',
+        desc: 'Filters students with WHERE mark > 80 via Statement.executeQuery() and prints matching rows.',
+        logic: ['SELECT ... WHERE mark > 80', 'stmt.executeQuery(sql)', 'Loop ResultSet'],
+        sql: 'SELECT id, name, mark, city FROM student WHERE mark > 80',
+        consoleOut: 'Students scoring above 80:\n2 | Surya | 94',
+        code: `public static void statementDisplayAbove80(Connection conn) throws SQLException {
+    String sql = "SELECT id, name, mark, city FROM student WHERE mark > 80";
+    try (Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(sql)) {
+        System.out.println("Students scoring above 80:");
+        while (rs.next()) {
+            System.out.println(rs.getInt("id") + " | " + rs.getString("name") + " | " + rs.getInt("mark"));
+        }
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 3, 2, 3, 2, 1, 0],
+        steps: [
+          { line: 4, nextLine: 6, block: 1, note: 'Filter rows where mark > 80 (Surya = 94 matches)', vars: { filter: 'mark > 80' }, tx: 'autoCommit: true', sql: 'SELECT id, name, mark, city FROM student WHERE mark > 80', rows: [BASE_ROWS[0], { ...BASE_ROWS[1], tag: 'SELECTED' }, BASE_ROWS[2]], console: ['Students scoring above 80:', '2 | Surya | 94'] }
+        ]
+      },
+
+      // --- SECTION B: PREPARED STATEMENT ---
+      {
+        id: 'b1', num: 'B1', section: 'B',
+        title: 'Scanner input & insert record',
+        methodName: 'preparedInsert(conn, sc)',
+        desc: 'Reads id, name, mark, and city from Scanner and binds them safely to ? placeholders in PreparedStatement.',
+        logic: ['Scanner sc inputs', 'conn.prepareStatement(sql)', 'pstmt.setInt / setString', 'pstmt.executeUpdate()'],
+        sql: 'INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)',
+        consoleOut: 'Enter ID, Name, Mark, City: 4 Divya 91 Madurai\nPreparedStatement inserted 1 record.',
+        code: `public static void preparedInsert(Connection conn, Scanner sc) throws SQLException {
+    int id = sc.nextInt(); String name = sc.next();
+    int mark = sc.nextInt(); String city = sc.next();
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, id);
+        pstmt.setString(2, name);
+        pstmt.setInt(3, mark);
+        pstmt.setString(4, city);
+        int rows = pstmt.executeUpdate();
+        System.out.println("PreparedStatement inserted " + rows + " record.");
+    }
+}`,
+        lineBlocks: [0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 4, block: 0, note: 'Read Scanner inputs: id=4, name="Divya", mark=91, city="Madurai"', vars: { id: 4, name: 'Divya', mark: 91, city: 'Madurai' }, tx: 'autoCommit: true', sql: 'INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)', rows: BASE_ROWS, console: [] },
+          { line: 9, nextLine: 10, block: 2, note: 'Bind parameters 1..4 to ? placeholders safely', vars: { p1: 4, p2: 'Divya', p3: 91, p4: 'Madurai' }, tx: 'autoCommit: true', sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')", rows: BASE_ROWS, console: [] },
+          { line: 11, nextLine: 11, block: 3, note: 'executeUpdate() commits row 4 into student table', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: "INSERT INTO student (id, name, mark, city) VALUES (4, 'Divya', 91, 'Madurai')", rows: [...BASE_ROWS, { id: 4, name: 'Divya', mark: 91, city: 'Madurai', tag: 'INSERTED' }], console: ['Enter ID, Name, Mark, City: 4 Divya 91 Madurai', 'PreparedStatement inserted 1 record.'] }
+        ]
+      },
+      {
+        id: 'b2', num: 'B2', section: 'B',
+        title: 'Accept ID and update mark',
+        methodName: 'preparedUpdateMark(conn, sc)',
+        desc: 'Reads student ID and new mark via Scanner and executes parameterized UPDATE.',
+        logic: ['Scanner: id=3, newMark=89', 'UPDATE student SET mark=? WHERE id=?', 'pstmt.executeUpdate()'],
+        sql: 'UPDATE student SET mark = ? WHERE id = ?',
+        consoleOut: 'Enter Student ID and New Mark: 3 89\nUpdated ID 3 mark to 89 (rows: 1)',
+        code: `public static void preparedUpdateMark(Connection conn, Scanner sc) throws SQLException {
+    int id = sc.nextInt();
+    int newMark = sc.nextInt();
+    String sql = "UPDATE student SET mark = ? WHERE id = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, newMark);
+        pstmt.setInt(2, id);
+        int rows = pstmt.executeUpdate();
+        System.out.println("Updated ID " + id + " mark to " + newMark + " (rows: " + rows + ")");
+    }
+}`,
+        lineBlocks: [0, 0, 0, 1, 1, 2, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 6, block: 0, note: 'Scanner reads id = 3, newMark = 89', vars: { id: 3, newMark: 89 }, tx: 'autoCommit: true', sql: 'UPDATE student SET mark = ? WHERE id = ?', rows: BASE_ROWS, console: [] },
+          { line: 9, nextLine: 9, block: 3, note: 'Bind (89, 3) and execute UPDATE -> Kavin mark updated to 89', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: 'UPDATE student SET mark = 89 WHERE id = 3', rows: [BASE_ROWS[0], BASE_ROWS[1], { id: 3, name: 'Kavin', mark: 89, city: 'Madurai', tag: 'UPDATED' }], console: ['Enter Student ID and New Mark: 3 89', 'Updated ID 3 mark to 89 (rows: 1)'] }
+        ]
+      },
+      {
+        id: 'b3', num: 'B3', section: 'B',
+        title: 'Accept ID and display details',
+        methodName: 'preparedDisplayById(conn, sc)',
+        desc: 'Accepts student ID from Scanner, binds to WHERE id = ?, and displays matching student record.',
+        logic: ['Scanner: id=2', 'SELECT ... WHERE id = ?', 'rs.next() -> print row'],
+        sql: 'SELECT id, name, mark, city FROM student WHERE id = ?',
+        consoleOut: 'Enter Student ID: 2\n2 | Surya | 94 | Tenkasi',
+        code: `public static void preparedDisplayById(Connection conn, Scanner sc) throws SQLException {
+    int id = sc.nextInt();
+    String sql = "SELECT id, name, mark, city FROM student WHERE id = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, id);
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                System.out.println(rs.getInt("id") + " | " + rs.getString("name") +
+                    " | " + rs.getInt("mark") + " | " + rs.getString("city"));
+            }
+        }
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 3, 3, 3, 2, 1, 1, 0],
+        steps: [
+          { line: 5, nextLine: 6, block: 2, note: 'Bind parameter 1 = 2 (Surya)', vars: { id: 2 }, tx: 'autoCommit: true', sql: 'SELECT id, name, mark, city FROM student WHERE id = 2', rows: BASE_ROWS, console: [] },
+          { line: 8, nextLine: 8, block: 3, note: 'ResultSet matched ID 2: Surya | 94 | Tenkasi', vars: { found: true }, tx: 'autoCommit: true', sql: 'SELECT id, name, mark, city FROM student WHERE id = 2', rows: [BASE_ROWS[0], { ...BASE_ROWS[1], tag: 'SELECTED' }, BASE_ROWS[2]], console: ['Enter Student ID: 2', '2 | Surya | 94 | Tenkasi'] }
+        ]
+      },
+      {
+        id: 'b4', num: 'B4', section: 'B',
+        title: 'Accept city and display students',
+        methodName: 'preparedDisplayByCity(conn, sc)',
+        desc: 'Reads city name from Scanner and displays all students belonging to that city.',
+        logic: ['Scanner: city="Chennai"', 'SELECT ... WHERE city = ?', 'Loop matching rows'],
+        sql: 'SELECT id, name, mark, city FROM student WHERE city = ?',
+        consoleOut: 'Enter City: Chennai\nStudents from Chennai:\n1 | Arun | 78',
+        code: `public static void preparedDisplayByCity(Connection conn, Scanner sc) throws SQLException {
+    String city = sc.next();
+    String sql = "SELECT id, name, mark, city FROM student WHERE city = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setString(1, city);
+        try (ResultSet rs = pstmt.executeQuery()) {
+            System.out.println("Students from " + city + ":");
+            while (rs.next()) {
+                System.out.println(rs.getInt("id") + " | " + rs.getString("name") + " | " + rs.getInt("mark"));
+            }
+        }
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 3, 3, 3, 2, 1, 1, 0],
+        steps: [
+          { line: 5, nextLine: 9, block: 2, note: 'Bind city = "Chennai" and query student table', vars: { city: '"Chennai"' }, tx: 'autoCommit: true', sql: "SELECT id, name, mark, city FROM student WHERE city = 'Chennai'", rows: [{ ...BASE_ROWS[0], tag: 'SELECTED' }, BASE_ROWS[1], BASE_ROWS[2]], console: ['Enter City: Chennai', 'Students from Chennai:', '1 | Arun | 78'] }
+        ]
+      },
+      {
+        id: 'b5', num: 'B5', section: 'B',
+        title: 'Accept ID and delete record',
+        methodName: 'preparedDeleteById(conn, sc)',
+        desc: 'Reads student ID from Scanner and deletes that record using PreparedStatement.',
+        logic: ['Scanner: id=3', 'DELETE FROM student WHERE id = ?', 'pstmt.executeUpdate()'],
+        sql: 'DELETE FROM student WHERE id = ?',
+        consoleOut: 'Enter Student ID to delete: 3\nDeleted student ID 3 (rows: 1)',
+        code: `public static void preparedDeleteById(Connection conn, Scanner sc) throws SQLException {
+    int id = sc.nextInt();
+    String sql = "DELETE FROM student WHERE id = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, id);
+        int rows = pstmt.executeUpdate();
+        System.out.println("Deleted student ID " + id + " (rows: " + rows + ")");
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 5, nextLine: 6, block: 2, note: 'Bind id = 3 for DELETE', vars: { id: 3 }, tx: 'autoCommit: true', sql: 'DELETE FROM student WHERE id = 3', rows: BASE_ROWS, console: [] },
+          { line: 7, nextLine: 7, block: 3, note: 'Record ID 3 deleted', vars: { rows: 1 }, tx: 'autoCommit: true • COMMITTED', sql: 'DELETE FROM student WHERE id = 3', rows: [BASE_ROWS[0], BASE_ROWS[1], { ...BASE_ROWS[2], tag: 'DELETED' }], console: ['Enter Student ID to delete: 3', 'Deleted student ID 3 (rows: 1)'] }
+        ]
+      },
+
+      // --- SECTION C: CALLABLE STATEMENT ---
+      {
+        id: 'c1', num: 'C1', section: 'C',
+        title: 'Stored procedure: insert student',
+        methodName: 'callableInsertStudent(conn)',
+        desc: 'Creates and invokes stored procedure sp_insert_student(p_id, p_name, p_mark, p_city) via CallableStatement.',
+        logic: ['CREATE PROCEDURE sp_insert_student', 'conn.prepareCall("{call ...}")', 'Set 4 IN params & execute()'],
+        procSql: `CREATE PROCEDURE sp_insert_student(IN p_id INT, IN p_name VARCHAR(50), IN p_mark INT, IN p_city VARCHAR(30))\nBEGIN\n    INSERT INTO student (id, name, mark, city) VALUES (p_id, p_name, p_mark, p_city);\nEND;`,
+        sql: "{call sp_insert_student(5, 'Karthik', 88, 'Coimbatore')}",
+        consoleOut: 'Stored Procedure sp_insert_student executed.',
+        code: `public static void callableInsertStudent(Connection conn) throws SQLException {
+    try (CallableStatement cstmt = conn.prepareCall("{call sp_insert_student(?, ?, ?, ?)}")) {
+        cstmt.setInt(1, 5);
+        cstmt.setString(2, "Karthik");
+        cstmt.setInt(3, 88);
+        cstmt.setString(4, "Coimbatore");
+        cstmt.execute();
+        System.out.println("Stored Procedure sp_insert_student executed.");
+    }
+}`,
+        lineBlocks: [0, 1, 2, 2, 2, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 2, nextLine: 3, block: 1, note: 'Prepare CallableStatement for sp_insert_student', vars: { proc: 'sp_insert_student' }, tx: 'autoCommit: true', sql: '{call sp_insert_student(?, ?, ?, ?)}', rows: BASE_ROWS, console: [] },
+          { line: 7, nextLine: 8, block: 3, note: 'Execute stored procedure -> ID 5 (Karthik) inserted', vars: { p_id: 5, p_name: 'Karthik', p_mark: 88 }, tx: 'autoCommit: true • COMMITTED', sql: "{call sp_insert_student(5, 'Karthik', 88, 'Coimbatore')}", rows: [...BASE_ROWS, { id: 5, name: 'Karthik', mark: 88, city: 'Coimbatore', tag: 'INSERTED' }], console: ['Stored Procedure sp_insert_student executed.'] }
+        ]
+      },
+      {
+        id: 'c2', num: 'C2', section: 'C',
+        title: 'Stored procedure: update marks',
+        methodName: 'callableUpdateMark(conn)',
+        desc: 'Creates and invokes stored procedure sp_update_mark(p_id, p_mark) to update student marks.',
+        logic: ['CREATE PROCEDURE sp_update_mark', 'cstmt.setInt(1, 2); setInt(2, 92)', 'cstmt.executeUpdate()'],
+        procSql: `CREATE PROCEDURE sp_update_mark(IN p_id INT, IN p_mark INT)\nBEGIN\n    UPDATE student SET mark = p_mark WHERE id = p_id;\nEND;`,
+        sql: '{call sp_update_mark(2, 92)}',
+        consoleOut: 'Stored Procedure sp_update_mark executed (ID 2 -> 92).',
+        code: `public static void callableUpdateMark(Connection conn) throws SQLException {
+    try (CallableStatement cstmt = conn.prepareCall("{call sp_update_mark(?, ?)}")) {
+        cstmt.setInt(1, 2);
+        cstmt.setInt(2, 92);
+        cstmt.executeUpdate();
+        System.out.println("Stored Procedure sp_update_mark executed (ID 2 -> 92).");
+    }
+}`,
+        lineBlocks: [0, 1, 2, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 5, nextLine: 6, block: 3, note: 'Call sp_update_mark(2, 92) -> ID 2 mark updated to 92', vars: { p_id: 2, p_mark: 92 }, tx: 'autoCommit: true • COMMITTED', sql: '{call sp_update_mark(2, 92)}', rows: [BASE_ROWS[0], { id: 2, name: 'Surya', mark: 92, city: 'Tenkasi', tag: 'UPDATED' }, BASE_ROWS[2]], console: ['Stored Procedure sp_update_mark executed (ID 2 -> 92).'] }
+        ]
+      },
+      {
+        id: 'c3', num: 'C3', section: 'C',
+        title: 'Stored procedure: delete student',
+        methodName: 'callableDeleteStudent(conn)',
+        desc: 'Creates and invokes stored procedure sp_delete_student(p_id) to delete a student record.',
+        logic: ['CREATE PROCEDURE sp_delete_student', 'cstmt.setInt(1, 3)', 'cstmt.executeUpdate()'],
+        procSql: `CREATE PROCEDURE sp_delete_student(IN p_id INT)\nBEGIN\n    DELETE FROM student WHERE id = p_id;\nEND;`,
+        sql: '{call sp_delete_student(3)}',
+        consoleOut: 'Stored Procedure sp_delete_student executed (ID 3).',
+        code: `public static void callableDeleteStudent(Connection conn) throws SQLException {
+    try (CallableStatement cstmt = conn.prepareCall("{call sp_delete_student(?)}")) {
+        cstmt.setInt(1, 3);
+        cstmt.executeUpdate();
+        System.out.println("Stored Procedure sp_delete_student executed (ID 3).");
+    }
+}`,
+        lineBlocks: [0, 1, 2, 3, 3, 1, 0],
+        steps: [
+          { line: 4, nextLine: 5, block: 3, note: 'Call sp_delete_student(3) -> ID 3 deleted', vars: { p_id: 3 }, tx: 'autoCommit: true • COMMITTED', sql: '{call sp_delete_student(3)}', rows: [BASE_ROWS[0], BASE_ROWS[1], { ...BASE_ROWS[2], tag: 'DELETED' }], console: ['Stored Procedure sp_delete_student executed (ID 3).'] }
+        ]
+      },
+      {
+        id: 'c4', num: 'C4', section: 'C',
+        title: 'Stored procedure: display using IN param',
+        methodName: 'callableDisplayWithIn(conn)',
+        desc: 'Passes an IN parameter (p_id = 1) to stored procedure sp_display_student and reads the returned ResultSet.',
+        logic: ['IN parameter p_id = 1', 'cstmt.executeQuery()', 'Read student from ResultSet'],
+        procSql: `CREATE PROCEDURE sp_display_student(IN p_id INT)\nBEGIN\n    SELECT id, name, mark, city FROM student WHERE id = p_id;\nEND;`,
+        sql: '{call sp_display_student(1)}',
+        consoleOut: 'Student [IN=1]: 1 | Arun | 78 | Chennai',
+        code: `public static void callableDisplayWithIn(Connection conn) throws SQLException {
+    try (CallableStatement cstmt = conn.prepareCall("{call sp_display_student(?)}")) {
+        cstmt.setInt(1, 1);
+        try (ResultSet rs = cstmt.executeQuery()) {
+            if (rs.next()) {
+                System.out.println("Student [IN=1]: " + rs.getInt("id") + " | " +
+                    rs.getString("name") + " | " + rs.getInt("mark") + " | " + rs.getString("city"));
+            }
+        }
+    }
+}`,
+        lineBlocks: [0, 1, 2, 2, 3, 3, 3, 2, 2, 1, 0],
+        steps: [
+          { line: 3, nextLine: 4, block: 2, note: 'Set IN parameter index 1 = 1', vars: { IN_p_id: 1 }, tx: 'autoCommit: true', sql: '{call sp_display_student(1)}', rows: BASE_ROWS, console: [] },
+          { line: 6, nextLine: 6, block: 3, note: 'Display returned row for ID 1 (Arun)', vars: { IN_p_id: 1 }, tx: 'autoCommit: true', sql: '{call sp_display_student(1)}', rows: [{ ...BASE_ROWS[0], tag: 'SELECTED' }, BASE_ROWS[1], BASE_ROWS[2]], console: ['Student [IN=1]: 1 | Arun | 78 | Chennai'] }
+        ]
+      },
+      {
+        id: 'c5', num: 'C5', section: 'C',
+        title: 'Stored procedure: return marks via OUT param',
+        methodName: 'callableGetMarkOut(conn)',
+        desc: 'Registers an OUT parameter (Types.INTEGER) on CallableStatement and retrieves the returned mark via cstmt.getInt(2).',
+        logic: ['IN p_id = 1, OUT p_mark', 'registerOutParameter(2, Types.INTEGER)', 'cstmt.getInt(2)'],
+        procSql: `CREATE PROCEDURE sp_get_student_mark(IN p_id INT, OUT p_mark INT)\nBEGIN\n    SELECT mark INTO p_mark FROM student WHERE id = p_id;\nEND;`,
+        sql: '{call sp_get_student_mark(1, @OUT_mark)}',
+        consoleOut: 'Returned Mark via OUT parameter (ID 1): 78',
+        code: `public static void callableGetMarkOut(Connection conn) throws SQLException {
+    try (CallableStatement cstmt = conn.prepareCall("{call sp_get_student_mark(?, ?)}")) {
+        cstmt.setInt(1, 1);
+        cstmt.registerOutParameter(2, Types.INTEGER);
+        cstmt.execute();
+        int mark = cstmt.getInt(2);
+        System.out.println("Returned Mark via OUT parameter (ID 1): " + mark);
+    }
+}`,
+        lineBlocks: [0, 1, 2, 2, 3, 3, 3, 1, 0],
+        steps: [
+          { line: 4, nextLine: 5, block: 2, note: 'Register parameter 2 as OUT Types.INTEGER', vars: { IN_p_id: 1, OUT_type: 'INTEGER' }, tx: 'autoCommit: true', sql: '{call sp_get_student_mark(1, ?)}', rows: BASE_ROWS, console: [] },
+          { line: 7, nextLine: 7, block: 3, note: 'cstmt.getInt(2) returns 78 from DB OUT parameter', vars: { IN_p_id: 1, OUT_mark: 78 }, tx: 'autoCommit: true', sql: '{call sp_get_student_mark(1, @OUT_mark=78)}', rows: [{ ...BASE_ROWS[0], tag: 'SELECTED' }, BASE_ROWS[1], BASE_ROWS[2]], console: ['Returned Mark via OUT parameter (ID 1): 78'] }
+        ]
+      },
+
+      // --- SECTION D: SIMPLE TRANSACTION ASSIGNMENTS ---
+      {
+        id: 'd1', num: 'D1', section: 'D',
+        title: 'Insert two records using commit',
+        methodName: 'transactionCommitTwoRecords(conn)',
+        desc: 'Disables auto-commit, inserts two student records (ID 6 Meena, ID 7 Vikram), and persists both atomically via conn.commit().',
+        logic: ['conn.setAutoCommit(false)', 'Insert ID 6 & ID 7', 'conn.commit()'],
+        sql: 'BEGIN; INSERT (6, Meena), (7, Vikram); COMMIT;',
+        consoleOut: 'Transaction committed: 2 student records saved.',
+        code: `public static void transactionCommitTwoRecords(Connection conn) throws SQLException {
+    conn.setAutoCommit(false);
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, 6); pstmt.setString(2, "Meena"); pstmt.setInt(3, 86); pstmt.setString(4, "Salem");
+        pstmt.executeUpdate();
+        pstmt.setInt(1, 7); pstmt.setString(2, "Vikram"); pstmt.setInt(3, 79); pstmt.setString(4, "Trichy");
+        pstmt.executeUpdate();
+        conn.commit();
+        System.out.println("Transaction committed: 2 student records saved.");
+    } finally {
+        conn.setAutoCommit(true);
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 1, 0, 0],
+        steps: [
+          { line: 2, nextLine: 5, block: 0, note: 'Set autoCommit = false to start explicit transaction', vars: { autoCommit: false }, tx: 'autoCommit: false • TX OPEN', sql: 'SET autocommit = 0;', rows: BASE_ROWS, console: [] },
+          { line: 8, nextLine: 9, block: 2, note: 'Both ID 6 & ID 7 staged in uncommitted transaction buffer', vars: { autoCommit: false, pendingRows: 2 }, tx: 'autoCommit: false • UNCOMMITTED', sql: 'INSERT (6, Meena) & (7, Vikram) [pending]', rows: [...BASE_ROWS, { id: 6, name: 'Meena', mark: 86, city: 'Salem', tag: 'UNCOMMITTED' }, { id: 7, name: 'Vikram', mark: 79, city: 'Trichy', tag: 'UNCOMMITTED' }], console: [] },
+          { line: 10, nextLine: 10, block: 3, note: 'conn.commit() permanently saves both records!', vars: { autoCommit: true, committed: 2 }, tx: 'COMMITTED', sql: 'COMMIT;', rows: [...BASE_ROWS, { id: 6, name: 'Meena', mark: 86, city: 'Salem', tag: 'INSERTED' }, { id: 7, name: 'Vikram', mark: 79, city: 'Trichy', tag: 'INSERTED' }], console: ['Transaction committed: 2 student records saved.'] }
+        ]
+      },
+      {
+        id: 'd2', num: 'D2', section: 'D',
+        title: 'Insert a record and rollback',
+        methodName: 'transactionInsertAndRollback(conn)',
+        desc: 'Inserts ID 8 (TempUser) inside a manual transaction and calls conn.rollback() to undo the insert completely.',
+        logic: ['conn.setAutoCommit(false)', 'Insert ID 8 (TempUser)', 'conn.rollback()'],
+        sql: 'BEGIN; INSERT (8, TempUser); ROLLBACK;',
+        consoleOut: 'Transaction rolled back: ID 8 insert discarded.',
+        code: `public static void transactionInsertAndRollback(Connection conn) throws SQLException {
+    conn.setAutoCommit(false);
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, 8); pstmt.setString(2, "TempUser"); pstmt.setInt(3, 50); pstmt.setString(4, "Erode");
+        pstmt.executeUpdate();
+        conn.rollback();
+        System.out.println("Transaction rolled back: ID 8 insert discarded.");
+    } finally {
+        conn.setAutoCommit(true);
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 3, 3, 1, 0, 0],
+        steps: [
+          { line: 6, nextLine: 7, block: 2, note: 'Insert ID 8 (TempUser) — still uncommitted in transaction', vars: { autoCommit: false, pendingId: 8 }, tx: 'autoCommit: false • UNCOMMITTED', sql: "INSERT INTO student VALUES (8, 'TempUser', 50, 'Erode')", rows: [...BASE_ROWS, { id: 8, name: 'TempUser', mark: 50, city: 'Erode', tag: 'UNCOMMITTED' }], console: [] },
+          { line: 8, nextLine: 8, block: 3, note: 'conn.rollback() undoes ID 8; table returns to original state!', vars: { rolledBack: true }, tx: 'ROLLED BACK', sql: 'ROLLBACK;', rows: [...BASE_ROWS, { id: 8, name: 'TempUser', mark: 50, city: 'Erode', tag: 'REVERTED' }], console: ['Transaction rolled back: ID 8 insert discarded.'] }
+        ]
+      },
+      {
+        id: 'd3', num: 'D3', section: 'D',
+        title: 'Insert 3 records & rollback to Savepoint',
+        methodName: 'transactionSavepointRollback(conn)',
+        desc: 'Inserts ID 9, creates Savepoint sp1, inserts ID 10 & ID 11, then calls conn.rollback(sp1) + commit() so only ID 9 is saved.',
+        logic: ['Insert ID 9 -> setSavepoint("AfterFirstInsert")', 'Insert ID 10 & ID 11', 'conn.rollback(sp1); conn.commit();'],
+        sql: 'SAVEPOINT AfterFirstInsert; ROLLBACK TO AfterFirstInsert; COMMIT;',
+        consoleOut: "Rolled back to Savepoint 'AfterFirstInsert' & committed (ID 9 kept; 10, 11 reverted).",
+        code: `public static void transactionSavepointRollback(Connection conn) throws SQLException {
+    conn.setAutoCommit(false);
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setInt(1, 9); pstmt.setString(2, "Priya"); pstmt.setInt(3, 93); pstmt.setString(4, "Chennai");
+        pstmt.executeUpdate();
+        Savepoint sp1 = conn.setSavepoint("AfterFirstInsert");
+        pstmt.setInt(1, 10); pstmt.setString(2, "Rahul"); pstmt.setInt(3, 68); pstmt.setString(4, "Vellore");
+        pstmt.executeUpdate();
+        pstmt.setInt(1, 11); pstmt.setString(2, "Sneha"); pstmt.setInt(3, 74); pstmt.setString(4, "Madurai");
+        pstmt.executeUpdate();
+        conn.rollback(sp1);
+        conn.commit();
+        System.out.println("Rolled back to Savepoint 'AfterFirstInsert' & committed (ID 9 kept; 10, 11 reverted).");
+    } finally { conn.setAutoCommit(true); }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 2, 1, 2, 2, 2, 2, 3, 3, 3, 0],
+        steps: [
+          { line: 7, nextLine: 8, block: 1, note: 'Insert ID 9 (Priya) and create Savepoint sp1', vars: { savepoint: 'AfterFirstInsert' }, tx: 'SAVEPOINT sp1 SET', sql: 'SAVEPOINT AfterFirstInsert;', rows: [...BASE_ROWS, { id: 9, name: 'Priya', mark: 93, city: 'Chennai', tag: 'UNCOMMITTED' }], console: [] },
+          { line: 11, nextLine: 12, block: 2, note: 'Insert ID 10 (Rahul) & ID 11 (Sneha) after Savepoint sp1', vars: { sp1: 'AfterFirstInsert', afterSp1: 'ID 10, 11' }, tx: '3 UNCOMMITTED', sql: 'INSERT (10, Rahul), (11, Sneha)', rows: [...BASE_ROWS, { id: 9, name: 'Priya', mark: 93, city: 'Chennai', tag: 'UNCOMMITTED' }, { id: 10, name: 'Rahul', mark: 68, city: 'Vellore', tag: 'UNCOMMITTED' }, { id: 11, name: 'Sneha', mark: 74, city: 'Madurai', tag: 'UNCOMMITTED' }], console: [] },
+          { line: 14, nextLine: 14, block: 3, note: 'conn.rollback(sp1) reverts ID 10 & 11; conn.commit() keeps ID 9!', vars: { kept: 'ID 9', reverted: 'ID 10, 11' }, tx: 'ROLLBACK TO sp1 + COMMIT', sql: 'ROLLBACK TO SAVEPOINT AfterFirstInsert; COMMIT;', rows: [...BASE_ROWS, { id: 9, name: 'Priya', mark: 93, city: 'Chennai', tag: 'INSERTED' }, { id: 10, name: 'Rahul', mark: 68, city: 'Vellore', tag: 'REVERTED' }, { id: 11, name: 'Sneha', mark: 74, city: 'Madurai', tag: 'REVERTED' }], console: ["Rolled back to Savepoint 'AfterFirstInsert' & committed (ID 9 kept; 10, 11 reverted)."] }
+        ]
+      },
+      {
+        id: 'd4', num: 'D4', section: 'D',
+        title: 'Insert five records using batch processing',
+        methodName: 'transactionBatchInsertFive(conn)',
+        desc: 'Queues 5 student inserts using pstmt.addBatch() and executes them together via executeBatch() + commit().',
+        logic: ['pstmt.addBatch() x5', 'int[] counts = pstmt.executeBatch()', 'conn.commit()'],
+        sql: 'BATCH INSERT 5 ROWS (IDs 12..16) + COMMIT',
+        consoleOut: 'Batch processed & committed 5 student records.',
+        code: `public static void transactionBatchInsertFive(Connection conn) throws SQLException {
+    conn.setAutoCommit(false);
+    String sql = "INSERT INTO student (id, name, mark, city) VALUES (?, ?, ?, ?)";
+    Object[][] batchData = {
+        {12, "Kiran", 82, "Chennai"}, {13, "Nisha", 90, "Coimbatore"},
+        {14, "Surya", 96, "Tenkasi"}, {15, "Bala", 77, "Salem"}, {16, "Anitha", 85, "Madurai"}
+    };
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        for (Object[] row : batchData) {
+            pstmt.setInt(1, (int) row[0]); pstmt.setString(2, (String) row[1]);
+            pstmt.setInt(3, (int) row[2]); pstmt.setString(4, (String) row[3]);
+            pstmt.addBatch();
+        }
+        int[] counts = pstmt.executeBatch();
+        conn.commit();
+        System.out.println("Batch processed & committed " + counts.length + " student records.");
+    } finally { conn.setAutoCommit(true); }
+}`,
+        lineBlocks: [0, 0, 1, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 3, 3, 3, 0],
+        steps: [
+          { line: 12, nextLine: 14, block: 2, note: 'Queue 5 parameterized rows into JDBC batch buffer via addBatch()', vars: { batchQueue: 5 }, tx: 'BATCH QUEUED (5)', sql: 'addBatch() x5 (IDs 12..16)', rows: [...BASE_ROWS, { id: 12, name: 'Kiran', mark: 82, city: 'Chennai', tag: 'UNCOMMITTED' }, { id: 13, name: 'Nisha', mark: 90, city: 'Coimbatore', tag: 'UNCOMMITTED' }, { id: 14, name: 'Surya', mark: 96, city: 'Tenkasi', tag: 'UNCOMMITTED' }, { id: 15, name: 'Bala', mark: 77, city: 'Salem', tag: 'UNCOMMITTED' }, { id: 16, name: 'Anitha', mark: 85, city: 'Madurai', tag: 'UNCOMMITTED' }], console: [] },
+          { line: 16, nextLine: 16, block: 3, note: 'executeBatch() & conn.commit() persist all 5 records in one round trip!', vars: { countsLen: 5 }, tx: 'BATCH COMMITTED', sql: 'executeBatch(); COMMIT;', rows: [...BASE_ROWS, { id: 12, name: 'Kiran', mark: 82, city: 'Chennai', tag: 'INSERTED' }, { id: 13, name: 'Nisha', mark: 90, city: 'Coimbatore', tag: 'INSERTED' }, { id: 14, name: 'Surya', mark: 96, city: 'Tenkasi', tag: 'INSERTED' }, { id: 15, name: 'Bala', mark: 77, city: 'Salem', tag: 'INSERTED' }, { id: 16, name: 'Anitha', mark: 85, city: 'Madurai', tag: 'INSERTED' }], console: ['Batch processed & committed 5 student records.'] }
+        ]
+      },
+      {
+        id: 'd5', num: 'D5', section: 'D',
+        title: 'Display total number of students',
+        methodName: 'transactionDisplayTotalCount(conn)',
+        desc: 'Queries SELECT COUNT(*) AS total FROM student and prints the total student count from ResultSet.',
+        logic: ['SELECT COUNT(*) AS total', 'stmt.executeQuery(sql)', 'rs.getInt("total")'],
+        sql: 'SELECT COUNT(*) AS total FROM student',
+        consoleOut: 'Total Number of Students: 3',
+        code: `public static void transactionDisplayTotalCount(Connection conn) throws SQLException {
+    String sql = "SELECT COUNT(*) AS total FROM student";
+    try (Statement stmt = conn.createStatement();
+         ResultSet rs = stmt.executeQuery(sql)) {
+        if (rs.next()) {
+            System.out.println("Total Number of Students: " + rs.getInt("total"));
+        }
+    }
+}`,
+        lineBlocks: [0, 0, 1, 1, 2, 3, 2, 1, 0],
+        steps: [
+          { line: 6, nextLine: 6, block: 3, note: 'COUNT(*) returns 3 rows from student table', vars: { total: 3 }, tx: 'autoCommit: true', sql: 'SELECT COUNT(*) AS total FROM student', rows: BASE_ROWS.map(r => ({ ...r, tag: 'SELECTED' })), console: ['Total Number of Students: 3'] }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LIVE CODE READER TRACER
+    // =========================================================================
+    let activeId = 'a1';
+    let activeFilter = 'A';
+    let traceIdx = -1;
+    let traceTimer = null;
+    let traceSpeed = 450;
+
+    const BLOCK_DEFS = [
+      { id: 0, name: '1. Setup / SQL', pill: 'bg-rose-500/15 text-rose-300 border-rose-500/40', dot: 'bg-rose-400' },
+      { id: 1, name: '2. Prepare / Open', pill: 'bg-amber-500/15 text-amber-300 border-amber-500/40', dot: 'bg-amber-400' },
+      { id: 2, name: '3. Bind / Execute', pill: 'bg-sky-500/15 text-sky-300 border-sky-500/40', dot: 'bg-sky-400' },
+      { id: 3, name: '4. Commit / Output', pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400' }
+    ];
+
+    function stopTracePlay() {
+      if (traceTimer) { clearInterval(traceTimer); traceTimer = null; }
+      const btn = document.getElementById('playTraceBtn');
+      const icon = document.getElementById('playTraceIcon');
+      const lbl = document.getElementById('playTraceLabel');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer';
+      if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      if (lbl) lbl.textContent = 'Live Run';
+    }
+
+    function updateTraceSpeed() {
+      traceSpeed = Number(document.getElementById('traceSpeedSel').value) || 450;
+      if (traceTimer) { stopTracePlay(); togglePlayTrace(); }
+    }
+
+    function getFilteredItems() {
+      return ITEMS.filter(x => x.section === activeFilter);
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isAct = btn.dataset.filter === activeFilter;
+        btn.className = isAct
+          ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer'
+          : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer';
+      });
+      const lbl = document.getElementById('visibleCountLabel');
+      if (lbl) lbl.textContent = `Section ${activeFilter} (${activeFilter}1 \u2013 ${activeFilter}5)`;
+    }
+
+    function setFilter(filter) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeFilter = filter;
+      syncFilterButtons();
+      const list = getFilteredItems();
+      if (list.length && !list.some(x => x.id === activeId)) activeId = list[0].id;
+      renderStudio();
+      renderInteractiveCodeList();
+    }
+
+    function selectItem(id, scroll = true) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeId = id;
+      const item = ITEMS.find(x => x.id === id);
+      if (item && item.section !== activeFilter) {
+        activeFilter = item.section;
+        syncFilterButtons();
+      }
+      renderStudio();
+      renderInteractiveCodeList();
+      if (scroll) document.getElementById('liveStudio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function selectPrevNext(dir) {
+      const list = getFilteredItems();
+      const idx = list.findIndex(x => x.id === activeId);
+      const nextIdx = (idx + dir + list.length) % list.length;
+      selectItem(list[nextIdx].id, false);
+    }
+
+    function tagStyle(tag) {
+      if (tag === 'INSERTED') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      if (tag === 'UPDATED') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      if (tag === 'DELETED') return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+      if (tag === 'SELECTED') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+      if (tag === 'UNCOMMITTED') return 'bg-violet-500/20 text-violet-300 border-violet-500/40';
+      if (tag === 'REVERTED') return 'bg-slate-800 text-slate-400 border-slate-700 line-through';
+      return '';
+    }
+
+    function renderVisualInto(container, item, step) {
+      const display = step || item.steps[item.steps.length - 1];
+      const rows = display.rows || BASE_ROWS;
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap text-[11px] font-mono">
+          <span class="text-sky-300 font-bold">SQL: <span class="text-slate-200 font-normal">${escapeHtml(display.sql || item.sql)}</span></span>
+        </div>
+        <div class="overflow-x-auto rounded-lg border border-slate-800">
+          <table class="w-full text-left font-mono text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-950 text-slate-400 border-b border-slate-800 text-[10px] uppercase">
+                <th class="px-3 py-2">id</th>
+                <th class="px-3 py-2">name</th>
+                <th class="px-3 py-2">mark</th>
+                <th class="px-3 py-2">city</th>
+                <th class="px-3 py-2 text-right">state</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70">
+              ${rows.map(r => {
+                const isDel = r.tag === 'DELETED' || r.tag === 'REVERTED';
+                const rowBg = r.tag === 'INSERTED' ? 'bg-emerald-500/10' : r.tag === 'UPDATED' ? 'bg-amber-500/10' : r.tag === 'SELECTED' ? 'bg-sky-500/10' : r.tag === 'UNCOMMITTED' ? 'bg-violet-500/10' : isDel ? 'bg-rose-500/10 opacity-60' : '';
+                return `<tr class="row-pop ${rowBg}">
+                  <td class="px-3 py-1.5 font-bold text-slate-200 ${isDel ? 'line-through' : ''}">${r.id}</td>
+                  <td class="px-3 py-1.5 text-slate-200 ${isDel ? 'line-through' : ''}">${escapeHtml(r.name)}</td>
+                  <td class="px-3 py-1.5 font-bold ${r.tag === 'UPDATED' ? 'text-amber-300' : 'text-emerald-300'} ${isDel ? 'line-through' : ''}">${r.mark}</td>
+                  <td class="px-3 py-1.5 text-slate-300 ${isDel ? 'line-through' : ''}">${escapeHtml(r.city)}</td>
+                  <td class="px-3 py-1.5 text-right">${r.tag ? `<span class="text-[9px] px-1.5 py-0.5 rounded border font-bold ${tagStyle(r.tag)}">${r.tag}</span>` : '<span class="text-[9px] text-slate-500">EXISTING</span>'}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderStudio() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const meta = SEC_META[item.section];
+      const catBadge = document.getElementById('studioCategoryBadge');
+      catBadge.textContent = meta.label;
+      catBadge.className = `text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md border ${meta.badge}`;
+      document.getElementById('studioTitle').textContent = `${item.num}. ${item.title}`;
+      document.getElementById('studioDesc').textContent = item.desc;
+      document.getElementById('studioMethodTag').textContent = item.methodName;
+
+      const procBox = document.getElementById('procSqlBox');
+      if (item.procSql) {
+        procBox.classList.remove('hidden');
+        document.getElementById('procSqlPre').textContent = item.procSql;
+      } else {
+        procBox.classList.add('hidden');
+      }
+
+      document.getElementById('logicBreakdown').innerHTML = item.logic.map((txt, idx) => {
+        const b = BLOCK_DEFS[idx % BLOCK_DEFS.length];
+        return `<button onclick="jumpToBlock(${b.id})" class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${b.pill} hover:brightness-125 transition cursor-pointer flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full ${b.dot}"></span>
+          <span>${escapeHtml(txt)}</span>
+        </button>`;
+      }).join('');
+
+      applyTraceFrame();
+    }
+
+    function renderCodeLinesWithState(code) {
+      const lines = code.split('\n');
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const activeStep = (traceIdx >= 0 && item.steps[traceIdx]) || null;
+      const activeLineNum = activeStep ? activeStep.line : -1;
+
+      document.getElementById('studioCodePre').innerHTML = lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isActive = lineNum === activeLineNum;
+        const arrow = isActive ? '<span class="w-3 inline-block font-extrabold text-emerald-400 shrink-0">&#9654;</span>' : '<span class="w-3 inline-block shrink-0"></span>';
+        return `<div onclick="jumpToLine(${lineNum})" data-line="${lineNum}" class="flex items-center gap-1.5 px-2 py-0.5 rounded transition-all cursor-pointer hover:bg-slate-800/50 ${isActive ? 'day10-line-active' : ''}">
+          ${arrow}
+          <span class="w-5 text-right select-none shrink-0 text-[11px] ${isActive ? 'text-emerald-400 font-bold' : 'text-slate-600'}">${lineNum}</span>
+          <span class="day10-line-text whitespace-pre transition-colors">${highlightJavaTokens(line)}</span>
+        </div>`;
+      }).join('');
+
+      if (activeLineNum > 0) {
+        const activeEl = document.querySelector(`#studioCodePre [data-line="${activeLineNum}"]`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function applyTraceFrame() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const step = traceIdx >= 0 ? item.steps[traceIdx] : null;
+      const lastStep = item.steps[item.steps.length - 1];
+      const varWatch = document.getElementById('liveVarWatch');
+      const stepBadge = document.getElementById('traceStepBadge');
+      const flowText = document.getElementById('traceFlowText');
+
+      renderVisualInto(document.getElementById('uiVisualCanvas'), item, step);
+      document.getElementById('txBadge').textContent = (step || lastStep).tx || 'autoCommit: true';
+
+      if (!step) {
+        varWatch.innerHTML = '';
+        stepBadge.textContent = 'Full View';
+        stepBadge.className = 'px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300';
+        flowText.textContent = 'Click Live Run, Step, or any code line';
+        document.getElementById('studioConsolePre').textContent = item.consoleOut;
+        renderCodeLinesWithState(item.code);
+        return;
+      }
+
+      stepBadge.textContent = `${traceIdx + 1} / ${item.steps.length}`;
+      stepBadge.className = 'px-2 py-0.5 rounded border font-bold bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      flowText.innerHTML = `<span class="text-emerald-400 font-bold">Line ${step.line} &rarr; Line ${step.nextLine}</span> <span class="text-slate-400">&bull; ${escapeHtml(step.note)}</span>`;
+
+      varWatch.innerHTML = Object.entries(step.vars || {}).map(([k, v]) =>
+        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300">${escapeHtml(k)}=<strong class="text-white">${escapeHtml(String(v))}</strong></span>`
+      ).join('');
+
+      document.getElementById('studioConsolePre').textContent = step.console && step.console.length ? step.console.join('\n') : '// Executing SQL...';
+      renderCodeLinesWithState(item.code);
+    }
+
+    function togglePlayTrace() {
+      if (traceTimer) { stopTracePlay(); return; }
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx >= item.steps.length - 1) traceIdx = -1;
+      const btn = document.getElementById('playTraceBtn');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-950 hover:bg-red-900 text-red-200 border border-red-600 transition flex items-center gap-1.5 cursor-pointer';
+      document.getElementById('playTraceIcon').innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      document.getElementById('playTraceLabel').textContent = 'Pause';
+
+      const advance = () => {
+        if (traceIdx < item.steps.length - 1) {
+          traceIdx++;
+          applyTraceFrame();
+        } else {
+          stopTracePlay();
+        }
+      };
+      advance();
+      traceTimer = setInterval(advance, traceSpeed);
+    }
+
+    function stepTrace(dir) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx < 0) traceIdx = dir > 0 ? 0 : item.steps.length - 1;
+      else traceIdx = Math.max(0, Math.min(item.steps.length - 1, traceIdx + dir));
+      applyTraceFrame();
+    }
+
+    function resetTraceToFull() {
+      stopTracePlay();
+      traceIdx = -1;
+      applyTraceFrame();
+    }
+
+    function jumpToLine(lineNum) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.line === lineNum);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      } else {
+        const bId = item.lineBlocks[lineNum - 1] ?? 0;
+        jumpToBlock(bId);
+      }
+    }
+
+    function jumpToBlock(blockId) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.block === blockId);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      }
+    }
+
+    function renderInteractiveCodeList() {
+      const container = document.getElementById('interactiveCodeList');
+      container.innerHTML = ITEMS.map(item => {
+        const isSel = item.id === activeId;
+        return `
+          <div onclick="selectItem('${item.id}', false)" class="rounded-xl border transition cursor-pointer overflow-hidden ${
+            isSel ? 'border-amber-400 bg-slate-900 ring-1 ring-amber-400/40' : 'border-slate-800 bg-slate-950/70 hover:border-slate-600'
+          }">
+            <div class="px-3.5 py-2 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${isSel ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${item.num}</span>
+                <span class="text-xs font-bold text-white">${escapeHtml(item.title)}</span>
+              </div>
+              <span class="text-[10px] font-mono ${isSel ? 'text-emerald-400' : 'text-slate-500'}">
+                ${isSel ? '● Rendering in UI' : 'Click to Render Table'}
+              </span>
+            </div>
+            <pre class="p-3.5 text-[11px] font-mono leading-relaxed text-slate-300 overflow-x-auto custom-scroll">${escapeHtml(item.code)}</pre>
+          </div>
+        `;
+      }).join('');
+
+      const activeItem = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('codeTabActiveTitle').textContent = `${activeItem.num}. ${activeItem.title}`;
+      renderVisualInto(document.getElementById('codeTabUiPreview'), activeItem, null);
+      document.getElementById('codeTabConsolePreview').textContent = activeItem.consoleOut;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJavaTokens(line) {
+      const tokenRegex = /(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(public|static|void|int|String|boolean|try|throws|while|if|else|for|finally|return)\b|\b(Connection|Statement|PreparedStatement|CallableStatement|ResultSet|Savepoint|DriverManager|Scanner|SQLException|Types|System\.out\.println)\b/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      tokenRegex.lastIndex = 0;
+      while ((match = tokenRegex.exec(line)) !== null) {
+        if (match.index > lastIndex) out += escapeHtml(line.slice(lastIndex, match.index));
+        if (match[1]) out += `<span class="text-slate-500 italic">${escapeHtml(match[1])}</span>`;
+        else if (match[2]) out += `<span class="text-emerald-300">${escapeHtml(match[2])}</span>`;
+        else if (match[3]) out += `<span class="text-amber-400 font-semibold">${escapeHtml(match[3])}</span>`;
+        else if (match[4]) out += `<span class="text-sky-300">${escapeHtml(match[4])}</span>`;
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < line.length) out += escapeHtml(line.slice(lastIndex));
+      return out || '&nbsp;';
+    }
+
+    function getFullJavaSource() {
+      const body = ITEMS.map(i => `    // ${i.num}. ${i.title}\n` + i.code.split('\n').map(l => '    ' + l).join('\n')).join('\n\n');
+      return `// Day 10 - JDBC Assignment\nimport java.sql.*;\nimport java.util.Scanner;\n\npublic class JDBCAssignment {\n\n${body}\n\n    public static void main(String[] args) throws SQLException {\n        try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/school_db", "root", "password");\n             Scanner sc = new Scanner(System.in)) {\n            statementInsert(conn);\n            statementDisplayAll(conn);\n            statementUpdateArunMark(conn);\n            statementDeleteById3(conn);\n            statementDisplayAbove80(conn);\n        }\n    }\n}`;
+    }
+
+    function showTab(tab) {
+      const isTerm = tab === 'term';
+      document.getElementById('contentTerm').classList.toggle('hidden', !isTerm);
+      document.getElementById('contentCode').classList.toggle('hidden', isTerm);
+      document.getElementById('copyFullBtn').classList.toggle('hidden', isTerm);
+
+      const tabTerm = document.getElementById('tabTerm');
+      const tabCode = document.getElementById('tabCode');
+      if (isTerm) {
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      } else {
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      }
+    }
+
+    function runConsole(mode, switchTab = true) {
+      if (switchTab) showTab('term');
+      const out = document.getElementById('outputPre');
+      let text = `=== Simulated JDBC Execution (JDBCAssignment.java) ===\n\n`;
+      const targets = mode === 'selected' ? [ITEMS.find(x => x.id === activeId) || ITEMS[0]] : ITEMS;
+      targets.forEach(item => {
+        text += `------------------------------------------------------------\n`;
+        text += `  [${item.num}] ${item.title}  ->  ${item.methodName}\n`;
+        text += `------------------------------------------------------------\n`;
+        text += item.consoleOut + '\n\n';
+      });
+      out.textContent = text.trimEnd();
+    }
+
+    function copyWithFeedback(text, btn, origLabel) {
+      const done = () => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        setTimeout(() => {
+          btn.textContent = origLabel;
+          btn.classList.remove('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function copyActiveSnippet() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      copyWithFeedback(item.code, document.getElementById('copySnippetBtn'), 'Copy Code');
+    }
+
+    function copyFullCode() {
+      copyWithFeedback(getFullJavaSource(), document.getElementById('copyFullBtn'), 'Copy Full .java');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncFilterButtons();
+      renderStudio();
+      renderInteractiveCodeList();
+      runConsole('all', false);
+    });
+  </script>
+</body>
+</html>

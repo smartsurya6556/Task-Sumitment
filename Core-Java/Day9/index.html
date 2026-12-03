@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java — Day 9: String Assignment (5 Core Programs) | DevTask HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes cellPop {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .cell-pop { animation: cellPop 0.22s ease-out both; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #090d16; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .day9-line-active .day9-line-text,
+    .day9-line-active .day9-line-text * {
+      color: #4ade80 !important;
+      font-weight: 800 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="../../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>&larr; DevTask HUB</span>
+        </a>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          Java Tasks &bull; Day 9
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="./StringAssignment.java" download="StringAssignment.java" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .java</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <div class="space-y-2">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">Assignment 9</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        String Assignment <span class="text-slate-400 font-semibold text-lg sm:text-2xl">(5 Core Java String Problems)</span>
+      </h1>
+      <p class="text-sm text-slate-400 max-w-3xl">
+        Click any <span class="text-amber-300 font-semibold">String Question</span> or <span class="text-sky-300 font-semibold">Java Method Code</span> below to inspect its live character-by-character execution in the UI alongside its exact Java source code.
+      </p>
+    </div>
+
+    <!-- Clickable 5 String Assignment Cards -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 font-mono">
+          Select Any String Assignment Question to Render UI &amp; Trace Code
+        </h2>
+        <span class="text-xs font-mono text-slate-500">5 Assignments (Q1 &ndash; Q5)</span>
+      </div>
+      <div id="taskGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- LIVE SPLIT STUDIO: UI RENDER (LEFT) + BACKGROUND JAVA CODE (RIGHT) -->
+    <section id="liveStudio" class="rounded-2xl border border-amber-500/30 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Studio Top Bar -->
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="studioCategoryBadge" class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            STRING ASSIGNMENT
+          </span>
+          <h2 id="studioTitle" class="text-sm sm:text-base font-extrabold text-white">
+            Q1. First Non-Repeated Character
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap ml-auto justify-end">
+          <button onclick="stepTrace(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Backward">&lsaquo; Step</button>
+          <button onclick="stepTrace(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Forward">Step &rsaquo;</button>
+          <button onclick="resetTraceToFull()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Reset / Show Full Render">Reset</button>
+          <select id="traceSpeedSel" onchange="updateTraceSpeed()" class="px-2 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none cursor-pointer">
+            <option value="850">Slow</option>
+            <option value="450" selected>Normal</option>
+            <option value="180">Fast</option>
+          </select>
+          <span class="hidden sm:inline-block w-px h-5 bg-slate-800 mx-0.5"></span>
+          <button onclick="selectPrevNext(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Previous Question">
+            &larr; Prev
+          </button>
+          <button onclick="selectPrevNext(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Next Question">
+            Next &rarr;
+          </button>
+          <button onclick="copyActiveSnippet()" id="copySnippetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Copy Code
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE CODE READER FLOW BAR -->
+      <div class="px-5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-[11px] font-mono" id="traceStatusBar">
+          <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300" id="traceStepBadge">Full View</span>
+          <span class="text-slate-400 font-semibold" id="traceFlowText">Click Live Run, Step, or any code line</span>
+        </div>
+        <button onclick="togglePlayTrace()" id="playTraceBtn" class="ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg id="playTraceIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playTraceLabel">Live Run</span>
+        </button>
+      </div>
+
+      <!-- Studio Body: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+
+        <!-- LEFT: LIVE UI RENDERER -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-slate-900/60">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 font-mono">Live UI Render &amp; State</span>
+            </div>
+            <div id="liveVarWatch" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <p id="studioDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+
+          <!-- Interactive Visual Render Box -->
+          <div class="rounded-xl bg-[#070b14] border border-slate-800/90 p-4 min-h-[190px] flex flex-col justify-center gap-3 overflow-x-auto custom-scroll">
+            <div id="uiVisualCanvas" class="w-full space-y-2.5"></div>
+          </div>
+
+          <!-- Exact Java Console Output -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Java Console Output (System.out)</span>
+              <span id="expectedBadge" class="text-amber-300">Expected Output</span>
+            </div>
+            <pre id="studioConsolePre" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs leading-relaxed overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+
+        <!-- RIGHT: BACKGROUND JAVA SOURCE CODE (COLOR-CODED CODE READER) -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-[#0a0f1d]">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 font-mono">Code Reader &amp; Background Java</span>
+            </div>
+            <span id="studioMethodTag" class="text-[11px] font-mono text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
+              method()
+            </span>
+          </div>
+
+          <!-- Logic Breakdown Pills -->
+          <div id="logicBreakdown" class="flex flex-wrap gap-2"></div>
+
+          <!-- Highlighted Java Method Code -->
+          <div class="rounded-xl bg-[#060911] border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2 bg-slate-950/80 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+              <span>StringAssignment.java &mdash; Click any line to jump</span>
+              <span class="text-slate-500">Java 17+</span>
+            </div>
+            <div id="studioCodeContainer" class="p-3 overflow-x-auto custom-scroll max-h-[390px]">
+              <div id="studioCodePre" class="text-xs font-mono leading-relaxed text-slate-200 space-y-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Workspace Tabs (Matching Day 8 Pattern): Terminal Output vs Interactive Full Java Code -->
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Tabs Header -->
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-950 border-b border-slate-800 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tabTerm" onclick="showTab('term')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer">
+            Terminal Output
+          </button>
+          <button id="tabCode" onclick="showTab('code')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+            Interactive Full Java Code
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="runConsole('selected')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+            Run Selected
+          </button>
+          <button onclick="runConsole('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Re-Run</span>
+          </button>
+          <button id="copyFullBtn" onclick="copyFullCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition hidden cursor-pointer">
+            Copy Full .java
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Terminal Output -->
+      <div id="contentTerm" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[260px] max-h-[520px] custom-scroll">
+        <pre id="outputPre" class="text-emerald-400 whitespace-pre"></pre>
+      </div>
+
+      <!-- Tab 2: Interactive Full Java Code -->
+      <div id="contentCode" class="hidden bg-[#0a0f1d]">
+        <div class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 text-xs text-amber-200 flex items-center justify-between flex-wrap gap-2">
+          <span>Click any Java method block on the left to inspect its live UI render on the right.</span>
+          <span class="font-mono text-[11px] text-amber-300">Code &rarr; UI Sync Active</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+          <!-- Clickable Code Methods -->
+          <div id="interactiveCodeList" class="lg:col-span-7 p-4 space-y-3 max-h-[560px] overflow-y-auto custom-scroll"></div>
+          <!-- Sticky Live UI Mirror inside Code Tab -->
+          <div class="lg:col-span-5 p-5 bg-slate-900/70 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-xs font-bold font-mono uppercase text-emerald-400">Live UI Output Preview</span>
+              <span id="codeTabActiveTitle" class="text-xs font-bold text-white truncate max-w-[200px]"></span>
+            </div>
+            <div id="codeTabUiPreview" class="p-4 rounded-xl bg-[#070b14] border border-slate-800 min-h-[180px] flex flex-col justify-center gap-2 overflow-x-auto custom-scroll"></div>
+            <pre id="codeTabConsolePreview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Hub -->
+    <div class="pt-2 flex justify-between items-center text-xs text-slate-500">
+      <span>Core Java &bull; Java Tasks &bull; Day 9</span>
+      <a href="../../index.html" class="text-amber-400 hover:text-amber-300 transition">&larr; Back to Portal</a>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: EXACT 5 STRING ASSIGNMENT QUESTIONS
+    // =========================================================================
+    const ITEMS = [
+      {
+        id: 'q1',
+        num: 'Q1',
+        title: 'First Non-Repeated Character',
+        methodName: 'firstNonRepeatedChar("swiss")',
+        inputLabel: 'Input: swiss',
+        expectedLabel: 'Expected: w',
+        desc: 'Write a Java program to find the first character that appears only once in a String.',
+        logic: ['int[] freq = new int[256]', 'Pass 1: Count char frequencies', 'Pass 2: First freq[ch] == 1'],
+        consoleOut: 'Input: swiss\nFirst Non-Repeated Character: w',
+        code: `public static void firstNonRepeatedChar(String str) {
+    int[] freq = new int[256];
+    for (int i = 0; i < str.length(); i++) {
+        freq[str.charAt(i)]++;
+    }
+    char result = '\\0';
+    for (int i = 0; i < str.length(); i++) {
+        char ch = str.charAt(i);
+        if (freq[ch] == 1) {
+            result = ch;
+            break;
+        }
+    }
+    System.out.println("Input: " + str);
+    System.out.println("First Non-Repeated Character: " + result);
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 0, 2, 2, 2, 3, 3, 2, 2, 3, 3, 0],
+        steps: [
+          {
+            line: 2, nextLine: 3, block: 0,
+            note: 'Allocate ASCII frequency table freq[256] for str = "swiss"',
+            vars: { str: '"swiss"', len: 5 },
+            chars: ['s', 'w', 'i', 's', 's'], activeIdx: -1, matchIdx: -1,
+            pills: [{ k: 'Status', v: 'Ready to count' }],
+            console: []
+          },
+          {
+            line: 4, nextLine: 7, block: 1,
+            note: 'Pass 1 complete: s=3, w=1, i=1',
+            vars: { 'freq[s]': 3, 'freq[w]': 1, 'freq[i]': 1 },
+            chars: ['s', 'w', 'i', 's', 's'], activeIdx: -1, matchIdx: -1,
+            pills: [{ k: 's', v: 'count: 3' }, { k: 'w', v: 'count: 1' }, { k: 'i', v: 'count: 1' }],
+            console: []
+          },
+          {
+            line: 9, nextLine: 8, block: 2,
+            note: 'i=0: ch = \'s\', freq[\'s\'] = 3 != 1 -> continue',
+            vars: { i: 0, ch: "'s'", 'freq[ch]': 3 },
+            chars: ['s', 'w', 'i', 's', 's'], activeIdx: 0, matchIdx: -1,
+            pills: [{ k: 's', v: '3 (skip)' }, { k: 'w', v: '1' }, { k: 'i', v: '1' }],
+            console: []
+          },
+          {
+            line: 10, nextLine: 11, block: 3,
+            note: 'i=1: ch = \'w\', freq[\'w\'] == 1 -> result = \'w\' and break!',
+            vars: { i: 1, ch: "'w'", 'freq[ch]': 1, result: "'w'" },
+            chars: ['s', 'w', 'i', 's', 's'], activeIdx: 1, matchIdx: 1,
+            pills: [{ k: 's', v: '3' }, { k: 'w', v: '1 -> FIRST!', hi: true }, { k: 'i', v: '1' }],
+            console: []
+          },
+          {
+            line: 15, nextLine: 15, block: 3,
+            note: 'Print First Non-Repeated Character: w',
+            vars: { result: "'w'" },
+            chars: ['s', 'w', 'i', 's', 's'], activeIdx: -1, matchIdx: 1,
+            pills: [{ k: 'Output', v: 'w', hi: true }],
+            console: ['Input: swiss', 'First Non-Repeated Character: w']
+          }
+        ]
+      },
+      {
+        id: 'q2',
+        num: 'Q2',
+        title: 'Remove Duplicate Characters',
+        methodName: 'removeDuplicates("programming")',
+        inputLabel: 'Input: programming',
+        expectedLabel: 'Expected: progamin',
+        desc: 'Write a Java program to remove duplicate characters while maintaining the original order.',
+        logic: ['boolean[] seen = new boolean[256]', 'StringBuilder result', 'Append only if !seen[ch]'],
+        consoleOut: 'Input: programming\nAfter Removing Duplicates: progamin',
+        code: `public static void removeDuplicates(String str) {
+    boolean[] seen = new boolean[256];
+    StringBuilder result = new StringBuilder();
+    for (int i = 0; i < str.length(); i++) {
+        char ch = str.charAt(i);
+        if (!seen[ch]) {
+            seen[ch] = true;
+            result.append(ch);
+        }
+    }
+    System.out.println("Input: " + str);
+    System.out.println("After Removing Duplicates: " + result.toString());
+}`,
+        lineBlocks: [0, 0, 0, 1, 1, 2, 3, 3, 2, 1, 3, 3, 0],
+        steps: [
+          {
+            line: 2, nextLine: 4, block: 0,
+            note: 'Initialize boolean[] seen[256] and empty StringBuilder result',
+            vars: { str: '"programming"', result: '""' },
+            chars: ['p','r','o','g','r','a','m','m','i','n','g'], activeIdx: -1, kept: [],
+            pills: [{ k: 'result', v: '""' }],
+            console: []
+          },
+          {
+            line: 8, nextLine: 4, block: 3,
+            note: 'Indices 0..3 ("prog"): all unseen -> append p, r, o, g',
+            vars: { i: 3, ch: "'g'", result: '"prog"' },
+            chars: ['p','r','o','g','r','a','m','m','i','n','g'], activeIdx: 3, kept: [0,1,2,3],
+            pills: [{ k: 'result', v: '"prog"', hi: true }],
+            console: []
+          },
+          {
+            line: 6, nextLine: 4, block: 2,
+            note: 'i=4: \'r\' already seen[r]==true -> skipped! Then \'a\', \'m\' appended',
+            vars: { i: 6, ch: "'m'", result: '"progam"' },
+            chars: ['p','r','o','g','r','a','m','m','i','n','g'], activeIdx: 6, kept: [0,1,2,3,5,6], skipped: [4],
+            pills: [{ k: 'Skipped', v: 'r (dup)' }, { k: 'result', v: '"progam"', hi: true }],
+            console: []
+          },
+          {
+            line: 8, nextLine: 11, block: 3,
+            note: 'i=7..10: skip duplicate \'m\' & \'g\', append \'i\', \'n\' -> "progamin"',
+            vars: { result: '"progamin"' },
+            chars: ['p','r','o','g','r','a','m','m','i','n','g'], activeIdx: 10, kept: [0,1,2,3,5,6,8,9], skipped: [4,7,10],
+            pills: [{ k: 'Kept', v: 'p r o g a m i n', hi: true }, { k: 'Removed', v: 'r, m, g' }],
+            console: []
+          },
+          {
+            line: 12, nextLine: 12, block: 3,
+            note: 'Print final deduplicated string: progamin',
+            vars: { result: '"progamin"' },
+            chars: ['p','r','o','g','a','m','i','n'], activeIdx: -1, kept: [0,1,2,3,4,5,6,7],
+            pills: [{ k: 'Output', v: 'progamin', hi: true }],
+            console: ['Input: programming', 'After Removing Duplicates: progamin']
+          }
+        ]
+      },
+      {
+        id: 'q3',
+        num: 'Q3',
+        title: 'Check Anagram',
+        methodName: 'checkAnagram("listen", "silent")',
+        inputLabel: 'Input: listen, silent',
+        expectedLabel: 'Expected: Anagram',
+        desc: 'Write a Java program to check whether two Strings contain the same characters in a different order.',
+        logic: ['Normalize case & length check', 'counts[a.charAt(i)]++', 'counts[b.charAt(i)]--', 'Verify all counts == 0'],
+        consoleOut: 'Input: listen, silent\nOutput: Anagram',
+        code: `public static void checkAnagram(String s1, String s2) {
+    String a = s1.replaceAll("\\\\s+", "").toLowerCase();
+    String b = s2.replaceAll("\\\\s+", "").toLowerCase();
+    boolean isAnagram = a.length() == b.length();
+    if (isAnagram) {
+        int[] counts = new int[256];
+        for (int i = 0; i < a.length(); i++) {
+            counts[a.charAt(i)]++;
+            counts[b.charAt(i)]--;
+        }
+        for (int c : counts) {
+            if (c != 0) { isAnagram = false; break; }
+        }
+    }
+    System.out.println("Input: " + s1 + ", " + s2);
+    System.out.println("Output: " + (isAnagram ? "Anagram" : "Not Anagram"));
+}`,
+        lineBlocks: [0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 3, 1, 1, 3, 3, 0],
+        steps: [
+          {
+            line: 4, nextLine: 6, block: 1,
+            note: 'Lengths match: a="listen" (6) == b="silent" (6)',
+            vars: { a: '"listen"', b: '"silent"', 'len': 6 },
+            chars: ['l','i','s','t','e','n'], chars2: ['s','i','l','e','n','t'], activeIdx: -1,
+            pills: [{ k: 'Length Check', v: '6 == 6 (OK)', hi: true }],
+            console: []
+          },
+          {
+            line: 8, nextLine: 9, block: 2,
+            note: 'i=0..2: increment from "listen", decrement from "silent"',
+            vars: { i: 2, netDiff: 'l:0, s:0, i:+1/-1=0' },
+            chars: ['l','i','s','t','e','n'], chars2: ['s','i','l','e','n','t'], activeIdx: 2,
+            pills: [{ k: 'l', v: '0' }, { k: 'i', v: '0' }, { k: 's', v: '+1' }],
+            console: []
+          },
+          {
+            line: 9, nextLine: 11, block: 2,
+            note: 'Loop complete (i=5): every character count balances to 0!',
+            vars: { i: 5, l: 0, i_c: 0, s: 0, t: 0, e: 0, n: 0 },
+            chars: ['l','i','s','t','e','n'], chars2: ['s','i','l','e','n','t'], activeIdx: 5,
+            pills: [{ k: 'All 6 Chars', v: 'Net count = 0', hi: true }],
+            console: []
+          },
+          {
+            line: 16, nextLine: 16, block: 3,
+            note: 'No non-zero counts found -> isAnagram = true -> Output: Anagram',
+            vars: { isAnagram: true },
+            chars: ['l','i','s','t','e','n'], chars2: ['s','i','l','e','n','t'], activeIdx: -1, matchAll: true,
+            pills: [{ k: 'Output', v: 'Anagram', hi: true }],
+            console: ['Input: listen, silent', 'Output: Anagram']
+          }
+        ]
+      },
+      {
+        id: 'q4',
+        num: 'Q4',
+        title: 'Reverse Each Word',
+        methodName: 'reverseEachWord("Java is easy")',
+        inputLabel: 'Input: Java is easy',
+        expectedLabel: 'Expected: avaJ si ysae',
+        desc: 'Write a Java program to reverse each word in a sentence without changing the order of the words.',
+        logic: ['sentence.split(" ")', 'Reverse each word char-by-char', 'Keep original word order'],
+        consoleOut: 'Input: Java is easy\nOutput: avaJ si ysae',
+        code: `public static void reverseEachWord(String sentence) {
+    String[] words = sentence.split(" ");
+    StringBuilder output = new StringBuilder();
+    for (int i = 0; i < words.length; i++) {
+        String word = words[i];
+        StringBuilder rev = new StringBuilder();
+        for (int j = word.length() - 1; j >= 0; j--) {
+            rev.append(word.charAt(j));
+        }
+        output.append(rev);
+        if (i < words.length - 1) output.append(" ");
+    }
+    System.out.println("Input: " + sentence);
+    System.out.println("Output: " + output.toString());
+}`,
+        lineBlocks: [0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 1, 3, 3, 0],
+        steps: [
+          {
+            line: 2, nextLine: 4, block: 0,
+            note: 'Split sentence into 3 words: ["Java", "is", "easy"]',
+            vars: { words: '["Java", "is", "easy"]' },
+            words: [{ orig: 'Java', rev: '?' }, { orig: 'is', rev: '?' }, { orig: 'easy', rev: '?' }],
+            pills: [{ k: 'Word Count', v: '3' }],
+            console: []
+          },
+          {
+            line: 10, nextLine: 4, block: 3,
+            note: 'i=0: reverse "Java" backward -> "avaJ"',
+            vars: { i: 0, word: '"Java"', rev: '"avaJ"' },
+            words: [{ orig: 'Java', rev: 'avaJ', active: true }, { orig: 'is', rev: '?' }, { orig: 'easy', rev: '?' }],
+            pills: [{ k: 'output', v: '"avaJ "' }],
+            console: []
+          },
+          {
+            line: 10, nextLine: 4, block: 3,
+            note: 'i=1: reverse "is" backward -> "si"',
+            vars: { i: 1, word: '"is"', rev: '"si"' },
+            words: [{ orig: 'Java', rev: 'avaJ', done: true }, { orig: 'is', rev: 'si', active: true }, { orig: 'easy', rev: '?' }],
+            pills: [{ k: 'output', v: '"avaJ si "' }],
+            console: []
+          },
+          {
+            line: 10, nextLine: 13, block: 3,
+            note: 'i=2: reverse "easy" backward -> "ysae"',
+            vars: { i: 2, word: '"easy"', rev: '"ysae"' },
+            words: [{ orig: 'Java', rev: 'avaJ', done: true }, { orig: 'is', rev: 'si', done: true }, { orig: 'easy', rev: 'ysae', active: true }],
+            pills: [{ k: 'output', v: '"avaJ si ysae"', hi: true }],
+            console: []
+          },
+          {
+            line: 14, nextLine: 14, block: 3,
+            note: 'Print final sentence with reversed words: avaJ si ysae',
+            vars: { output: '"avaJ si ysae"' },
+            words: [{ orig: 'Java', rev: 'avaJ', done: true }, { orig: 'is', rev: 'si', done: true }, { orig: 'easy', rev: 'ysae', done: true }],
+            pills: [{ k: 'Output', v: 'avaJ si ysae', hi: true }],
+            console: ['Input: Java is easy', 'Output: avaJ si ysae']
+          }
+        ]
+      },
+      {
+        id: 'q5',
+        num: 'Q5',
+        title: 'Second Most Repeated Character',
+        methodName: 'secondMostRepeatedChar("aabbcccdddd")',
+        inputLabel: 'Input: aabbcccdddd',
+        expectedLabel: 'Expected: c (frequency: 3)',
+        desc: 'Write a Java program to find the second most frequently occurring character in a String.',
+        logic: ['int[] freq = new int[256]', 'Track firstMax & secondMax', 'Update secondChar when firstMax shifts'],
+        consoleOut: 'Input: aabbcccdddd\nSecond Most Repeated Character: c (frequency: 3)',
+        code: `public static void secondMostRepeatedChar(String str) {
+    int[] freq = new int[256];
+    for (int i = 0; i < str.length(); i++) {
+        freq[str.charAt(i)]++;
+    }
+    int firstMax = 0, secondMax = 0;
+    char firstChar = '\\0', secondChar = '\\0';
+    for (int i = 0; i < str.length(); i++) {
+        char ch = str.charAt(i);
+        int f = freq[ch];
+        if (f == 0 || ch == firstChar || ch == secondChar) continue;
+        if (f > firstMax) {
+            secondMax = firstMax; secondChar = firstChar;
+            firstMax = f; firstChar = ch;
+        } else if (f > secondMax && f < firstMax) {
+            secondMax = f; secondChar = ch;
+        }
+    }
+    System.out.println("Input: " + str);
+    System.out.println("Second Most Repeated Character: " + secondChar + " (frequency: " + secondMax + ")");
+}`,
+        lineBlocks: [0, 0, 1, 1, 1, 0, 0, 2, 2, 2, 2, 3, 3, 3, 2, 3, 2, 2, 3, 3, 0],
+        steps: [
+          {
+            line: 4, nextLine: 6, block: 1,
+            note: 'Frequency table built: a=2, b=2, c=3, d=4',
+            vars: { a: 2, b: 2, c: 3, d: 4 },
+            freqBars: [{ ch: 'a', f: 2 }, { ch: 'b', f: 2 }, { ch: 'c', f: 3 }, { ch: 'd', f: 4 }],
+            pills: [{ k: 'firstMax', v: 0 }, { k: 'secondMax', v: 0 }],
+            console: []
+          },
+          {
+            line: 14, nextLine: 8, block: 2,
+            note: 'ch=\'a\' (f=2 > 0) -> firstMax = 2 (\'a\'), secondMax = 0',
+            vars: { ch: "'a'", firstChar: "'a'", firstMax: 2, secondMax: 0 },
+            freqBars: [{ ch: 'a', f: 2, role: '1st' }, { ch: 'b', f: 2 }, { ch: 'c', f: 3 }, { ch: 'd', f: 4 }],
+            pills: [{ k: '1st', v: 'a (2)' }, { k: '2nd', v: '-' }],
+            console: []
+          },
+          {
+            line: 13, nextLine: 8, block: 3,
+            note: 'ch=\'c\' (f=3 > 2) -> demote \'a\' to 2nd, firstMax = 3 (\'c\')',
+            vars: { ch: "'c'", firstChar: "'c'", firstMax: 3, secondChar: "'a'", secondMax: 2 },
+            freqBars: [{ ch: 'a', f: 2, role: '2nd' }, { ch: 'b', f: 2 }, { ch: 'c', f: 3, role: '1st' }, { ch: 'd', f: 4 }],
+            pills: [{ k: '1st', v: 'c (3)' }, { k: '2nd', v: 'a (2)' }],
+            console: []
+          },
+          {
+            line: 13, nextLine: 19, block: 3,
+            note: 'ch=\'d\' (f=4 > 3) -> demote \'c\' to 2nd (freq 3), firstMax = 4 (\'d\')',
+            vars: { ch: "'d'", firstChar: "'d'", firstMax: 4, secondChar: "'c'", secondMax: 3 },
+            freqBars: [{ ch: 'a', f: 2 }, { ch: 'b', f: 2 }, { ch: 'c', f: 3, role: '2nd' }, { ch: 'd', f: 4, role: '1st' }],
+            pills: [{ k: '1st', v: 'd (4)' }, { k: '2nd', v: 'c (3)', hi: true }],
+            console: []
+          },
+          {
+            line: 20, nextLine: 20, block: 3,
+            note: 'Print Second Most Repeated Character: c (frequency: 3)',
+            vars: { secondChar: "'c'", secondMax: 3 },
+            freqBars: [{ ch: 'a', f: 2 }, { ch: 'b', f: 2 }, { ch: 'c', f: 3, role: '2nd' }, { ch: 'd', f: 4, role: '1st' }],
+            pills: [{ k: 'Output', v: 'c (frequency: 3)', hi: true }],
+            console: ['Input: aabbcccdddd', 'Second Most Repeated Character: c (frequency: 3)']
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LIVE CODE READER TRACER
+    // =========================================================================
+    let activeId = 'q1';
+    let traceIdx = -1;
+    let traceTimer = null;
+    let traceSpeed = 450;
+
+    const BLOCK_DEFS = [
+      { id: 0, name: '1. Setup / Init', border: 'border-rose-500', bg: 'bg-rose-500/20', text: 'text-rose-300', pill: 'bg-rose-500/15 text-rose-300 border-rose-500/40', dot: 'bg-rose-400' },
+      { id: 1, name: '2. Outer Loop / Check', border: 'border-amber-500', bg: 'bg-amber-500/20', text: 'text-amber-300', pill: 'bg-amber-500/15 text-amber-300 border-amber-500/40', dot: 'bg-amber-400' },
+      { id: 2, name: '3. Condition / Scan', border: 'border-sky-500', bg: 'bg-sky-500/20', text: 'text-sky-300', pill: 'bg-sky-500/15 text-sky-300 border-sky-500/40', dot: 'bg-sky-400' },
+      { id: 3, name: '4. Result / Output', border: 'border-emerald-500', bg: 'bg-emerald-500/20', text: 'text-emerald-300', pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400' }
+    ];
+
+    function stopTracePlay() {
+      if (traceTimer) { clearInterval(traceTimer); traceTimer = null; }
+      const btn = document.getElementById('playTraceBtn');
+      const icon = document.getElementById('playTraceIcon');
+      const lbl = document.getElementById('playTraceLabel');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer';
+      if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      if (lbl) lbl.textContent = 'Live Run';
+    }
+
+    function updateTraceSpeed() {
+      traceSpeed = Number(document.getElementById('traceSpeedSel').value) || 450;
+      if (traceTimer) { stopTracePlay(); togglePlayTrace(); }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('taskGrid');
+      grid.innerHTML = ITEMS.map(item => {
+        const isActive = item.id === activeId;
+        return `
+          <button onclick="selectItem('${item.id}')" class="group text-left p-3.5 rounded-xl border transition-all duration-150 cursor-pointer flex flex-col justify-between gap-2 ${
+            isActive
+              ? 'bg-amber-500/15 border-amber-400 shadow-lg shadow-amber-500/10 ring-1 ring-amber-400/50'
+              : 'bg-slate-900/90 border-slate-800 hover:border-slate-600 hover:bg-slate-800/80'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-md ${
+                isActive ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400 group-hover:text-slate-200'
+              }">${item.num}</span>
+              <span class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">${escapeHtml(item.expectedLabel)}</span>
+            </div>
+            <div class="text-xs font-bold leading-snug ${isActive ? 'text-amber-200' : 'text-slate-200 group-hover:text-white'}">
+              ${escapeHtml(item.title)}
+            </div>
+            <div class="text-[10px] font-mono text-slate-400">${escapeHtml(item.inputLabel)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectItem(id, scroll = true) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeId = id;
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      if (scroll) {
+        document.getElementById('liveStudio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function selectPrevNext(dir) {
+      const idx = ITEMS.findIndex(x => x.id === activeId);
+      const nextIdx = (idx + dir + ITEMS.length) % ITEMS.length;
+      selectItem(ITEMS[nextIdx].id, false);
+    }
+
+    function renderVisualInto(container, item, step) {
+      const display = step || item.steps[item.steps.length - 1];
+      let html = '';
+
+      if (display.chars) {
+        const makeRow = (arr, label, isSecond) => `
+          <div>
+            ${label ? `<div class="text-[10px] font-mono text-slate-400 mb-1">${label}</div>` : ''}
+            <div class="flex flex-wrap gap-1.5">
+              ${arr.map((ch, idx) => {
+                const isMatch = (!isSecond && display.matchIdx === idx) || display.matchAll || (display.kept && display.kept.includes(idx));
+                const isSkip = !isSecond && display.skipped && display.skipped.includes(idx);
+                const isAct = display.activeIdx === idx;
+                let cls = 'bg-slate-900 border-slate-700 text-slate-200';
+                if (isMatch) cls = 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 font-extrabold';
+                else if (isSkip) cls = 'bg-rose-500/15 border-rose-500/40 text-rose-300 line-through opacity-60';
+                if (isAct) cls += ' ring-2 ring-amber-400';
+                return `<div class="cell-pop px-2.5 py-1.5 rounded-lg border font-mono text-xs flex flex-col items-center min-w-[34px] ${cls}">
+                  <span>${escapeHtml(ch)}</span>
+                  <span class="text-[9px] text-slate-500">${idx}</span>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        html += makeRow(display.chars, display.chars2 ? 'String a ("listen"):' : 'Characters:', false);
+        if (display.chars2) html += makeRow(display.chars2, 'String b ("silent"):', true);
+      }
+
+      if (display.words) {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${display.words.map(w => `
+            <div class="cell-pop p-2.5 rounded-lg border ${
+              w.active ? 'bg-amber-500/15 border-amber-400/60' : w.done ? 'bg-emerald-500/15 border-emerald-500/40' : 'bg-slate-900 border-slate-800'
+            }">
+              <div class="text-[10px] font-mono text-slate-400">${escapeHtml(w.orig)}</div>
+              <div class="text-sm font-mono font-extrabold ${w.done || w.active ? 'text-emerald-300' : 'text-slate-500'} mt-0.5">&rarr; ${escapeHtml(w.rev)}</div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+
+      if (display.freqBars) {
+        html += `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          ${display.freqBars.map(b => `
+            <div class="cell-pop p-2.5 rounded-lg border ${
+              b.role === '2nd' ? 'bg-emerald-500/20 border-emerald-400/60' : b.role === '1st' ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900 border-slate-800'
+            }">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="font-extrabold text-white">'${escapeHtml(b.ch)}'</span>
+                <span class="${b.role === '2nd' ? 'text-emerald-300' : 'text-amber-300'} font-bold">freq: ${b.f}</span>
+              </div>
+              <div class="text-[10px] font-mono mt-1 ${b.role ? 'text-emerald-300 font-bold' : 'text-slate-500'}">
+                ${b.role === '1st' ? '1st Most' : b.role === '2nd' ? '2nd Most (Answer)' : 'Candidate'}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+
+      if (display.pills && display.pills.length) {
+        html += `<div class="flex flex-wrap gap-2 pt-1">
+          ${display.pills.map(p => `
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
+              p.hi ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-bold' : 'bg-slate-900 border-slate-700 text-slate-300'
+            }">${escapeHtml(p.k)}: <strong class="text-white">${escapeHtml(String(p.v))}</strong></span>
+          `).join('')}
+        </div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderStudio() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('studioTitle').textContent = `${item.num}. ${item.title}`;
+      document.getElementById('studioDesc').textContent = item.desc;
+      document.getElementById('studioMethodTag').textContent = item.methodName;
+      document.getElementById('expectedBadge').textContent = `${item.inputLabel} • ${item.expectedLabel}`;
+
+      document.getElementById('logicBreakdown').innerHTML = item.logic.map((stepTxt, idx) => {
+        const b = BLOCK_DEFS[idx % BLOCK_DEFS.length];
+        return `<button onclick="jumpToBlock(${b.id})" class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${b.pill} hover:brightness-125 transition cursor-pointer flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full ${b.dot}"></span>
+          <span>${escapeHtml(stepTxt)}</span>
+        </button>`;
+      }).join('');
+
+      applyTraceFrame();
+    }
+
+    function renderCodeLinesWithState(code) {
+      const lines = code.split('\n');
+      const activeStep = (traceIdx >= 0 && ITEMS.find(x => x.id === activeId).steps[traceIdx]) || null;
+      const activeLineNum = activeStep ? activeStep.line : -1;
+
+      document.getElementById('studioCodePre').innerHTML = lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isActive = lineNum === activeLineNum;
+        const arrow = isActive ? '<span class="w-3 inline-block font-extrabold text-emerald-400 shrink-0">&#9654;</span>' : '<span class="w-3 inline-block shrink-0"></span>';
+
+        return `<div onclick="jumpToLine(${lineNum})" data-line="${lineNum}" class="flex items-center gap-1.5 px-2 py-0.5 rounded transition-all cursor-pointer hover:bg-slate-800/50 ${isActive ? 'day9-line-active' : ''}">
+          ${arrow}
+          <span class="w-5 text-right select-none shrink-0 text-[11px] ${isActive ? 'text-emerald-400 font-bold' : 'text-slate-600'}">${lineNum}</span>
+          <span class="day9-line-text whitespace-pre transition-colors">${highlightJavaTokens(line)}</span>
+        </div>`;
+      }).join('');
+
+      if (activeLineNum > 0) {
+        const activeEl = document.querySelector(`#studioCodePre [data-line="${activeLineNum}"]`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function applyTraceFrame() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const step = traceIdx >= 0 ? item.steps[traceIdx] : null;
+      const varWatch = document.getElementById('liveVarWatch');
+      const stepBadge = document.getElementById('traceStepBadge');
+      const flowText = document.getElementById('traceFlowText');
+
+      renderVisualInto(document.getElementById('uiVisualCanvas'), item, step);
+
+      if (!step) {
+        varWatch.innerHTML = '';
+        stepBadge.textContent = 'Full View';
+        stepBadge.className = 'px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300';
+        flowText.textContent = 'Click Live Run, Step, or any code line';
+        document.getElementById('studioConsolePre').textContent = item.consoleOut;
+        renderCodeLinesWithState(item.code);
+        return;
+      }
+
+      stepBadge.textContent = `${traceIdx + 1} / ${item.steps.length}`;
+      stepBadge.className = 'px-2 py-0.5 rounded border font-bold bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      flowText.innerHTML = `<span class="text-emerald-400 font-bold">Line ${step.line} &rarr; Line ${step.nextLine}</span> <span class="text-slate-400">&bull; ${escapeHtml(step.note)}</span>`;
+
+      varWatch.innerHTML = Object.entries(step.vars || {}).map(([k, v]) =>
+        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300">${escapeHtml(k)}=<strong class="text-white">${escapeHtml(String(v))}</strong></span>`
+      ).join('');
+
+      document.getElementById('studioConsolePre').textContent = step.console && step.console.length ? step.console.join('\n') : '// Running...';
+      renderCodeLinesWithState(item.code);
+    }
+
+    function togglePlayTrace() {
+      if (traceTimer) { stopTracePlay(); return; }
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx >= item.steps.length - 1) traceIdx = -1;
+      const btn = document.getElementById('playTraceBtn');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-950 hover:bg-red-900 text-red-200 border border-red-600 transition flex items-center gap-1.5 cursor-pointer';
+      document.getElementById('playTraceIcon').innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      document.getElementById('playTraceLabel').textContent = 'Pause';
+
+      const advance = () => {
+        if (traceIdx < item.steps.length - 1) {
+          traceIdx++;
+          applyTraceFrame();
+        } else {
+          stopTracePlay();
+        }
+      };
+      advance();
+      traceTimer = setInterval(advance, traceSpeed);
+    }
+
+    function stepTrace(dir) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      if (traceIdx < 0) traceIdx = dir > 0 ? 0 : item.steps.length - 1;
+      else traceIdx = Math.max(0, Math.min(item.steps.length - 1, traceIdx + dir));
+      applyTraceFrame();
+    }
+
+    function resetTraceToFull() {
+      stopTracePlay();
+      traceIdx = -1;
+      applyTraceFrame();
+    }
+
+    function jumpToLine(lineNum) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.line === lineNum);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      } else {
+        const bId = item.lineBlocks[lineNum - 1] ?? 0;
+        jumpToBlock(bId);
+      }
+    }
+
+    function jumpToBlock(blockId) {
+      stopTracePlay();
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const found = item.steps.findIndex(s => s.block === blockId);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE FULL CODE TAB
+    // =========================================================================
+    function renderInteractiveCodeList() {
+      const container = document.getElementById('interactiveCodeList');
+      container.innerHTML = ITEMS.map(item => {
+        const isSel = item.id === activeId;
+        return `
+          <div onclick="selectItem('${item.id}', false)" class="rounded-xl border transition cursor-pointer overflow-hidden ${
+            isSel ? 'border-amber-400 bg-slate-900 ring-1 ring-amber-400/40' : 'border-slate-800 bg-slate-950/70 hover:border-slate-600'
+          }">
+            <div class="px-3.5 py-2 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${isSel ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${item.num}</span>
+                <span class="text-xs font-bold text-white">${item.title}</span>
+              </div>
+              <span class="text-[10px] font-mono ${isSel ? 'text-emerald-400' : 'text-slate-500'}">
+                ${isSel ? '● Rendering in UI' : 'Click to Render UI'}
+              </span>
+            </div>
+            <pre class="p-3.5 text-[11px] font-mono leading-relaxed text-slate-300 overflow-x-auto custom-scroll">${escapeHtml(item.code)}</pre>
+          </div>
+        `;
+      }).join('');
+
+      const activeItem = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('codeTabActiveTitle').textContent = `${activeItem.num}. ${activeItem.title}`;
+      renderVisualInto(document.getElementById('codeTabUiPreview'), activeItem, null);
+      document.getElementById('codeTabConsolePreview').textContent = activeItem.consoleOut;
+    }
+
+    // =========================================================================
+    // HELPERS, TABS & CLIPBOARD
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJavaTokens(line) {
+      const tokenRegex = /(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(public|static|void|int|double|boolean|char|String|StringBuilder|for|if|else|new|return|break|continue)\b|\b(System\.out\.println)\b/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      tokenRegex.lastIndex = 0;
+      while ((match = tokenRegex.exec(line)) !== null) {
+        if (match.index > lastIndex) out += escapeHtml(line.slice(lastIndex, match.index));
+        if (match[1]) out += `<span class="text-slate-500 italic">${escapeHtml(match[1])}</span>`;
+        else if (match[2]) out += `<span class="text-emerald-300">${escapeHtml(match[2])}</span>`;
+        else if (match[3]) out += `<span class="text-amber-400 font-semibold">${escapeHtml(match[3])}</span>`;
+        else if (match[4]) out += `<span class="text-sky-300">${escapeHtml(match[4])}</span>`;
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < line.length) out += escapeHtml(line.slice(lastIndex));
+      return out || '&nbsp;';
+    }
+
+    function getFullJavaSource() {
+      const body = ITEMS.map(i => `    // ${i.num}. ${i.title}\n` + i.code.split('\n').map(l => '    ' + l).join('\n')).join('\n\n');
+      return `// Day 9 - String Assignment (5 Core String Problems)\npublic class StringAssignment {\n\n${body}\n\n    public static void main(String[] args) {\n        firstNonRepeatedChar("swiss");\n        removeDuplicates("programming");\n        checkAnagram("listen", "silent");\n        reverseEachWord("Java is easy");\n        secondMostRepeatedChar("aabbcccdddd");\n    }\n}`;
+    }
+
+    function showTab(tab) {
+      const isTerm = tab === 'term';
+      document.getElementById('contentTerm').classList.toggle('hidden', !isTerm);
+      document.getElementById('contentCode').classList.toggle('hidden', isTerm);
+      document.getElementById('copyFullBtn').classList.toggle('hidden', isTerm);
+
+      const tabTerm = document.getElementById('tabTerm');
+      const tabCode = document.getElementById('tabCode');
+      if (isTerm) {
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      } else {
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      }
+    }
+
+    function runConsole(mode, switchTab = true) {
+      if (switchTab) showTab('term');
+      const out = document.getElementById('outputPre');
+      let text = `=== Compiling & Running StringAssignment.java ===\n\n`;
+      const targets = mode === 'selected' ? [ITEMS.find(x => x.id === activeId) || ITEMS[0]] : ITEMS;
+      targets.forEach(item => {
+        text += `------------------------------------------------------------\n`;
+        text += `  [${item.num}] ${item.title}  ->  ${item.methodName}\n`;
+        text += `------------------------------------------------------------\n`;
+        text += item.consoleOut + '\n\n';
+      });
+      out.textContent = text.trimEnd();
+    }
+
+    function copyWithFeedback(text, btn, origLabel) {
+      const done = () => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        setTimeout(() => {
+          btn.textContent = origLabel;
+          btn.classList.remove('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function copyActiveSnippet() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      copyWithFeedback(item.code, document.getElementById('copySnippetBtn'), 'Copy Code');
+    }
+
+    function copyFullCode() {
+      copyWithFeedback(getFullJavaSource(), document.getElementById('copyFullBtn'), 'Copy Full .java');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      runConsole('all', false);
+    });
+  </script>
+</body>
+</html>

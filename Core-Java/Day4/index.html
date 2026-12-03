@@ -124,6 +124,9 @@
 
     </div>
 
+    <!-- Live Step-by-Step Code Reader Studio -->
+    <div id="liveCodeFlowMount"></div>
+
     <!-- Workspace Tabs: Terminal Output vs Java Code -->
     <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
       
@@ -141,7 +144,7 @@
         <div class="flex items-center gap-2">
           <button id="runBtn" onclick="runTask('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <span id="runText">Run All 5 Tasks</span>
+            <span id="runText">Re-Run</span>
           </button>
           <button id="copyBtn" onclick="copyCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition hidden">
             Copy Code
@@ -439,7 +442,7 @@ All 5 tasks executed successfully in loop iteration.`
       txt.textContent = 'Running...';
       setTimeout(() => {
         el.textContent = taskOutputs[taskKey] || taskOutputs['all'];
-        txt.textContent = 'Re-Run All';
+        txt.textContent = 'Re-Run';
       }, 250);
     }
 
@@ -457,5 +460,8 @@ All 5 tasks executed successfully in loop iteration.`
     });
   </script>
 
+  <script src="../../assets/js/code-flow-studio.js"></script>
+  <script src="../../assets/js/java-traces.js"></script>
+  <script>if (window.CodeFlowStudio && window.JAVA_LIVE_TRACES && window.JAVA_LIVE_TRACES[4]) CodeFlowStudio.mount('#liveCodeFlowMount', window.JAVA_LIVE_TRACES[4]);</script>
 </body>
 </html>

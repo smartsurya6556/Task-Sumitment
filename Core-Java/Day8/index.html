@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java — Day 8: Jagged Arrays &amp; 20 Pattern Programs | DevTask HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes cellPop {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .cell-pop {
+      animation: cellPop 0.22s ease-out both;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #090d16; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .day8-line-active .day8-line-text,
+    .day8-line-active .day8-line-text * {
+      color: #4ade80 !important;
+      font-weight: 800 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <div class="max-w-6xl mx-auto space-y-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="../../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>&larr; DevTask HUB</span>
+        </a>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          Java Tasks &bull; Day 8
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="./JaggedArrayAndPatterns.java" download="JaggedArrayAndPatterns.java" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .java</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Title Section -->
+    <div class="space-y-2">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">Assignment 8</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Jagged Arrays &amp; Pattern Programs <span class="text-slate-400 font-semibold text-lg sm:text-2xl">(3 Jagged Tasks + All 20 Essential Patterns)</span>
+      </h1>
+      <p class="text-sm text-slate-400 max-w-3xl">
+        Click or touch any <span class="text-amber-300 font-semibold">Pattern</span>, <span class="text-emerald-300 font-semibold">Jagged Array</span>, or <span class="text-sky-300 font-semibold">Java Method Code</span> below to immediately inspect how it renders in the live UI alongside its exact background Java code.
+      </p>
+    </div>
+
+    <!-- 4 Concept Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-400 font-mono">1. Jagged Array</span>
+          <span class="text-[10px] text-slate-500 font-mono">int[n][]</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Ragged 2D Memory</h3>
+        <p class="text-xs text-slate-400">
+          Each row allocates an independent array length <code class="text-emerald-300">arr[i] = new int[size]</code>, ideal for triangular &amp; batch data.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-400 font-mono">2. Nested Loops</span>
+          <span class="text-[10px] text-slate-500 font-mono">Rows &times; Cols</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Space &amp; Symbol Control</h3>
+        <p class="text-xs text-slate-400">
+          Outer loop <code class="text-amber-300">i</code> drives rows while inner loops manage leading spaces, stars, or numbers.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 font-mono">3. 20 Patterns</span>
+          <span class="text-[10px] text-slate-500 font-mono">Assignment Chart</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Pyramids, Hollow &amp; Mirror</h3>
+        <p class="text-xs text-slate-400">
+          Includes Square Hollow, Palindrome, Rhombus, Diamond, Butterfly, K-Pattern, and Mirror Triangles.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-rose-400 font-mono">4. Interactive Sync</span>
+          <span class="text-[10px] text-slate-500 font-mono">UI &harr; Code</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Click Pattern or Code</h3>
+        <p class="text-xs text-slate-400">
+          Touch any card or Java method block to render its visual UI grid and view the background logic live.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Interactive Filter & Size Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2" id="filterBar">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer">
+          All (23)
+        </button>
+        <button onclick="setFilter('jagged')" data-filter="jagged" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          Jagged Arrays (3)
+        </button>
+        <button onclick="setFilter('star')" data-filter="star" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          Star Patterns (12)
+        </button>
+        <button onclick="setFilter('number')" data-filter="number" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer">
+          Number Patterns (8)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-mono text-slate-400">Rows (n):</span>
+        <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800" id="sizeBar">
+          <button onclick="setRowSize(4)" data-size="4" class="size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer">4</button>
+          <button onclick="setRowSize(5)" data-size="5" class="size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer">5</button>
+          <button onclick="setRowSize(6)" data-size="6" class="size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer">6</button>
+          <button onclick="setRowSize(7)" data-size="7" class="size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer">7</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pattern & Jagged Array Clickable Grid -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300 font-mono">
+          Select Any Pattern or Jagged Array to Render UI &amp; Inspect Background Code
+        </h2>
+        <span id="visibleCountLabel" class="text-xs font-mono text-slate-500">Showing 23 items</span>
+      </div>
+      <div id="patternGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- LIVE SPLIT STUDIO: UI RENDER (LEFT) + BACKGROUND JAVA CODE (RIGHT) -->
+    <section id="liveStudio" class="rounded-2xl border border-amber-500/30 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Studio Top Bar -->
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="studioCategoryBadge" class="text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            JAGGED ARRAY
+          </span>
+          <h2 id="studioTitle" class="text-sm sm:text-base font-extrabold text-white">
+            J1. Basic Jagged Array
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap ml-auto justify-end">
+          <button onclick="stepTrace(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Backward">&lsaquo; Step</button>
+          <button onclick="stepTrace(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Step Forward">Step &rsaquo;</button>
+          <button onclick="resetTraceToFull()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Reset / Show Full Render">Reset</button>
+          <select id="traceSpeedSel" onchange="updateTraceSpeed()" class="px-2 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-slate-300 focus:outline-none cursor-pointer">
+            <option value="650">Slow</option>
+            <option value="320" selected>Normal</option>
+            <option value="120">Fast</option>
+          </select>
+          <span class="hidden sm:inline-block w-px h-5 bg-slate-800 mx-0.5"></span>
+          <button onclick="selectPrevNext(-1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Previous Pattern">
+            &larr; Prev
+          </button>
+          <button onclick="selectPrevNext(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer" title="Next Pattern">
+            Next &rarr;
+          </button>
+          <button onclick="copyActiveSnippet()" id="copySnippetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition cursor-pointer">
+            Copy Method Code
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE CODE READER FLOW BAR -->
+      <div class="px-5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-[11px] font-mono" id="traceStatusBar">
+          <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300" id="traceStepBadge">Full View</span>
+          <span class="text-slate-400 font-semibold" id="traceFlowText">Click Live Run, Step, or any code line</span>
+        </div>
+        <button onclick="togglePlayTrace()" id="playTraceBtn" class="ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg id="playTraceIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playTraceLabel">Live Run</span>
+        </button>
+      </div>
+
+      <!-- Studio Body: 2 Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+
+        <!-- LEFT: LIVE UI RENDERER -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-slate-900/60">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 font-mono">Live UI Render</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="liveVarWatch" class="flex flex-wrap gap-1.5"></div>
+              <span id="studioDimBadge" class="text-[11px] font-mono text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded-lg border border-slate-800">
+                n = 5
+              </span>
+            </div>
+          </div>
+
+          <p id="studioDesc" class="text-xs text-slate-400 leading-relaxed"></p>
+
+          <!-- Interactive Visual Matrix / Memory Render -->
+          <div class="rounded-xl bg-[#070b14] border border-slate-800/90 p-4 min-h-[210px] flex flex-col justify-center items-center overflow-x-auto custom-scroll">
+            <div id="uiVisualCanvas" class="w-full flex flex-col items-center justify-center gap-1.5"></div>
+          </div>
+
+          <!-- Exact Java Console Output for Selected Item -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Java Console Output (System.out)</span>
+              <span id="hoverCellInfo" class="text-amber-300">Hover cells to inspect [row][col]</span>
+            </div>
+            <pre id="studioConsolePre" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs leading-relaxed overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+
+        <!-- RIGHT: BACKGROUND JAVA SOURCE CODE (COLOR-CODED CODE READER) -->
+        <div class="lg:col-span-6 p-5 space-y-4 bg-[#0a0f1d]">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 font-mono">Code Reader &amp; Background Java</span>
+            </div>
+            <span id="studioMethodTag" class="text-[11px] font-mono text-sky-300 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
+              method()
+            </span>
+          </div>
+
+          <!-- Logic Breakdown Pills -->
+          <div id="logicBreakdown" class="flex flex-wrap gap-2"></div>
+
+          <!-- Highlighted Java Method Code -->
+          <div class="rounded-xl bg-[#060911] border border-slate-800 overflow-hidden">
+            <div class="flex items-center justify-between px-3.5 py-2 bg-slate-950/80 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+              <span>JaggedArrayAndPatterns.java &mdash; Click any line to jump</span>
+              <span class="text-slate-500">Java 17+</span>
+            </div>
+            <div id="studioCodeContainer" class="p-3 overflow-x-auto custom-scroll max-h-[390px]">
+              <div id="studioCodePre" class="text-xs font-mono leading-relaxed text-slate-200 space-y-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom Workspace Tabs (Matching Day 7 Pattern): Terminal Output vs Interactive Full Java Code -->
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
+
+      <!-- Tabs Header -->
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-950 border-b border-slate-800 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tabTerm" onclick="showTab('term')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer">
+            Terminal Output
+          </button>
+          <button id="tabCode" onclick="showTab('code')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+            Interactive Full Java Code
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="runConsole('selected')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+            Run Selected
+          </button>
+          <button onclick="runConsole('jagged')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+            Run Jagged Arrays
+          </button>
+          <button onclick="runConsole('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span>Re-Run</span>
+          </button>
+          <button id="copyFullBtn" onclick="copyFullCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 transition hidden cursor-pointer">
+            Copy Full .java
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Terminal Output -->
+      <div id="contentTerm" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[280px] max-h-[520px] custom-scroll">
+        <pre id="outputPre" class="text-emerald-400 whitespace-pre"></pre>
+      </div>
+
+      <!-- Tab 2: Interactive Full Java Code (Click ANY Method Code Block -> Live UI Preview Updates!) -->
+      <div id="contentCode" class="hidden bg-[#0a0f1d]">
+        <div class="px-5 py-2.5 bg-amber-500/10 border-b border-amber-500/20 text-xs text-amber-200 flex items-center justify-between flex-wrap gap-2">
+          <span>Click any Java method block on the left to inspect its live UI render on the right.</span>
+          <span class="font-mono text-[11px] text-amber-300">Code &rarr; UI Sync Active</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+          <!-- Clickable Code Methods -->
+          <div id="interactiveCodeList" class="lg:col-span-7 p-4 space-y-3 max-h-[560px] overflow-y-auto custom-scroll">
+            <!-- Populated dynamically -->
+          </div>
+          <!-- Sticky Live UI Mirror inside Code Tab -->
+          <div class="lg:col-span-5 p-5 bg-slate-900/70 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-xs font-bold font-mono uppercase text-emerald-400">Live UI Output Preview</span>
+              <span id="codeTabActiveTitle" class="text-xs font-bold text-white truncate max-w-[200px]"></span>
+            </div>
+            <div id="codeTabUiPreview" class="p-4 rounded-xl bg-[#070b14] border border-slate-800 min-h-[200px] flex flex-col items-center justify-center gap-1.5 overflow-x-auto custom-scroll"></div>
+            <pre id="codeTabConsolePreview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-xs overflow-x-auto custom-scroll"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to Hub -->
+    <div class="pt-2 flex justify-between items-center text-xs text-slate-500">
+      <span>Core Java &bull; Java Tasks &bull; Day 8</span>
+      <a href="../../index.html" class="text-amber-400 hover:text-amber-300 transition">&larr; Back to Portal</a>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: 3 JAGGED ARRAY TASKS + 20 IMPORTANT JAVA PATTERNS
+    // =========================================================================
+    const ITEMS = [
+      // --- JAGGED ARRAYS ---
+      {
+        id: 'j1',
+        num: 'J1',
+        category: 'jagged',
+        important: true,
+        title: 'Basic Jagged Array',
+        methodName: 'basicJaggedArrayDemo()',
+        desc: 'Declares a 2D array with 3 rows of unequal column lengths (2, 4, and 3), traversing each row to compute row sums.',
+        logic: ['int[][] jagged = new int[3][]', 'Uneven row lengths: 2, 4, 3', 'Nested loop rowSum'],
+        code: `public static void basicJaggedArrayDemo() {
+    int[][] jagged = new int[3][];
+    jagged[0] = new int[] { 10, 20 };
+    jagged[1] = new int[] { 30, 40, 50, 60 };
+    jagged[2] = new int[] { 70, 80, 90 };
+
+    int totalElements = 0;
+    for (int i = 0; i < jagged.length; i++) {
+        int rowSum = 0;
+        System.out.print("Row " + i + " (len=" + jagged[i].length + "): ");
+        for (int j = 0; j < jagged[i].length; j++) {
+            System.out.print(jagged[i][j] + " ");
+            rowSum += jagged[i][j];
+            totalElements++;
+        }
+        System.out.println("| Row Sum = " + rowSum);
+    }
+    System.out.println("Total Elements Stored: " + totalElements);
+}`,
+        generate: (n) => {
+          const data = [[10, 20], [30, 40, 50, 60], [70, 80, 90]];
+          let out = '';
+          let total = 0;
+          const rows = data.map((r, i) => {
+            const sum = r.reduce((a, b) => a + b, 0);
+            total += r.length;
+            out += `Row ${i} (len=${r.length}): ${r.join(' ')} | Row Sum = ${sum}\n`;
+            return { label: `Row ${i} [len=${r.length}]`, cells: r.map(v => ({ val: String(v), type: 'jagged' })), meta: `Sum: ${sum}` };
+          });
+          out += `Total Elements Stored: ${total}`;
+          return { type: 'jagged', rows, console: out };
+        }
+      },
+      {
+        id: 'j2',
+        num: 'J2',
+        category: 'jagged',
+        important: true,
+        title: 'Dynamic Triangle Jagged',
+        methodName: 'dynamicTriangleJaggedArray(n)',
+        desc: 'Dynamically allocates jagged[i] = new int[i + 1] at runtime to store a triangular number pattern directly inside jagged 2D memory.',
+        logic: ['int[][] triangle = new int[n][]', 'triangle[i] = new int[i + 1]', 'Sequential fill counter++'],
+        code: `public static void dynamicTriangleJaggedArray(int n) {
+    int[][] triangle = new int[n][];
+    int counter = 1;
+
+    for (int i = 0; i < n; i++) {
+        triangle[i] = new int[i + 1]; // Dynamic column allocation
+        for (int j = 0; j < triangle[i].length; j++) {
+            triangle[i][j] = counter++;
+        }
+    }
+
+    for (int i = 0; i < triangle.length; i++) {
+        System.out.print("arr[" + i + "] -> ");
+        for (int val : triangle[i]) {
+            System.out.printf("%-3d ", val);
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          let counter = 1;
+          let out = '';
+          const rows = [];
+          for (let i = 0; i < n; i++) {
+            const cells = [];
+            let line = `arr[${i}] -> `;
+            for (let j = 0; j <= i; j++) {
+              const v = counter++;
+              cells.push({ val: String(v), type: 'jagged' });
+              line += String(v).padEnd(4, ' ');
+            }
+            out += line + '\n';
+            rows.push({ label: `arr[${i}] (len=${i + 1})`, cells, meta: '' });
+          }
+          return { type: 'jagged', rows, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'j3',
+        num: 'J3',
+        category: 'jagged',
+        important: true,
+        title: 'Batch Marks Jagged',
+        methodName: 'studentBatchJaggedMarks()',
+        desc: 'Stores student test scores across 3 batches of different sizes (3, 5, and 2 students) and computes each batch maximum & average.',
+        logic: ['Ragged 2D batchMarks', 'Enhanced for-each loop', 'Per-row Max & Average'],
+        code: `public static void studentBatchJaggedMarks() {
+    int[][] batchMarks = {
+        { 88, 92, 79 },             // Batch 1: 3 students
+        { 95, 84, 91, 76, 89 },     // Batch 2: 5 students
+        { 82, 94 }                  // Batch 3: 2 students
+    };
+
+    for (int b = 0; b < batchMarks.length; b++) {
+        int max = batchMarks[b][0];
+        int sum = 0;
+        for (int mark : batchMarks[b]) {
+            if (mark > max) max = mark;
+            sum += mark;
+        }
+        double avg = (double) sum / batchMarks[b].length;
+        System.out.printf("Batch %d (%d students): %s | Top: %d | Avg: %.2f%n",
+                b + 1, batchMarks[b].length, Arrays.toString(batchMarks[b]), max, avg);
+    }
+}`,
+        generate: () => {
+          const batches = [
+            [88, 92, 79],
+            [95, 84, 91, 76, 89],
+            [82, 94]
+          ];
+          let out = '';
+          const rows = batches.map((b, idx) => {
+            const max = Math.max(...b);
+            const avg = (b.reduce((s, x) => s + x, 0) / b.length).toFixed(2);
+            out += `Batch ${idx + 1} (${b.length} students): [${b.join(', ')}] | Top: ${max} | Avg: ${avg}\n`;
+            return {
+              label: `Batch ${idx + 1} (${b.length})`,
+              cells: b.map(v => ({ val: String(v), type: v === max ? 'highlight' : 'jagged' })),
+              meta: `Top: ${max} | Avg: ${avg}`
+            };
+          });
+          return { type: 'jagged', rows, console: out.trimEnd() };
+        }
+      },
+
+      // --- 20 PATTERNS FROM REFERENCE CHART ---
+      {
+        id: 'p1', num: '01', category: 'star', important: true,
+        title: 'Square Hollow Pattern',
+        methodName: 'squareHollowPattern(n)',
+        desc: 'Prints a hollow square frame of stars where only the outer boundary (i==0, j==0, i==n-1, j==n-1) renders "*".',
+        logic: ['Outer loop i: 0..n-1', 'Inner loop j: 0..n-1', 'Boundary check ||'],
+        code: `public static void squareHollowPattern(int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i == 0 || j == 0 || i == n - 1 || j == n - 1) {
+                System.out.print("* ");
+            } else {
+                System.out.print("  ");
+            }
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          for (let i = 0; i < n; i++) {
+            const row = [];
+            let line = '';
+            for (let j = 0; j < n; j++) {
+              if (i === 0 || j === 0 || i === n - 1 || j === n - 1) {
+                row.push({ val: '*', type: 'star' });
+                line += '* ';
+              } else {
+                row.push({ val: '', type: 'space' });
+                line += '  ';
+              }
+            }
+            grid.push(row);
+            out += line.trimEnd() + '\n';
+          }
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p2', num: '02', category: 'number', important: true,
+        title: 'Number Triangular',
+        methodName: 'numberTriangular(n)',
+        desc: 'Centered pyramid printing row number i repeated i times with leading alignment spaces.',
+        logic: ['Spaces: 1..n-i', 'Numbers: print i, i times', 'Centered pyramid'],
+        code: `public static void numberTriangular(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) {
+            System.out.print(" ");
+        }
+        for (int j = 1; j <= i; j++) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => centeredPattern(n, (i) => Array.from({ length: i }, () => ({ val: String(i), type: 'num' })))
+      },
+      {
+        id: 'p3', num: '03', category: 'number', important: true,
+        title: 'Number Increasing Pyramid',
+        methodName: 'numberIncreasingPyramid(n)',
+        desc: 'Left-aligned triangle printing numbers 1 through i on each row i.',
+        logic: ['Outer i: 1..n', 'Inner j: 1..i', 'Prints j'],
+        code: `public static void numberIncreasingPyramid(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print(j + " ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => alignedPattern(n, (i) => Array.from({ length: i }, (_, k) => ({ val: String(k + 1), type: 'num' })), 'left')
+      },
+      {
+        id: 'p4', num: '04', category: 'number', important: true,
+        title: 'Number Increasing Reverse Pyramid',
+        methodName: 'numberIncreasingReversePyramid(n)',
+        desc: 'Inverted left-aligned triangle printing 1..i starting from i=n down to 1.',
+        logic: ['Outer i: n..1', 'Inner j: 1..i', 'Decreasing row count'],
+        code: `public static void numberIncreasingReversePyramid(int n) {
+    for (int i = n; i >= 1; i--) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print(j + " ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          for (let i = n; i >= 1; i--) {
+            rows.push(Array.from({ length: i }, (_, k) => ({ val: String(k + 1), type: 'num' })));
+          }
+          return buildLeftGrid(rows, n);
+        }
+      },
+      {
+        id: 'p5', num: '05', category: 'number', important: true,
+        title: 'Number Changing Pyramid',
+        methodName: 'numberChangingPyramid(n)',
+        desc: 'Floyd-style triangle where a persistent counter increments continuously across rows (1, 2 3, 4 5 6...).',
+        logic: ['int num = 1 outside loop', 'Inner j: 1..i prints num++', 'Continuous sequence'],
+        code: `public static void numberChangingPyramid(int n) {
+    int num = 1;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print(num + " ");
+            num++;
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          let num = 1;
+          const rows = [];
+          for (let i = 1; i <= n; i++) {
+            const r = [];
+            for (let j = 1; j <= i; j++) r.push({ val: String(num++), type: 'num' });
+            rows.push(r);
+          }
+          return buildLeftGrid(rows, n);
+        }
+      },
+      {
+        id: 'p6', num: '06', category: 'number', important: true,
+        title: 'Zero-One Triangle',
+        methodName: 'zeroOneTriangle(n)',
+        desc: 'Alternating binary triangle printing 1 when (i + j) is even and 0 when (i + j) is odd.',
+        logic: ['Parity check (i + j) % 2 == 0', 'Prints "1 " or "0 "', 'Checkerboard triangle'],
+        code: `public static void zeroOneTriangle(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            if ((i + j) % 2 == 0) {
+                System.out.print("1 ");
+            } else {
+                System.out.print("0 ");
+            }
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => alignedPattern(n, (i) =>
+          Array.from({ length: i }, (_, k) => {
+            const bit = (i + (k + 1)) % 2 === 0 ? '1' : '0';
+            return { val: bit, type: bit === '1' ? 'num' : 'dim' };
+          }), 'left')
+      },
+      {
+        id: 'p7', num: '07', category: 'number', important: true,
+        title: 'Palindrome Triangular',
+        methodName: 'palindromeTriangular(n)',
+        desc: 'Symmetrical centered number pyramid descending from i down to 1, then ascending from 2 back to i.',
+        logic: ['Spaces: 2*(n-i)', 'Loop 1: j = i down to 1', 'Loop 2: j = 2 up to i'],
+        code: `public static void palindromeTriangular(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= 2 * (n - i); s++) {
+            System.out.print(" ");
+        }
+        for (int j = i; j >= 1; j--) {
+            System.out.print(j + " ");
+        }
+        for (int j = 2; j <= i; j++) {
+            System.out.print(j + " ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const maxCols = 2 * n - 1;
+          const grid = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            const pad = n - i;
+            const row = [];
+            for (let s = 0; s < pad; s++) row.push({ val: '', type: 'space' });
+            const vals = [];
+            for (let j = i; j >= 1; j--) vals.push(j);
+            for (let j = 2; j <= i; j++) vals.push(j);
+            vals.forEach(v => row.push({ val: String(v), type: v === 1 ? 'highlight' : 'num' }));
+            while (row.length < maxCols) row.push({ val: '', type: 'space' });
+            grid.push(row);
+            out += '  '.repeat(pad) + vals.join(' ') + '\n';
+          }
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p8', num: '08', category: 'star', important: true,
+        title: 'Rhombus Pattern',
+        methodName: 'rhombusPattern(n)',
+        desc: 'Slanted parallelogram of stars where each row shifts right by 1 space before printing n stars.',
+        logic: ['Spaces: 1..i-1', 'Stars: n per row', 'Slanted rhombus geometry'],
+        code: `public static void rhombusPattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s < i; s++) {
+            System.out.print(" ");
+        }
+        for (int j = 1; j <= n; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          const totalCols = 2 * n - 1;
+          for (let i = 1; i <= n; i++) {
+            const row = [];
+            for (let s = 1; s < i; s++) row.push({ val: '', type: 'space', half: true });
+            for (let j = 1; j <= n; j++) row.push({ val: '*', type: 'star' });
+            grid.push(row);
+            out += ' '.repeat(i - 1) + Array(n).fill('*').join(' ') + '\n';
+          }
+          return { type: 'stagger', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p9', num: '09', category: 'star', important: true,
+        title: 'Diamond Pattern',
+        methodName: 'diamondPattern(n)',
+        desc: 'Upper centered star pyramid (1..n) mirrored by a lower inverted pyramid (n-1..1).',
+        logic: ['Top half: i = 1..n', 'Bottom half: i = n-1..1', 'Centered spacing (n - i)'],
+        code: `public static void diamondPattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) System.out.print(" ");
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        System.out.println();
+    }
+    for (int i = n - 1; i >= 1; i--) {
+        for (int s = 1; s <= n - i; s++) System.out.print(" ");
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            rows.push({ indent: n - i, items: Array.from({ length: i }, () => ({ val: '*', type: 'star' })) });
+            out += ' '.repeat(n - i) + Array(i).fill('*').join(' ') + '\n';
+          }
+          for (let i = n - 1; i >= 1; i--) {
+            rows.push({ indent: n - i, items: Array.from({ length: i }, () => ({ val: '*', type: 'star' })) });
+            out += ' '.repeat(n - i) + Array(i).fill('*').join(' ') + '\n';
+          }
+          return { type: 'pyramid', rows, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p10', num: '10', category: 'star', important: true,
+        title: 'Butterfly Star Pattern',
+        methodName: 'butterflyStarPattern(n)',
+        desc: 'Symmetrical butterfly wings: left & right star wings expand toward the middle, then taper back.',
+        logic: ['Left stars: i', 'Middle spaces: 2*(n-i)', 'Right stars: i'],
+        code: `public static void butterflyStarPattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        for (int s = 1; s <= 2 * (n - i); s++) System.out.print("  ");
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        System.out.println();
+    }
+    for (int i = n - 1; i >= 1; i--) {
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        for (int s = 1; s <= 2 * (n - i); s++) System.out.print("  ");
+        for (int j = 1; j <= i; j++) System.out.print("* ");
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          const addRow = (i) => {
+            const row = [];
+            for (let j = 1; j <= i; j++) row.push({ val: '*', type: 'star' });
+            for (let s = 1; s <= 2 * (n - i); s++) row.push({ val: '', type: 'space' });
+            for (let j = 1; j <= i; j++) row.push({ val: '*', type: 'star' });
+            grid.push(row);
+            out += '* '.repeat(i) + '  '.repeat(2 * (n - i)) + '* '.repeat(i).trimEnd() + '\n';
+          };
+          for (let i = 1; i <= n; i++) addRow(i);
+          for (let i = n - 1; i >= 1; i--) addRow(i);
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p11', num: '11', category: 'star', important: false,
+        title: 'Square Fill Pattern',
+        methodName: 'squareFillPattern(n)',
+        desc: 'Solid n x n matrix filled completely with "*" symbols across every row and column.',
+        logic: ['Outer i: 1..n', 'Inner j: 1..n', 'Unconditional "* " print'],
+        code: `public static void squareFillPattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            grid.push(Array.from({ length: n }, () => ({ val: '*', type: 'star' })));
+            out += Array(n).fill('*').join(' ') + '\n';
+          }
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p12', num: '12', category: 'star', important: true,
+        title: 'Right Half Pyramid',
+        methodName: 'rightHalfPyramid(n)',
+        desc: 'Classic left-aligned right-angled star triangle growing from 1 star up to n stars.',
+        logic: ['Outer i: 1..n', 'Inner j: 1..i', 'Left-aligned growth'],
+        code: `public static void rightHalfPyramid(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => alignedPattern(n, (i) => Array.from({ length: i }, () => ({ val: '*', type: 'star' })), 'left')
+      },
+      {
+        id: 'p13', num: '13', category: 'star', important: false,
+        title: 'Reverse Right Half Pyramid',
+        methodName: 'reverseRightHalfPyramid(n)',
+        desc: 'Inverted left-aligned star triangle shrinking from n stars down to 1 star.',
+        logic: ['Outer i: n..1', 'Inner j: 1..i', 'Decreasing width'],
+        code: `public static void reverseRightHalfPyramid(int n) {
+    for (int i = n; i >= 1; i--) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          for (let i = n; i >= 1; i--) rows.push(Array.from({ length: i }, () => ({ val: '*', type: 'star' })));
+          return buildLeftGrid(rows, n);
+        }
+      },
+      {
+        id: 'p14', num: '14', category: 'star', important: true,
+        title: 'Left Half Pyramid',
+        methodName: 'leftHalfPyramid(n)',
+        desc: 'Right-aligned star triangle padded with leading double-spaces so stars align flush on the right.',
+        logic: ['Leading spaces: n - i', 'Stars: i', 'Flush-right alignment'],
+        code: `public static void leftHalfPyramid(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) {
+            System.out.print("  ");
+        }
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            const row = [];
+            for (let s = 1; s <= n - i; s++) row.push({ val: '', type: 'space' });
+            for (let j = 1; j <= i; j++) row.push({ val: '*', type: 'star' });
+            grid.push(row);
+            out += '  '.repeat(n - i) + Array(i).fill('*').join(' ') + '\n';
+          }
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p15', num: '15', category: 'star', important: false,
+        title: 'Reverse Left Half Pyramid',
+        methodName: 'reverseLeftHalfPyramid(n)',
+        desc: 'Inverted right-aligned star triangle where leading spaces increase as stars decrease.',
+        logic: ['Outer i: n..1', 'Leading spaces: n - i', 'Stars: i'],
+        code: `public static void reverseLeftHalfPyramid(int n) {
+    for (int i = n; i >= 1; i--) {
+        for (int s = 1; s <= n - i; s++) {
+            System.out.print("  ");
+        }
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const grid = [];
+          let out = '';
+          for (let i = n; i >= 1; i--) {
+            const row = [];
+            for (let s = 1; s <= n - i; s++) row.push({ val: '', type: 'space' });
+            for (let j = 1; j <= i; j++) row.push({ val: '*', type: 'star' });
+            grid.push(row);
+            out += '  '.repeat(n - i) + Array(i).fill('*').join(' ') + '\n';
+          }
+          return { type: 'grid', grid, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p16', num: '16', category: 'star', important: true,
+        title: 'K Pattern',
+        methodName: 'kPattern(n)',
+        desc: 'Combines Reverse Right Half Pyramid (n..1) and Right Half Pyramid (2..n) to form a bold letter "K".',
+        logic: ['Upper loop: i = n..1', 'Lower loop: i = 2..n', 'Shared apex at 1 star'],
+        code: `public static void kPattern(int n) {
+    for (int i = n; i >= 1; i--) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+    for (int i = 2; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          for (let i = n; i >= 1; i--) rows.push(Array.from({ length: i }, () => ({ val: '*', type: 'star' })));
+          for (let i = 2; i <= n; i++) rows.push(Array.from({ length: i }, () => ({ val: '*', type: 'star' })));
+          return buildLeftGrid(rows, n);
+        }
+      },
+      {
+        id: 'p17', num: '17', category: 'star', important: true,
+        title: 'Triangle Star Pattern',
+        methodName: 'triangleStarPattern(n)',
+        desc: 'Equilateral centered pyramid of stars using (n - i) leading spaces per row.',
+        logic: ['Spaces: n - i', 'Stars: i spaced stars', 'Equilateral symmetry'],
+        code: `public static void triangleStarPattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) {
+            System.out.print(" ");
+        }
+        for (int j = 1; j <= i; j++) {
+            System.out.print("* ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => centeredPattern(n, (i) => Array.from({ length: i }, () => ({ val: '*', type: 'star' })))
+      },
+      {
+        id: 'p18', num: '18', category: 'number', important: true,
+        title: 'Reverse Number Triangle',
+        methodName: 'reverseNumberTrianglePattern(n)',
+        desc: 'Inverted centered triangle printing numbers from i to n with increasing leading spaces.',
+        logic: ['Spaces: 1..i-1', 'Inner j: i..n', 'Inverted sequence'],
+        code: `public static void reverseNumberTrianglePattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s < i; s++) {
+            System.out.print(" ");
+        }
+        for (int j = i; j <= n; j++) {
+            System.out.print(j + " ");
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            const items = [];
+            const nums = [];
+            for (let j = i; j <= n; j++) {
+              items.push({ val: String(j), type: 'num' });
+              nums.push(j);
+            }
+            rows.push({ indent: i - 1, items });
+            out += ' '.repeat(i - 1) + nums.join(' ') + '\n';
+          }
+          return { type: 'pyramid', rows, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p19', num: '19', category: 'number', important: true,
+        title: 'Mirror Image Triangle',
+        methodName: 'mirrorImageTrianglePattern(n)',
+        desc: 'Hourglass-style number mirror combining Reverse Number Triangle (1..n) with its reflection (n-1..1).',
+        logic: ['Top hourglass: i = 1..n', 'Bottom reflection: i = n-1..1', 'Prints j from i..n'],
+        code: `public static void mirrorImageTrianglePattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s < i; s++) System.out.print(" ");
+        for (int j = i; j <= n; j++) System.out.print(j + " ");
+        System.out.println();
+    }
+    for (int i = n - 1; i >= 1; i--) {
+        for (int s = 1; s < i; s++) System.out.print(" ");
+        for (int j = i; j <= n; j++) System.out.print(j + " ");
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const rows = [];
+          let out = '';
+          const addRow = (i) => {
+            const items = [];
+            const nums = [];
+            for (let j = i; j <= n; j++) {
+              items.push({ val: String(j), type: i === n ? 'highlight' : 'num' });
+              nums.push(j);
+            }
+            rows.push({ indent: i - 1, items });
+            out += ' '.repeat(i - 1) + nums.join(' ') + '\n';
+          };
+          for (let i = 1; i <= n; i++) addRow(i);
+          for (let i = n - 1; i >= 1; i--) addRow(i);
+          return { type: 'pyramid', rows, console: out.trimEnd() };
+        }
+      },
+      {
+        id: 'p20', num: '20', category: 'star', important: true,
+        title: 'Hollow Triangle Pattern',
+        methodName: 'hollowTrianglePattern(n)',
+        desc: 'Centered hollow star pyramid printing stars only along the two slanted edges (k==1, k==2*i-1) and the base row.',
+        logic: ['Spaces: n - i', 'Edges: k==1 || k==2*i-1', 'Base: i==n && k%2==1'],
+        code: `public static void hollowTrianglePattern(int n) {
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) {
+            System.out.print(" ");
+        }
+        for (int k = 1; k <= 2 * i - 1; k++) {
+            if (k == 1 || k == 2 * i - 1 || (i == n && k % 2 == 1)) {
+                System.out.print("*");
+            } else {
+                System.out.print(" ");
+            }
+        }
+        System.out.println();
+    }
+}`,
+        generate: (n) => {
+          const totalCols = 2 * n - 1;
+          const grid = [];
+          let out = '';
+          for (let i = 1; i <= n; i++) {
+            const row = [];
+            let line = ' '.repeat(n - i);
+            for (let s = 0; s < n - i; s++) row.push({ val: '', type: 'space' });
+            for (let k = 1; k <= 2 * i - 1; k++) {
+              if (k === 1 || k === 2 * i - 1 || (i === n && k % 2 === 1)) {
+                row.push({ val: '*', type: 'star' });
+                line += '*';
+              } else {
+                row.push({ val: '', type: 'space' });
+                line += ' ';
+              }
+            }
+            while (row.length < totalCols) row.push({ val: '', type: 'space' });
+            grid.push(row);
+            out += line + '\n';
+          }
+          return { type: 'grid', grid, compact: true, console: out.trimEnd() };
+        }
+      }
+    ];
+
+    // Helper pattern builders
+    function centeredPattern(n, rowFn) {
+      const rows = [];
+      let out = '';
+      for (let i = 1; i <= n; i++) {
+        const items = rowFn(i);
+        rows.push({ indent: n - i, items });
+        out += ' '.repeat(n - i) + items.map(x => x.val).join(' ') + '\n';
+      }
+      return { type: 'pyramid', rows, console: out.trimEnd() };
+    }
+
+    function alignedPattern(n, rowFn) {
+      const rows = [];
+      for (let i = 1; i <= n; i++) rows.push(rowFn(i));
+      return buildLeftGrid(rows, n);
+    }
+
+    function buildLeftGrid(rows, n) {
+      const grid = [];
+      let out = '';
+      rows.forEach((items) => {
+        const row = [...items];
+        while (row.length < n) row.push({ val: '', type: 'space' });
+        grid.push(row);
+        out += items.map(x => x.val).join(' ') + '\n';
+      });
+      return { type: 'grid', grid, console: out.trimEnd() };
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & LIVE CODE READER TRACER
+    // =========================================================================
+    let activeId = 'j1';
+    let activeFilter = 'all';
+    let rowSize = 5;
+
+    const BLOCK_DEFS = [
+      { id: 0, name: '1. Init / Setup', short: 'Init', border: 'border-rose-500', bg: 'bg-rose-500/20', text: 'text-rose-300', pill: 'bg-rose-500/15 text-rose-300 border-rose-500/40', ring: 'ring-rose-400', dot: 'bg-rose-400' },
+      { id: 1, name: '2. Outer Row Loop', short: 'Outer', border: 'border-amber-500', bg: 'bg-amber-500/20', text: 'text-amber-300', pill: 'bg-amber-500/15 text-amber-300 border-amber-500/40', ring: 'ring-amber-400', dot: 'bg-amber-400' },
+      { id: 2, name: '3. Spaces / Prep', short: 'Prep', border: 'border-sky-500', bg: 'bg-sky-500/20', text: 'text-sky-300', pill: 'bg-sky-500/15 text-sky-300 border-sky-500/40', ring: 'ring-sky-400', dot: 'bg-sky-400' },
+      { id: 3, name: '4. Print / Cell Logic', short: 'Print', border: 'border-emerald-500', bg: 'bg-emerald-500/20', text: 'text-emerald-300', pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40', ring: 'ring-emerald-400', dot: 'bg-emerald-400' },
+      { id: 4, name: '5. Row End / Summary', short: 'Next Row', border: 'border-violet-500', bg: 'bg-violet-500/20', text: 'text-violet-300', pill: 'bg-violet-500/15 text-violet-300 border-violet-500/40', ring: 'ring-violet-400', dot: 'bg-violet-400' }
+    ];
+
+    let traceSteps = [];
+    let traceIdx = -1; // -1 = Full View
+    let traceTimer = null;
+    let traceSpeed = 320;
+    let lineBlockMap = [];
+
+    function stopTracePlay() {
+      if (traceTimer) {
+        clearInterval(traceTimer);
+        traceTimer = null;
+      }
+      const btn = document.getElementById('playTraceBtn');
+      const icon = document.getElementById('playTraceIcon');
+      const lbl = document.getElementById('playTraceLabel');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-900 hover:bg-red-800 text-red-100 border border-red-700 transition flex items-center gap-1.5 cursor-pointer';
+      if (icon) icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      if (lbl) lbl.textContent = 'Live Run';
+    }
+
+    function updateTraceSpeed() {
+      traceSpeed = Number(document.getElementById('traceSpeedSel').value) || 320;
+      if (traceTimer) {
+        stopTracePlay();
+        togglePlayTrace();
+      }
+    }
+
+    function getFilteredItems() {
+      return activeFilter === 'all' ? ITEMS : ITEMS.filter(x => x.category === activeFilter);
+    }
+
+    function setFilter(filter) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isAct = btn.dataset.filter === filter;
+        btn.className = isAct
+          ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer'
+          : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 hover:text-white transition cursor-pointer';
+      });
+      const list = getFilteredItems();
+      if (!list.some(x => x.id === activeId) && list.length > 0) {
+        activeId = list[0].id;
+      }
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+    }
+
+    function setRowSize(n) {
+      stopTracePlay();
+      traceIdx = -1;
+      rowSize = n;
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        const isAct = Number(btn.dataset.size) === n;
+        btn.className = isAct
+          ? 'size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition cursor-pointer'
+          : 'size-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer';
+      });
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      runConsole('selected', false);
+    }
+
+    function selectItem(id, scrollToStudio = false) {
+      stopTracePlay();
+      traceIdx = -1;
+      activeId = id;
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      if (scrollToStudio) {
+        document.getElementById('liveStudio').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function selectPrevNext(dir) {
+      const list = getFilteredItems();
+      const idx = list.findIndex(x => x.id === activeId);
+      const nextIdx = (idx + dir + list.length) % list.length;
+      selectItem(list[nextIdx].id);
+    }
+
+    // =========================================================================
+    // RENDER PATTERN SELECTOR CARDS
+    // =========================================================================
+    function renderGrid() {
+      const grid = document.getElementById('patternGrid');
+      const list = getFilteredItems();
+      document.getElementById('visibleCountLabel').textContent = `Showing ${list.length} item${list.length === 1 ? '' : 's'}`;
+
+      grid.innerHTML = list.map(item => {
+        const isSel = item.id === activeId;
+        const result = item.generate(Math.min(rowSize, 4));
+        const previewLines = result.console.split('\n').slice(0, 5).join('\n');
+
+        const badgeStyles = item.category === 'jagged'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : item.category === 'star'
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+        const cardBorder = isSel
+          ? 'border-amber-400 bg-slate-900 shadow-lg shadow-amber-500/10 ring-1 ring-amber-400/50'
+          : 'border-slate-800 bg-slate-900/75 hover:border-slate-600 hover:bg-slate-900';
+
+        return `
+          <button onclick="selectItem('${item.id}', true)" class="text-left p-3 rounded-xl border ${cardBorder} transition-all duration-150 flex flex-col justify-between gap-2 cursor-pointer group">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${badgeStyles}">
+                ${item.num}
+              </span>
+              ${item.important ? '<span class="text-[9px] font-mono font-bold text-rose-400 bg-rose-500/10 px-1.5 py-0.5 rounded border border-rose-500/20">IMP</span>' : ''}
+            </div>
+
+            <div class="w-full h-16 rounded-lg bg-[#070b14] border border-slate-800/80 flex items-center justify-center overflow-hidden px-1">
+              <pre class="font-mono text-[9px] leading-[1.15] ${item.category === 'jagged' ? 'text-emerald-300' : item.category === 'star' ? 'text-amber-300' : 'text-sky-300'} text-center whitespace-pre">${escapeHtml(previewLines)}</pre>
+            </div>
+
+            <div class="w-full">
+              <div class="text-xs font-bold text-white group-hover:text-amber-300 transition truncate">${item.title}</div>
+              <div class="text-[10px] font-mono text-slate-500 truncate">${item.methodName}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // RENDER LIVE UI VISUAL MATRIX + BACKGROUND JAVA CODE
+    // =========================================================================
+    function renderVisualInto(containerEl, item, n, hoverEl) {
+      const res = item.generate(n);
+      containerEl.innerHTML = '';
+
+      if (res.type === 'jagged') {
+        res.rows.forEach((rowObj, rIdx) => {
+          const rowWrap = document.createElement('div');
+          rowWrap.className = 'w-full flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90';
+
+          const leftSide = document.createElement('div');
+          leftSide.className = 'flex items-center gap-2 flex-wrap';
+
+          const label = document.createElement('span');
+          label.className = 'text-[11px] font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg';
+          label.textContent = rowObj.label;
+          leftSide.appendChild(label);
+
+          rowObj.cells.forEach((cell, cIdx) => {
+            const box = document.createElement('span');
+            const isHi = cell.type === 'highlight';
+            box.dataset.r = rIdx;
+            box.dataset.c = cIdx;
+            box.className = `live-cell cell-pop px-2.5 py-1 rounded-lg font-mono text-xs font-bold border cursor-default transition-all duration-150 ${
+              isHi
+                ? 'bg-amber-500/20 text-amber-300 border-amber-400/50 shadow-sm'
+                : 'bg-emerald-500/15 text-emerald-200 border-emerald-500/30 hover:border-emerald-400'
+            }`;
+            box.style.animationDelay = `${(rIdx * 4 + cIdx) * 18}ms`;
+            box.textContent = cell.val;
+            if (hoverEl) {
+              box.onmouseenter = () => { hoverEl.textContent = `arr[${rIdx}][${cIdx}] = ${cell.val}`; };
+            }
+            leftSide.appendChild(box);
+          });
+
+          rowWrap.appendChild(leftSide);
+
+          if (rowObj.meta) {
+            const meta = document.createElement('span');
+            meta.className = 'text-[11px] font-mono font-semibold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20';
+            meta.textContent = rowObj.meta;
+            rowWrap.appendChild(meta);
+          }
+
+          containerEl.appendChild(rowWrap);
+        });
+      } else if (res.type === 'pyramid') {
+        res.rows.forEach((rowObj, rIdx) => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'flex items-center justify-center gap-1.5';
+          rowObj.items.forEach((cell, cIdx) => {
+            rowDiv.appendChild(makeCellEl(cell, rIdx, cIdx, false, hoverEl));
+          });
+          containerEl.appendChild(rowDiv);
+        });
+      } else if (res.type === 'stagger') {
+        res.grid.forEach((rowArr, rIdx) => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'flex items-center gap-1.5';
+          rowArr.forEach((cell, cIdx) => {
+            if (cell.type === 'space') {
+              const sp = document.createElement('span');
+              sp.className = cell.half ? 'w-4 h-7 inline-block' : 'w-7 h-7 inline-block';
+              rowDiv.appendChild(sp);
+            } else {
+              rowDiv.appendChild(makeCellEl(cell, rIdx, cIdx, false, hoverEl));
+            }
+          });
+          containerEl.appendChild(rowDiv);
+        });
+      } else {
+        // grid
+        res.grid.forEach((rowArr, rIdx) => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = `flex items-center justify-center ${res.compact ? 'gap-1' : 'gap-1.5'}`;
+          rowArr.forEach((cell, cIdx) => {
+            rowDiv.appendChild(makeCellEl(cell, rIdx, cIdx, res.compact, hoverEl));
+          });
+          containerEl.appendChild(rowDiv);
+        });
+      }
+
+      return res.console;
+    }
+
+    function makeCellEl(cell, rIdx, cIdx, compact, hoverEl) {
+      const el = document.createElement('span');
+      const sz = compact ? 'w-6 h-6 text-[11px]' : 'w-7 h-7 text-xs';
+      el.dataset.r = rIdx;
+      el.dataset.c = cIdx;
+      el.style.animationDelay = `${(rIdx * 5 + cIdx) * 12}ms`;
+
+      if (cell.type === 'space') {
+        el.className = `live-cell ${sz} rounded-md border border-dashed border-slate-800/60 bg-slate-950/30 inline-flex items-center justify-center text-slate-700 text-[9px] font-mono transition-all duration-150`;
+        el.textContent = '·';
+      } else if (cell.type === 'star') {
+        el.className = `live-cell cell-pop ${sz} rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono font-extrabold inline-flex items-center justify-center shadow-xs hover:scale-110 transition-all duration-150 cursor-default`;
+        el.textContent = '*';
+      } else if (cell.type === 'highlight') {
+        el.className = `live-cell cell-pop ${sz} rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-mono font-extrabold inline-flex items-center justify-center shadow-xs hover:scale-110 transition-all duration-150 cursor-default`;
+        el.textContent = cell.val;
+      } else if (cell.type === 'dim') {
+        el.className = `live-cell cell-pop ${sz} rounded-lg bg-slate-800/90 text-slate-400 border border-slate-700 font-mono font-bold inline-flex items-center justify-center hover:scale-110 transition-all duration-150 cursor-default`;
+        el.textContent = cell.val;
+      } else {
+        el.className = `live-cell cell-pop ${sz} rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold inline-flex items-center justify-center shadow-xs hover:scale-110 transition-all duration-150 cursor-default`;
+        el.textContent = cell.val;
+      }
+
+      if (hoverEl) {
+        el.onmouseenter = () => {
+          const valLabel = cell.type === 'space' ? 'space' : `'${cell.val}'`;
+          hoverEl.textContent = `Row ${rIdx}, Col ${cIdx} -> ${valLabel}`;
+        };
+      }
+      return el;
+    }
+
+    // Classify every Java line into its color-coded Execution Block (0..4)
+    function classifyMethodLines(code) {
+      const lines = code.split('\n');
+      let seenOuter = false;
+      return lines.map((raw) => {
+        const t = raw.trim();
+        if (!t || t === '{' || t === '}') return seenOuter ? 4 : 0;
+        if (t.startsWith('public static') || t.startsWith('int[][]') || t.startsWith('jagged[') || t.startsWith('int num') || t.startsWith('int counter') || t.startsWith('int total') || t.startsWith('{ ')) {
+          return 0; // Block 0 (Red): Init / Setup
+        }
+        if (/^for\s*\(\s*int\s+(i|b)\b/.test(t) || t.includes('new int[i + 1]')) {
+          seenOuter = true;
+          return 1; // Block 1 (Amber): Outer Row Loop
+        }
+        if (/^for\s*\(\s*int\s+s\b/.test(t) || t.startsWith('int max') || t.startsWith('int sum') || t.startsWith('int rowSum') || t.startsWith('double avg')) {
+          return 2; // Block 2 (Sky): Spaces / Prep
+        }
+        if (t.includes('System.out.println()') || t.includes('System.out.println("|') || t.includes('System.out.printf("Batch') || t.includes('Total Elements')) {
+          return 4; // Block 4 (Violet): Row End / Summary
+        }
+        if (/^for\s*\(\s*int\s+(j|k|val|mark)\b/.test(t) || t.startsWith('if ') || t.startsWith('else') || t.includes('System.out.print') || t.includes('triangle[i][j]') || t.includes('rowSum') || t.includes('num++') || t.includes('if (mark')) {
+          return 3; // Block 3 (Emerald): Print / Inner Logic
+        }
+        return seenOuter ? 1 : 0;
+      });
+    }
+
+    function findLineIndex(lines, predicate, fallback) {
+      const idx = lines.findIndex(predicate);
+      return idx >= 0 ? idx + 1 : fallback;
+    }
+
+    function buildTraceStepsForItem(item, n) {
+      const lines = item.code.split('\n');
+      const blocks = classifyMethodLines(item.code);
+      const res = item.generate(n);
+      const steps = [];
+
+      const initLine = findLineIndex(lines, l => l.includes('int ') || l.includes('int[][]') || l.includes('public static'), 1);
+      const outerLine = findLineIndex(lines, l => /for\s*\(\s*int\s+(i|b)\b/.test(l.trim()), 2);
+      const spaceLine = findLineIndex(lines, l => /for\s*\(\s*int\s+s\b/.test(l.trim()), 0);
+      const innerLine = findLineIndex(lines, l => /for\s*\(\s*int\s+(j|k|val|mark)\b/.test(l.trim()), outerLine + 1);
+      const printLine = findLineIndex(lines, l => l.includes('System.out.print(') || l.includes('triangle[i][j]') || l.includes('System.out.printf("%-3d'), innerLine);
+      const endRowLine = findLineIndex(lines, l => l.includes('System.out.println(') || l.includes('System.out.printf("Batch'), lines.length - 1);
+
+      const consoleLines = res.console.split('\n');
+
+      steps.push({
+        line: initLine,
+        nextLine: outerLine,
+        block: 0,
+        note: `Initialize method ${item.methodName} (n = ${n})`,
+        vars: { n, row: '-' },
+        revealedRows: -1,
+        activeRow: -1,
+        activeCol: -1,
+        partialConsole: '// Starting execution...'
+      });
+
+      if (res.type === 'jagged') {
+        res.rows.forEach((rowObj, rIdx) => {
+          steps.push({
+            line: outerLine,
+            nextLine: innerLine,
+            block: 1,
+            note: `Enter Row ${rIdx} (${rowObj.label})`,
+            vars: { i: rIdx, len: rowObj.cells.length },
+            revealedRows: rIdx,
+            activeRow: rIdx,
+            activeCol: -1,
+            partialConsole: consoleLines.slice(0, rIdx).join('\n')
+          });
+          rowObj.cells.forEach((cell, cIdx) => {
+            steps.push({
+              line: printLine,
+              nextLine: cIdx === rowObj.cells.length - 1 ? endRowLine : printLine,
+              block: 3,
+              note: `Process arr[${rIdx}][${cIdx}] = ${cell.val}`,
+              vars: { i: rIdx, j: cIdx, val: cell.val },
+              revealedRows: rIdx,
+              activeRow: rIdx,
+              activeCol: cIdx,
+              partialConsole: consoleLines.slice(0, rIdx).join('\n') + (rIdx > 0 ? '\n' : '') + `[row ${rIdx}] -> ${rowObj.cells.slice(0, cIdx + 1).map(c => c.val).join(' ')}`
+            });
+          });
+          steps.push({
+            line: endRowLine,
+            nextLine: rIdx === res.rows.length - 1 ? lines.length : outerLine,
+            block: 4,
+            note: `Complete Row ${rIdx} ${rowObj.meta || ''}`,
+            vars: { i: rIdx, status: 'row done' },
+            revealedRows: rIdx,
+            activeRow: rIdx,
+            activeCol: rowObj.cells.length - 1,
+            partialConsole: consoleLines.slice(0, rIdx + 1).join('\n')
+          });
+        });
+      } else {
+        const rowSource = res.type === 'pyramid' ? res.rows.map(r => r.items) : res.grid;
+        rowSource.forEach((cells, rIdx) => {
+          steps.push({
+            line: outerLine,
+            nextLine: spaceLine || innerLine,
+            block: 1,
+            note: `Outer loop row i = ${rIdx + 1}`,
+            vars: { i: rIdx + 1, n },
+            revealedRows: rIdx,
+            activeRow: rIdx,
+            activeCol: -1,
+            partialConsole: consoleLines.slice(0, rIdx).join('\n')
+          });
+
+          if (spaceLine) {
+            steps.push({
+              line: spaceLine,
+              nextLine: innerLine,
+              block: 2,
+              note: `Print leading spaces for row ${rIdx + 1}`,
+              vars: { i: rIdx + 1, phase: 'spaces' },
+              revealedRows: rIdx,
+              activeRow: rIdx,
+              activeCol: -1,
+              partialConsole: consoleLines.slice(0, rIdx).join('\n')
+            });
+          }
+
+          let rowText = '';
+          cells.forEach((cell, cIdx) => {
+            if (cell.type !== 'space') {
+              rowText += (rowText ? ' ' : '') + cell.val;
+              steps.push({
+                line: printLine,
+                nextLine: cIdx === cells.length - 1 ? endRowLine : printLine,
+                block: 3,
+                note: `Render cell [${rIdx}][${cIdx}] -> '${cell.val}'`,
+                vars: { i: rIdx + 1, j: cIdx + 1, print: cell.val },
+                revealedRows: rIdx,
+                activeRow: rIdx,
+                activeCol: cIdx,
+                partialConsole: consoleLines.slice(0, rIdx).join('\n') + (rIdx > 0 ? '\n' : '') + rowText
+              });
+            }
+          });
+
+          steps.push({
+            line: endRowLine,
+            nextLine: rIdx === rowSource.length - 1 ? lines.length : outerLine,
+            block: 4,
+            note: `println() finishes row ${rIdx + 1}`,
+            vars: { i: rIdx + 1, row: 'newline' },
+            revealedRows: rIdx,
+            activeRow: rIdx,
+            activeCol: cells.length - 1,
+            partialConsole: consoleLines.slice(0, rIdx + 1).join('\n')
+          });
+        });
+      }
+
+      return { steps, blocks };
+    }
+
+    function renderStudio() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+
+      const catBadge = document.getElementById('studioCategoryBadge');
+      if (item.category === 'jagged') {
+        catBadge.textContent = 'JAGGED ARRAY';
+        catBadge.className = 'text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else if (item.category === 'star') {
+        catBadge.textContent = 'STAR PATTERN';
+        catBadge.className = 'text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30';
+      } else {
+        catBadge.textContent = 'NUMBER PATTERN';
+        catBadge.className = 'text-[11px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30';
+      }
+
+      document.getElementById('studioTitle').textContent = `${item.num}. ${item.title}`;
+      document.getElementById('studioDesc').textContent = item.desc;
+      document.getElementById('studioDimBadge').textContent = item.id === 'j1' || item.id === 'j3' ? 'Fixed Jagged Data' : `Rows n = ${rowSize}`;
+      document.getElementById('studioMethodTag').textContent = item.methodName;
+
+      // Breakdown pills
+      document.getElementById('logicBreakdown').innerHTML = item.logic.map(l =>
+        `<span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">${escapeHtml(l)}</span>`
+      ).join('');
+
+      // Build steps for this item
+      const built = buildTraceStepsForItem(item, rowSize);
+      traceSteps = built.steps;
+      lineBlockMap = built.blocks;
+
+      // Render Visual UI & Console
+      const hoverEl = document.getElementById('hoverCellInfo');
+      hoverEl.textContent = 'Hover cells to inspect [row][col]';
+      const consoleOut = renderVisualInto(document.getElementById('uiVisualCanvas'), item, rowSize, hoverEl);
+      document.getElementById('studioConsolePre').textContent = consoleOut;
+
+      renderCodeLinesWithState(item.code);
+      applyTraceFrame();
+    }
+
+    function renderCodeLinesWithState(code) {
+      const step = traceIdx >= 0 ? traceSteps[traceIdx] : null;
+      const lines = code.split('\n');
+      const container = document.getElementById('studioCodePre');
+
+      container.innerHTML = lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const isActive = step && step.line === lineNum;
+
+        const rowClass = isActive
+          ? 'day8-line-active flex items-center gap-2 px-2 py-0.5 rounded-md transition-colors duration-100 cursor-pointer'
+          : 'flex items-center gap-2 px-2 py-0.5 rounded-md transition-colors duration-100 cursor-pointer hover:bg-slate-900/60';
+
+        const numLabel = String(lineNum).padStart(2, ' ');
+        const arrow = isActive
+          ? '<span class="w-3 text-center font-bold text-emerald-400">&#9654;</span>'
+          : '<span class="w-3"></span>';
+
+        return `<div onclick="jumpToLine(${lineNum})" data-line="${lineNum}" class="${rowClass}">
+          ${arrow}
+          <span class="${isActive ? 'text-emerald-400 font-bold' : 'text-slate-600'} select-none w-5 text-right shrink-0">${numLabel}</span>
+          <span class="day8-line-text whitespace-pre">${highlightJavaTokens(line)}</span>
+        </div>`;
+      }).join('');
+
+      if (step) {
+        const activeEl = container.querySelector(`[data-line="${step.line}"]`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function applyTraceFrame() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const step = traceIdx >= 0 ? traceSteps[traceIdx] : null;
+      const cells = document.querySelectorAll('#uiVisualCanvas .live-cell');
+      const varWatch = document.getElementById('liveVarWatch');
+      const stepBadge = document.getElementById('traceStepBadge');
+      const flowText = document.getElementById('traceFlowText');
+
+      if (!step) {
+        // Full view
+        cells.forEach(c => {
+          c.classList.remove('opacity-15', 'scale-90', 'ring-2', 'ring-rose-400', 'ring-amber-400', 'ring-sky-400', 'ring-emerald-400', 'ring-violet-400');
+        });
+        varWatch.innerHTML = '';
+        stepBadge.textContent = 'Full View';
+        stepBadge.className = 'px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300';
+        flowText.textContent = 'Click Live Run, Step, or any code line';
+        document.getElementById('studioConsolePre').textContent = item.generate(rowSize).console;
+        renderCodeLinesWithState(item.code);
+        return;
+      }
+
+      stepBadge.textContent = `${traceIdx + 1} / ${traceSteps.length}`;
+      stepBadge.className = 'px-2 py-0.5 rounded border font-bold bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      flowText.innerHTML = `<span class="text-emerald-400 font-bold">Line ${step.line} &rarr; Line ${step.nextLine}</span> <span class="text-slate-400">&bull; ${escapeHtml(step.note)}</span>`;
+
+      varWatch.innerHTML = Object.entries(step.vars || {}).map(([k, v]) =>
+        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300">${escapeHtml(k)}=<strong class="text-white">${escapeHtml(String(v))}</strong></span>`
+      ).join('');
+
+      cells.forEach(c => {
+        const r = Number(c.dataset.r);
+        const col = Number(c.dataset.c);
+        c.classList.remove('opacity-15', 'scale-90', 'ring-2', 'ring-rose-400', 'ring-amber-400', 'ring-sky-400', 'ring-emerald-400', 'ring-violet-400');
+
+        if (step.revealedRows < 0) {
+          c.classList.add('opacity-15', 'scale-90');
+        } else if (r > step.revealedRows) {
+          c.classList.add('opacity-15', 'scale-90');
+        } else if (r === step.activeRow) {
+          if (step.activeCol < 0 || col > step.activeCol) {
+            c.classList.add('opacity-15', 'scale-90');
+          } else if (col === step.activeCol) {
+            c.classList.add('ring-2', 'ring-emerald-400');
+          }
+        }
+      });
+
+      document.getElementById('studioConsolePre').textContent = step.partialConsole || '';
+      renderCodeLinesWithState(item.code);
+    }
+
+    function togglePlayTrace() {
+      if (traceTimer) {
+        stopTracePlay();
+        return;
+      }
+      if (traceIdx >= traceSteps.length - 1) traceIdx = -1;
+      const btn = document.getElementById('playTraceBtn');
+      if (btn) btn.className = 'ml-auto shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-950 hover:bg-red-900 text-red-200 border border-red-600 transition flex items-center gap-1.5 cursor-pointer';
+      document.getElementById('playTraceIcon').innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      document.getElementById('playTraceLabel').textContent = 'Pause';
+
+      const advance = () => {
+        if (traceIdx < traceSteps.length - 1) {
+          traceIdx++;
+          applyTraceFrame();
+        } else {
+          stopTracePlay();
+        }
+      };
+      advance();
+      traceTimer = setInterval(advance, traceSpeed);
+    }
+
+    function stepTrace(dir) {
+      stopTracePlay();
+      if (!traceSteps.length) return;
+      if (traceIdx < 0) {
+        traceIdx = dir > 0 ? 0 : traceSteps.length - 1;
+      } else {
+        traceIdx = Math.max(0, Math.min(traceSteps.length - 1, traceIdx + dir));
+      }
+      applyTraceFrame();
+    }
+
+    function resetTraceToFull() {
+      stopTracePlay();
+      traceIdx = -1;
+      applyTraceFrame();
+    }
+
+    function jumpToLine(lineNum) {
+      stopTracePlay();
+      const found = traceSteps.findIndex(s => s.line === lineNum);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      } else {
+        const bId = lineBlockMap[lineNum - 1] ?? 0;
+        jumpToBlock(bId);
+      }
+    }
+
+    function jumpToBlock(blockId) {
+      stopTracePlay();
+      const found = traceSteps.findIndex(s => s.block === blockId);
+      if (found >= 0) {
+        traceIdx = found;
+        applyTraceFrame();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE FULL CODE TAB (Click Code Block -> Updates Live UI)
+    // =========================================================================
+    function renderInteractiveCodeList() {
+      const container = document.getElementById('interactiveCodeList');
+      container.innerHTML = ITEMS.map(item => {
+        const isSel = item.id === activeId;
+        return `
+          <div onclick="selectItem('${item.id}', false)" class="rounded-xl border transition cursor-pointer overflow-hidden ${
+            isSel
+              ? 'border-amber-400 bg-slate-900 ring-1 ring-amber-400/40'
+              : 'border-slate-800 bg-slate-950/70 hover:border-slate-600'
+          }">
+            <div class="px-3.5 py-2 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${isSel ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">${item.num}</span>
+                <span class="text-xs font-bold text-white">${item.title}</span>
+              </div>
+              <span class="text-[10px] font-mono ${isSel ? 'text-emerald-400' : 'text-slate-500'}">
+                ${isSel ? '● Rendering in UI' : 'Click to Render UI'}
+              </span>
+            </div>
+            <pre class="p-3.5 text-[11px] font-mono leading-relaxed text-slate-300 overflow-x-auto custom-scroll">${escapeHtml(item.code)}</pre>
+          </div>
+        `;
+      }).join('');
+
+      const activeItem = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      document.getElementById('codeTabActiveTitle').textContent = `${activeItem.num}. ${activeItem.title}`;
+      const out = renderVisualInto(document.getElementById('codeTabUiPreview'), activeItem, rowSize, null);
+      document.getElementById('codeTabConsolePreview').textContent = out;
+    }
+
+    // =========================================================================
+    // SYNTAX HIGHLIGHTING & HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightJavaTokens(line) {
+      const tokenRegex = /(\/\/.*$)|("(?:\\.|[^"\\])*")|\b(public|static|void|int|double|boolean|String|for|if|else|new|return)\b|\b(System\.out\.print(?:ln|f)?|Arrays\.toString)\b/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      tokenRegex.lastIndex = 0;
+      while ((match = tokenRegex.exec(line)) !== null) {
+        if (match.index > lastIndex) {
+          out += escapeHtml(line.slice(lastIndex, match.index));
+        }
+        if (match[1]) {
+          out += `<span class="text-slate-500 italic">${escapeHtml(match[1])}</span>`;
+        } else if (match[2]) {
+          out += `<span class="text-emerald-300">${escapeHtml(match[2])}</span>`;
+        } else if (match[3]) {
+          out += `<span class="text-amber-400 font-semibold">${escapeHtml(match[3])}</span>`;
+        } else if (match[4]) {
+          out += `<span class="text-sky-300">${escapeHtml(match[4])}</span>`;
+        }
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < line.length) {
+        out += escapeHtml(line.slice(lastIndex));
+      }
+      return out || '&nbsp;';
+    }
+
+    function formatJavaWithLines(code) {
+      return code.split('\n').map((line, idx) => {
+        const num = String(idx + 1).padStart(2, ' ');
+        return `<span class="text-slate-600 select-none mr-3">${num}</span>${highlightJavaTokens(line)}`;
+      }).join('\n');
+    }
+
+    function getFullJavaSource() {
+      const body = ITEMS.map(i => `    // ${i.num}. ${i.title}\n` + i.code.split('\n').map(l => '    ' + l).join('\n')).join('\n\n');
+      return `// Day 8 - Jagged Arrays & 20 Essential Java Pattern Programs
+// package Tasks; // Uncomment if running inside IDE package 'Tasks'
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class JaggedArrayAndPatterns {
+
+${body}
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = 5;
+        basicJaggedArrayDemo();
+        dynamicTriangleJaggedArray(n);
+        studentBatchJaggedMarks();
+        // Run all 20 pattern methods with n = 5
+        squareHollowPattern(n);
+        numberTriangular(n);
+        numberIncreasingPyramid(n);
+        numberIncreasingReversePyramid(n);
+        numberChangingPyramid(n);
+        zeroOneTriangle(n);
+        palindromeTriangular(n);
+        rhombusPattern(n);
+        diamondPattern(n);
+        butterflyStarPattern(n);
+        squareFillPattern(n);
+        rightHalfPyramid(n);
+        reverseRightHalfPyramid(n);
+        leftHalfPyramid(n);
+        reverseLeftHalfPyramid(n);
+        kPattern(n);
+        triangleStarPattern(n);
+        reverseNumberTrianglePattern(n);
+        mirrorImageTrianglePattern(n);
+        hollowTrianglePattern(n);
+        sc.close();
+    }
+}`;
+    }
+
+    // =========================================================================
+    // WORKSPACE TABS & TERMINAL RUNNER
+    // =========================================================================
+    function showTab(tab) {
+      const isTerm = tab === 'term';
+      document.getElementById('contentTerm').classList.toggle('hidden', !isTerm);
+      document.getElementById('contentCode').classList.toggle('hidden', isTerm);
+      document.getElementById('copyFullBtn').classList.toggle('hidden', isTerm);
+
+      const tabTerm = document.getElementById('tabTerm');
+      const tabCode = document.getElementById('tabCode');
+      if (isTerm) {
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      } else {
+        tabCode.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition cursor-pointer';
+        tabTerm.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+      }
+    }
+
+    function runConsole(mode, switchTab = true) {
+      if (switchTab) showTab('term');
+      const out = document.getElementById('outputPre');
+      let text = `=== Compiling & Running JaggedArrayAndPatterns.java (n = ${rowSize}) ===\n\n`;
+
+      let targets = ITEMS;
+      if (mode === 'selected') {
+        targets = [ITEMS.find(x => x.id === activeId) || ITEMS[0]];
+      } else if (mode === 'jagged') {
+        targets = ITEMS.filter(x => x.category === 'jagged');
+      }
+
+      targets.forEach(item => {
+        text += `------------------------------------------------------------\n`;
+        text += `  [${item.num}] ${item.title}  ->  ${item.methodName}\n`;
+        text += `------------------------------------------------------------\n`;
+        text += item.generate(rowSize).console + '\n\n';
+      });
+
+      out.textContent = text.trimEnd();
+    }
+
+    function copyActiveSnippet() {
+      const item = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      navigator.clipboard.writeText(item.code).then(() => {
+        const btn = document.getElementById('copySnippetBtn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1600);
+      });
+    }
+
+    function copyFullCode() {
+      navigator.clipboard.writeText(getFullJavaSource()).then(() => {
+        const btn = document.getElementById('copyFullBtn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = orig, 1600);
+      });
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      renderStudio();
+      renderInteractiveCodeList();
+      runConsole('all', false);
+    });
+  </script>
+</body>
+</html>

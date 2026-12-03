@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OOPs Java • Day 3: Polymorphism (Method Overloading vs Method Overriding) | DevTask HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-8 sm:py-12 px-4 sm:px-6 lg:px-8 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <div class="max-w-5xl mx-auto space-y-8">
+    <header class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <a href="../../../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>&larr; DevTask HUB</span>
+        </a>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          OOPs Java • Day 3
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./PolymorphismDemo.java" download="PolymorphismDemo.java" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download .java</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="space-y-2">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">OOPs Assignment 3</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Polymorphism (Method Overloading vs Method Overriding)</h1>
+      <p class="text-sm text-slate-400 max-w-2xl">Compile-time binding (Overloading) vs runtime dynamic dispatch (@Override).</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-400 font-mono">1. Overloading</span>
+          <span class="text-[10px] text-slate-500 font-mono">Compile-Time</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Calculator.add()</h3>
+        <p class="text-xs text-slate-400">Same method name add() with different parameter counts and data types.</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-amber-400 font-mono">2. Overriding</span>
+          <span class="text-[10px] text-slate-500 font-mono">@Override</span>
+        </div>
+        <h3 class="text-sm font-bold text-white">Payment -&gt; UPI / Card</h3>
+        <p class="text-xs text-slate-400">Parent reference Payment dispatches to child pay() implementation at runtime.</p>
+      </div>
+    </div>
+
+    <div id="liveCodeFlowMount"></div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/95 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 bg-slate-950 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <button id="tabTerm" onclick="showTab('term')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition">
+            Terminal Output
+          </button>
+          <button id="tabCode" onclick="showTab('code')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+            Java Code
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="runBtn" onclick="runCode()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span id="runText">Re-Run</span>
+          </button>
+          <button id="copyBtn" onclick="copyCode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition hidden cursor-pointer">
+            Copy Code
+          </button>
+        </div>
+      </div>
+
+      <div id="contentTerm" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[200px]">
+        <pre id="outputPre" class="text-emerald-400 whitespace-pre"></pre>
+      </div>
+      <div id="contentCode" class="p-5 font-mono text-xs leading-relaxed bg-[#0a0f1d] overflow-x-auto min-h-[200px] hidden">
+        <pre id="codePre" class="text-slate-300 whitespace-pre"></pre>
+      </div>
+    </div>
+
+    <div class="pt-2 flex justify-between items-center text-xs text-slate-500">
+      <span>OOPs Java • Day 3</span>
+      <a href="../../../index.html" class="text-amber-400 hover:text-amber-300 transition">&larr; Back to Portal</a>
+    </div>
+  </div>
+
+  <script>
+    const cleanOutput = "add(10, 20) = 30\nadd(10, 20, 30) = 60\nadd(2.5, 3.5) = 6.0\nUPI Paid: Rs.500.0\nCard Paid: Rs.1250.0";
+    const cleanSource = "// OOPs Day 3 - Polymorphism (Method Overloading vs Method Overriding)\nclass Calculator {\n    int add(int a, int b) { return a + b; }\n    int add(int a, int b, int c) { return a + b + c; }\n    double add(double a, double b) { return a + b; }\n}\n\nclass Payment {\n    void pay(double amount) {\n        System.out.println(\"Generic Cash Payment: Rs.\" + amount);\n    }\n}\n\nclass UPIPayment extends Payment {\n    @Override\n    void pay(double amount) {\n        System.out.println(\"UPI Paid: Rs.\" + amount);\n    }\n}\n\nclass CardPayment extends Payment {\n    @Override\n    void pay(double amount) {\n        System.out.println(\"Card Paid: Rs.\" + amount);\n    }\n}\n\npublic class PolymorphismDemo {\n    public static void main(String[] args) {\n        // 1. Compile-Time Polymorphism (Method Overloading)\n        Calculator calc = new Calculator();\n        System.out.println(\"add(10, 20) = \" + calc.add(10, 20));\n        System.out.println(\"add(10, 20, 30) = \" + calc.add(10, 20, 30));\n        System.out.println(\"add(2.5, 3.5) = \" + calc.add(2.5, 3.5));\n\n        // 2. Runtime Polymorphism (Method Overriding)\n        Payment p1 = new UPIPayment();\n        Payment p2 = new CardPayment();\n        p1.pay(500);\n        p2.pay(1250);\n    }\n}";
+
+    function showTab(t) {
+      const cTerm = document.getElementById('contentTerm');
+      const cCode = document.getElementById('contentCode');
+      const bTerm = document.getElementById('tabTerm');
+      const bCode = document.getElementById('tabCode');
+      const runBtn = document.getElementById('runBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      if (t === 'term') {
+        cTerm.classList.remove('hidden'); cCode.classList.add('hidden');
+        bTerm.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition";
+        bCode.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition";
+        runBtn.classList.remove('hidden'); copyBtn.classList.add('hidden');
+      } else {
+        cTerm.classList.add('hidden'); cCode.classList.remove('hidden');
+        bCode.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 transition";
+        bTerm.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition";
+        runBtn.classList.add('hidden'); copyBtn.classList.remove('hidden');
+      }
+    }
+
+    function runCode() {
+      const el = document.getElementById('outputPre');
+      const txt = document.getElementById('runText');
+      el.textContent = 'Running PolymorphismDemo.java...\n\n';
+      txt.textContent = 'Running...';
+      setTimeout(() => { el.textContent = cleanOutput; txt.textContent = 'Re-Run'; }, 250);
+    }
+
+    function copyCode() {
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        setTimeout(() => {
+          btn.textContent = 'Copy Code';
+          btn.classList.remove('!bg-emerald-500/20', '!text-emerald-300', '!border-emerald-500/50');
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(cleanSource).then(done).catch(() => fallbackCopy(done));
+      } else {
+        fallbackCopy(done);
+      }
+    }
+
+    function fallbackCopy(cb) {
+      const ta = document.createElement('textarea');
+      ta.value = cleanSource; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); cb();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('codePre').textContent = cleanSource;
+      runCode();
+    });
+  </script>
+  <script src="../../../assets/js/code-flow-studio.js"></script>
+  <script src="../../../assets/js/oops-traces.js"></script>
+  <script>if (window.CodeFlowStudio && window.OOPS_LIVE_TRACES && window.OOPS_LIVE_TRACES[3]) CodeFlowStudio.mount('#liveCodeFlowMount', window.OOPS_LIVE_TRACES[3]);</script>
+</body>
+</html>

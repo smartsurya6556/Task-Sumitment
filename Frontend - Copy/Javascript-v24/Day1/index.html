@@ -79,11 +79,14 @@ let bot_agent = "software robot";</code></pre>
     <h2>3. kebab-case in IT <span class="badge">URLs / CSS Classes</span></h2>
     <pre><code>// Example: class="user-profile-card", href="about-us.html"</code></pre>
 
+    <!-- Live Step-by-Step Code Reader Studio -->
+    <div id="liveCodeFlowMount"></div>
+
     <!-- Live Output Terminal -->
     <div style="margin-top: 24px; background: #050811; border: 1px solid #22c55e44; border-radius: 12px; overflow: hidden;">
       <div style="background: #091122; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b;">
         <span style="font-family: monospace; font-size: 12px; color: #4ade80; font-weight: bold;">● Live JavaScript Output</span>
-        <button onclick="runOutput()" style="background:#22c55e; color:#052e16; border:none; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:11px; cursor:pointer;">Re-run</button>
+        <button onclick="runOutput()" style="background:#22c55e; color:#052e16; border:none; padding:4px 10px; border-radius:6px; font-weight:bold; font-size:11px; cursor:pointer;">Re-Run</button>
       </div>
       <div id="terminal" style="padding: 14px; font-family: monospace; font-size: 13px; color: #86efac; line-height: 1.7; min-height: 80px;"></div>
     </div>
@@ -113,5 +116,8 @@ let bot_agent = "software robot";</code></pre>
 
     runOutput();
   </script>
+  <script src="../../../assets/js/code-flow-studio.js"></script>
+  <script src="../../../assets/js/js-traces.js"></script>
+  <script>if (window.CodeFlowStudio && window.JS_LIVE_TRACES && window.JS_LIVE_TRACES[1]) CodeFlowStudio.mount('#liveCodeFlowMount', window.JS_LIVE_TRACES[1]);</script>
 </body>
 </html>
