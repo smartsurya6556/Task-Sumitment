@@ -4,45 +4,51 @@
    ========================================================================== */
 
 :root {
-  /* Core Theme Tokens (Default: Frontend "Who I Am" Neon Cyan Track) */
-  --track-primary: #0D9488;
-  --track-primary-hover: #0F766E;
-  --track-gradient: linear-gradient(135deg, #0D9488 0%, #00D8BC 50%, #00F5D4 100%);
-  --track-badge-bg: #E6FFFA;
-  --track-badge-text: #0F766E;
-  --track-badge-border: rgba(94, 234, 212, 0.45);
-  --track-glow: rgba(0, 245, 212, 0.28);
+  /* Core Theme Tokens (Default: Frontend Deep Ocean Teal Track) */
+  --track-primary: #0E7490;
+  --track-primary-hover: #0C4B59;
+  --track-gradient: linear-gradient(135deg, #05161A 0%, #0E4D5C 50%, #14748B 100%);
+  --track-badge-bg: #E8F4F6;
+  --track-badge-text: #0E4F5C;
+  --track-badge-border: rgba(14, 79, 92, 0.28);
+  --track-glow: rgba(14, 116, 144, 0.28);
 }
 
 /* Track Dynamic Modifiers (Light Mode) */
 body[data-track="frontend"] {
-  --track-primary: #0D9488;
-  --track-primary-hover: #0F766E;
-  --track-gradient: linear-gradient(135deg, #0D9488 0%, #00D8BC 50%, #00F5D4 100%);
-  --track-badge-bg: #E6FFFA;
-  --track-badge-text: #0F766E;
-  --track-badge-border: rgba(94, 234, 212, 0.45);
-  --track-glow: rgba(0, 245, 212, 0.28);
+  --track-primary: #0E7490;
+  --track-primary-hover: #0C4B59;
+  --track-gradient: linear-gradient(135deg, #05161A 0%, #0E4D5C 50%, #14748B 100%);
+  --track-badge-bg: #E8F4F6;
+  --track-badge-text: #0E4F5C;
+  --track-badge-border: rgba(14, 79, 92, 0.28);
+  --track-glow: rgba(14, 116, 144, 0.28);
 }
 
 body[data-track="backend"] {
-  --track-primary: #8D6E63;
-  --track-primary-hover: #6D4C41;
-  --track-gradient: linear-gradient(135deg, #8D6E63 0%, #A1887F 50%, #BCAAA4 100%);
-  --track-badge-bg: #EFEBE9;
+  --track-primary: #795548;
+  --track-primary-hover: #5D4037;
+  --track-gradient: linear-gradient(135deg, #1A0E08 0%, #3A2418 50%, #795548 100%);
+  --track-badge-bg: #F3ECE8;
   --track-badge-text: #4E342E;
-  --track-badge-border: #D7CCC8;
-  --track-glow: rgba(141, 110, 99, 0.28);
+  --track-badge-border: rgba(78, 52, 46, 0.28);
+  --track-glow: rgba(121, 85, 72, 0.28);
 }
 
 body[data-track="database"] {
-  --track-primary: #9E741D;
-  --track-primary-hover: #7D5C0F;
-  --track-gradient: linear-gradient(135deg, #9E741D 0%, #C4952B 50%, #FDF4D2 100%);
-  --track-badge-bg: #FDF4D2;
-  --track-badge-text: #594109;
-  --track-badge-border: rgba(232, 212, 148, 0.45);
-  --track-glow: rgba(196, 149, 43, 0.28);
+  --track-primary: #754175;
+  --track-primary-hover: #5B2E5B;
+  --track-gradient: linear-gradient(135deg, #190B19 0%, #2E1A2E 50%, #6B3E6B 100%);
+  --track-badge-bg: #F6EEF6;
+  --track-badge-text: #4E2B4E;
+  --track-badge-border: rgba(78, 43, 78, 0.28);
+  --track-glow: rgba(117, 65, 117, 0.28);
+}
+
+/* Light Mode: Keep ONLY the main H1 Module Heading crisp Black */
+body:not(.dark-mode) #domain-heading,
+body:not(.dark-mode) #domain-heading span {
+  color: #000000 !important;
 }
 
 /* Base Body Styles */
@@ -98,40 +104,232 @@ body::before {
   z-index: 0;
 }
 
-/* Header Floating Glass Navbar */
+/* Header Floating Glass Navbar (Capsule Ends) */
 .floating-nav {
+  position: relative;
+  z-index: 1;
+  border-radius: 44px;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+  box-shadow:
+    0 10px 30px -5px rgba(15, 23, 42, 0.05),
+    0 4px 12px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
-/* Segmented Dock Control Bar */
-.segmented-control {
-  background: #F1F5F9;
-  border: 1px solid #E2E8F0;
-  padding: 4px;
-  border-radius: 16px;
-  display: flex;
+@media (min-width: 640px) {
+  .floating-nav {
+    border-radius: 9999px;
+  }
+}
+
+/* Liquid Glass Dock Navigation (Clean Floating Items — No Long Tube/Capsule) */
+.segmented-control,
+.liquid-glass-nav {
+  position: relative;
+  z-index: 30;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  border-radius: 0;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
+}
+
+/* Gooey Metaball Liquid Droplets Layer */
+.liquid-goo-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+  filter: url(#liquid-bubble-goo);
+  opacity: 0.9;
+}
+
+.liquid-droplet-core,
+.liquid-droplet-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(circle at 35% 30%, rgba(165, 243, 252, 0.85) 0%, rgba(14, 79, 92, 0.92) 48%, rgba(5, 22, 26, 0.96) 100%);
+  box-shadow: 0 2px 10px rgba(5, 22, 26, 0.32);
+}
+
+body:not(.dark-mode)[data-track="backend"] .liquid-droplet-core,
+body:not(.dark-mode)[data-track="backend"] .liquid-droplet-bubble {
+  background: radial-gradient(circle at 35% 30%, rgba(215, 204, 200, 0.9) 0%, rgba(78, 52, 46, 0.92) 48%, rgba(26, 14, 8, 0.96) 100%);
+  box-shadow: 0 2px 10px rgba(26, 14, 8, 0.35);
+}
+
+body:not(.dark-mode)[data-track="database"] .liquid-droplet-core,
+body:not(.dark-mode)[data-track="database"] .liquid-droplet-bubble {
+  background: radial-gradient(circle at 35% 30%, rgba(232, 198, 232, 0.88) 0%, rgba(78, 43, 78, 0.92) 48%, rgba(25, 11, 25, 0.96) 100%);
+  box-shadow: 0 2px 10px rgba(25, 11, 25, 0.35);
+}
+
+.liquid-glass-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(165, 243, 252, 0.36) 0%, rgba(14, 79, 92, 0.84) 48%, rgba(5, 22, 26, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 6px 18px -3px rgba(5, 22, 26, 0.36),
+    0 2px 8px rgba(5, 22, 26, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 5px rgba(5, 22, 26, 0.35);
+  transition:
+    transform 0.48s cubic-bezier(0.32, 1.24, 0.5, 1),
+    width 0.42s cubic-bezier(0.32, 1.24, 0.5, 1),
+    height 0.42s cubic-bezier(0.32, 1.24, 0.5, 1),
+    scale 0.24s cubic-bezier(0.32, 1.24, 0.5, 1),
+    box-shadow 0.35s ease,
+    background 0.35s ease,
+    opacity 0.2s ease;
+  will-change: transform, width, height;
+}
+
+.liquid-glass-indicator.is-gliding {
+  scale: 1.04 0.96;
+}
+
+body:not(.dark-mode)[data-track="backend"] .liquid-glass-indicator {
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(215, 204, 200, 0.45) 0%, rgba(78, 52, 46, 0.86) 50%, rgba(26, 14, 8, 0.95) 100%);
+  box-shadow:
+    0 6px 18px -3px rgba(26, 14, 8, 0.38),
+    0 2px 8px rgba(26, 14, 8, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px rgba(26, 14, 8, 0.35);
+}
+
+body:not(.dark-mode)[data-track="database"] .liquid-glass-indicator {
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(232, 198, 232, 0.42) 0%, rgba(78, 43, 78, 0.86) 50%, rgba(25, 11, 25, 0.95) 100%);
+  box-shadow:
+    0 6px 18px -3px rgba(25, 11, 25, 0.38),
+    0 2px 8px rgba(25, 11, 25, 0.2),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px rgba(25, 11, 25, 0.35);
+}
+
+.liquid-glass-indicator::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 14%;
+  right: 14%;
+  height: 44%;
+  border-radius: 9999px 9999px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
+
+.liquid-glass-indicator::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 22%;
+  right: 22%;
+  height: 18%;
+  border-radius: 9999px;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0%, transparent 100%);
+  pointer-events: none;
 }
 
 .segmented-btn {
-  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  padding: 4px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.24s ease, transform 0.22s ease;
+}
+
+.segmented-btn .nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: currentColor;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.24s ease;
+}
+
+.segmented-btn .nav-label {
+  font-size: 10px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.segmented-btn:hover {
+  color: #0F172A;
+}
+
+.segmented-btn:hover .nav-icon {
+  transform: translateY(-1px);
 }
 
 .segmented-btn.active {
-  background: #FFFFFF;
-  color: #0F172A;
-  font-weight: 800;
-  box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.1), 0 1px 3px -1px rgba(15, 23, 42, 0.06);
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.segmented-btn.active .nav-label {
+  font-weight: 700;
 }
 
 .segmented-btn.active .nav-icon {
-  color: var(--track-primary);
+  color: #FFFFFF;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3));
+}
+
+@media (max-width: 639px) {
+  .segmented-control,
+  .liquid-glass-nav {
+    gap: 6px;
+  }
+  .segmented-btn {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .segmented-btn .nav-icon {
+    width: 15px;
+    height: 15px;
+  }
+  .segmented-btn .nav-label {
+    font-size: 9px;
+  }
 }
 
 /* Glassmorphic Cards */
@@ -175,22 +373,63 @@ body::before {
 
 /* Dynamic Action Buttons */
 .btn-track-action {
-  background: var(--track-primary);
+  background: var(--track-gradient);
   color: #FFFFFF;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 8px -2px var(--track-glow), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-track-action:hover {
-  background: var(--track-primary-hover);
-  box-shadow: 0 4px 12px -2px var(--track-glow);
-  transform: translateY(-1px);
+  background: var(--track-gradient);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 18px -2px var(--track-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Light Mode: Softer Darkness & Top-to-Bottom Vertical Shade Fade on Visit & Module Buttons */
+body:not(.dark-mode)[data-track="frontend"] .btn-track-action {
+  background: linear-gradient(180deg, #0C4B59 0%, #17758A 55%, #3EA8BE 100%);
+  border-color: rgba(12, 75, 89, 0.32);
+  box-shadow: 0 3px 10px -2px rgba(14, 79, 92, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+}
+
+body:not(.dark-mode)[data-track="frontend"] .btn-track-action:hover {
+  background: linear-gradient(180deg, #105A6B 0%, #1D879E 55%, #4DBAD0 100%);
+  box-shadow: 0 6px 18px -2px rgba(14, 79, 92, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  filter: none;
+}
+
+body:not(.dark-mode)[data-track="backend"] .btn-track-action {
+  background: linear-gradient(180deg, #46291C 0%, #734C3A 55%, #A57C68 100%);
+  border-color: rgba(70, 41, 28, 0.32);
+  box-shadow: 0 3px 10px -2px rgba(78, 52, 46, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+}
+
+body:not(.dark-mode)[data-track="backend"] .btn-track-action:hover {
+  background: linear-gradient(180deg, #543223 0%, #845945 55%, #B48B77 100%);
+  box-shadow: 0 6px 18px -2px rgba(78, 52, 46, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  filter: none;
+}
+
+body:not(.dark-mode)[data-track="database"] .btn-track-action {
+  background: linear-gradient(180deg, #472347 0%, #754175 55%, #A36DA3 100%);
+  border-color: rgba(71, 35, 71, 0.32);
+  box-shadow: 0 3px 10px -2px rgba(78, 43, 78, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+}
+
+body:not(.dark-mode)[data-track="database"] .btn-track-action:hover {
+  background: linear-gradient(180deg, #562C56 0%, #864D86 55%, #B37CB3 100%);
+  box-shadow: 0 6px 18px -2px rgba(78, 43, 78, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  filter: none;
 }
 
 .btn-zip-action {
   background: #F8FAFC;
   color: #334155;
   border: 1px solid #E2E8F0;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-zip-action svg {
@@ -199,22 +438,27 @@ body::before {
 }
 
 .btn-zip-action:hover {
-  background: #CBD5E1;
+  background: linear-gradient(135deg, #94A3B8 0%, #CBD5E1 52%, #E2E8F0 100%);
   color: #0F172A;
   border-color: #94A3B8;
-  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.1);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -2px rgba(148, 163, 184, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  transform: translateY(-2px);
 }
 
 .btn-zip-action:hover svg {
   color: #0F172A;
 }
 
+/* Light Mode Git Button: +40% Darker Medium Slate-Glass Default + Deep Dark Glassy Hover */
 .btn-git-action {
-  background: #36454F;
+  background: linear-gradient(135deg, rgba(51, 65, 85, 0.88) 0%, rgba(71, 85, 105, 0.78) 55%, rgba(100, 116, 139, 0.72) 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(54, 69, 79, 0.4);
-  transition: all 0.2s ease;
+  border: 1px solid rgba(51, 65, 85, 0.58);
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-git-action svg {
@@ -223,15 +467,67 @@ body::before {
 }
 
 .btn-git-action:hover {
-  background: #FFFFFF;
-  color: #0F172A;
-  border-color: #CBD5E1;
-  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.15);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #000000 0%, #04070D 52%, #0B101B 100%);
+  color: #FFFFFF;
+  border-color: #000000;
+  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.68), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
 }
 
 .btn-git-action:hover svg {
-  color: #0F172A;
+  color: #FFFFFF;
+}
+
+/* Stylish Sculpted Brand Logo Frame */
+.brand-logo-frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #2B2F36 0%, #111419 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  box-shadow:
+    0 6px 16px -3px var(--track-glow),
+    0 4px 10px -2px rgba(15, 23, 42, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.brand-logo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brand-logo-frame::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -120%;
+  width: 240%;
+  height: 240%;
+  background: linear-gradient(125deg, transparent 40%, rgba(255, 255, 255, 0.36) 50%, transparent 60%);
+  transform: translate3d(-40%, -40%, 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.group:hover .brand-logo-frame,
+.brand-logo-frame:hover {
+  transform: scale(1.07) rotate(-2deg);
+  border-color: var(--track-primary);
+  box-shadow:
+    0 8px 22px -2px var(--track-glow),
+    0 6px 14px -2px rgba(15, 23, 42, 0.32),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.65);
+}
+
+.group:hover .brand-logo-frame::after,
+.brand-logo-frame:hover::after {
+  transform: translate3d(40%, 40%, 0);
 }
 
 /* SMART SURYA Brand Title */
@@ -282,73 +578,166 @@ body::before {
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
 /* ==========================================================================
-   Ultra-Sleek Compact Capsule Theme Switcher
+   Liquid Glass Capsule Theme Switcher (3D Glassy Lens + Black Moon)
    ========================================================================== */
 .theme-capsule-switch {
   position: relative;
-  width: 68px;
-  height: 34px;
-  background: #E2E8F0;
-  border: 1px solid #CBD5E1;
+  z-index: 30;
+  width: 70px;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(203, 213, 225, 0.72) 0%, rgba(241, 245, 249, 0.88) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 9999px;
-  padding: 3px;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
   outline: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: visible;
+  transition: background 0.38s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.14),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.95),
+    0 4px 14px rgba(15, 23, 42, 0.1);
   user-select: none;
 }
 
 .theme-capsule-switch:hover {
-  border-color: #94A3B8;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.16),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.95),
+    0 6px 18px rgba(15, 23, 42, 0.16);
 }
 
-/* Sliding Knob */
+/* Track Text Labels ("Dark" / "Light") */
+.theme-label {
+  position: relative;
+  z-index: 1;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  transition: opacity 0.28s ease, color 0.28s ease;
+}
+
+.theme-label-dark {
+  color: rgba(255, 255, 255, 0.68);
+  opacity: 0;
+}
+
+.theme-label-light {
+  color: #334155;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+  opacity: 1;
+}
+
+.theme-capsule-switch.dark .theme-label-dark {
+  opacity: 1;
+}
+
+.theme-capsule-switch.dark .theme-label-light {
+  opacity: 0;
+}
+
+/* Overhanging 3D Translucent Liquid Glass Lens Knob */
 .theme-switch-knob {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  background: #FFFFFF;
+  top: -4px;
+  left: -3px;
+  width: 36px;
+  height: 32px;
   border-radius: 9999px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.1);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-  z-index: 1;
-}
-
-/* When in dark mode: Knob slides smoothly to the right */
-.theme-capsule-switch.dark .theme-switch-knob {
-  transform: translateX(34px);
-  background: #0F172A;
-  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.6), 0 0 10px rgba(99, 102, 241, 0.35);
-}
-
-/* Switch Icons (Sun & Moon) */
-.theme-switch-icon {
-  position: relative;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  transition: all 0.25s ease;
+  background:
+    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.42) 52%, rgba(255, 255, 255, 0.78) 100%);
+  backdrop-filter: blur(14px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.18),
+    0 0 14px rgba(255, 255, 255, 0.75),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 5px rgba(148, 163, 184, 0.32);
+  transition: transform 0.42s cubic-bezier(0.32, 1.24, 0.5, 1), background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.theme-switch-knob::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 12%;
+  right: 12%;
+  height: 45%;
+  border-radius: 9999px 9999px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.08) 100%);
   pointer-events: none;
 }
 
-/* In Light Mode: Sun is active warm amber, Moon is subtle slate */
-.icon-sun {
-  color: #D97706; /* warm vibrant amber */
+.theme-switch-knob::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 20%;
+  right: 20%;
+  height: 18%;
+  border-radius: 9999px;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.55) 0%, transparent 100%);
+  pointer-events: none;
 }
 
-.icon-moon {
-  color: #94A3B8; /* soft muted slate */
+/* When in dark mode: Crystal Liquid Glass Knob slides right with Black Moon */
+.theme-capsule-switch.dark .theme-switch-knob {
+  transform: translateX(40px);
+  background:
+    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.88) 0%, rgba(203, 213, 225, 0.46) 54%, rgba(248, 250, 252, 0.68) 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 8px 20px -2px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(255, 255, 255, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(100, 116, 139, 0.32);
+}
+
+/* Icons inside the Liquid Glass Knob */
+.theme-knob-icon {
+  position: absolute;
+  z-index: 2;
+  width: 13.5px;
+  height: 13.5px;
+  transition: opacity 0.26s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.knob-sun {
+  color: #D97706;
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.45));
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.knob-moon {
+  color: #090D16;
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.45));
+  opacity: 0;
+  transform: scale(0.6) rotate(-35deg);
+}
+
+.theme-capsule-switch.dark .knob-sun {
+  opacity: 0;
+  transform: scale(0.6) rotate(40deg);
+}
+
+.theme-capsule-switch.dark .knob-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 /* ==========================================================================
@@ -358,35 +747,35 @@ body::before {
 /* Dark Mode Track Badge Tokens */
 body.dark-mode[data-track="frontend"],
 html.dark-mode body[data-track="frontend"] {
-  --track-primary: #00F5D4;
-  --track-primary-hover: #00FFE0;
-  --track-gradient: linear-gradient(135deg, #00B4A0 0%, #00F5D4 50%, #70FFF0 100%);
-  --track-badge-bg: rgba(0, 245, 212, 0.12);
-  --track-badge-text: #00F5D4;
-  --track-badge-border: rgba(0, 245, 212, 0.22);
-  --track-glow: rgba(0, 245, 212, 0.40);
+  --track-primary: #7DD3DF;
+  --track-primary-hover: #A5F3FC;
+  --track-gradient: linear-gradient(135deg, #05161A 0%, #0E4D5C 50%, #22D3EE 100%);
+  --track-badge-bg: rgba(5, 22, 26, 0.85);
+  --track-badge-text: #CFFAFE;
+  --track-badge-border: rgba(103, 232, 249, 0.42);
+  --track-glow: rgba(34, 211, 238, 0.40);
 }
 
 body.dark-mode[data-track="backend"],
 html.dark-mode body[data-track="backend"] {
   --track-primary: #D7CCC8;
   --track-primary-hover: #EFEBE9;
-  --track-gradient: linear-gradient(135deg, #8D6E63 0%, #A1887F 50%, #BCAAA4 100%);
-  --track-badge-bg: rgba(141, 110, 99, 0.18);
-  --track-badge-text: #D7CCC8;
-  --track-badge-border: rgba(141, 110, 99, 0.45);
-  --track-glow: rgba(141, 110, 99, 0.35);
+  --track-gradient: linear-gradient(135deg, #1A0E08 0%, #3A2418 50%, #BCAAA4 100%);
+  --track-badge-bg: rgba(26, 14, 8, 0.88);
+  --track-badge-text: #EFEBE9;
+  --track-badge-border: rgba(188, 170, 164, 0.42);
+  --track-glow: rgba(141, 110, 99, 0.42);
 }
 
 body.dark-mode[data-track="database"],
 html.dark-mode body[data-track="database"] {
-  --track-primary: #FDF4D2;
-  --track-primary-hover: #FFFBEA;
-  --track-gradient: linear-gradient(135deg, #9E741D 0%, #C4952B 50%, #FDF4D2 100%);
-  --track-badge-bg: rgba(253, 244, 210, 0.15);
-  --track-badge-text: #FDF4D2;
-  --track-badge-border: rgba(253, 244, 210, 0.22);
-  --track-glow: rgba(253, 244, 210, 0.35);
+  --track-primary: #DFB6DF;
+  --track-primary-hover: #F2DCF2;
+  --track-gradient: linear-gradient(135deg, #190B19 0%, #2E1A2E 50%, #C084C0 100%);
+  --track-badge-bg: rgba(25, 11, 25, 0.88);
+  --track-badge-text: #F2DCF2;
+  --track-badge-border: rgba(223, 182, 223, 0.42);
+  --track-glow: rgba(192, 132, 192, 0.42);
 }
 
 /* Dark Mode Base Body */
@@ -410,13 +799,19 @@ body.dark-mode .floating-nav,
 html.dark-mode .floating-nav {
   background: rgba(15, 23, 42, 0.88);
   border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 10px 30px -5px rgba(0, 0, 0, 0.5),
+    0 4px 12px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-body.dark-mode header .w-10.rounded-xl,
-html.dark-mode header .w-10.rounded-xl {
-  background: #1E293B;
-  border-color: #334155;
+body.dark-mode .brand-logo-frame,
+html.dark-mode .brand-logo-frame {
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 6px 20px -3px var(--track-glow),
+    0 6px 14px -3px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
 }
 
 body.dark-mode header span.text-slate-900,
@@ -424,56 +819,127 @@ html.dark-mode header span.text-slate-900 {
   color: #F8FAFC !important;
 }
 
-/* Dark Mode Segmented Dock Control Bar */
+/* Dark Mode Liquid Glass Dock Navigation (No Long Outer Capsule, Round Liquid Sphere) */
 body.dark-mode .segmented-control,
-html.dark-mode .segmented-control {
-  background: #1E293B;
-  border: 1px solid #334155;
+html.dark-mode .segmented-control,
+body.dark-mode .liquid-glass-nav,
+html.dark-mode .liquid-glass-nav {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .liquid-glass-indicator,
+html.dark-mode .liquid-glass-indicator {
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(165, 243, 252, 0.29) 0%, rgba(14, 79, 92, 0.7) 48%, rgba(5, 22, 26, 0.77) 100%);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.12);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.12);
+  border: 1px solid rgba(125, 211, 223, 0.55);
+  box-shadow:
+    0 0 20px 2px var(--track-glow),
+    0 6px 18px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.68),
+    inset 0 -2px 6px rgba(5, 22, 26, 0.28);
+}
+
+body.dark-mode[data-track="backend"] .liquid-glass-indicator,
+html.dark-mode body[data-track="backend"] .liquid-glass-indicator {
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(215, 204, 200, 0.36) 0%, rgba(78, 52, 46, 0.7) 50%, rgba(26, 14, 8, 0.77) 100%);
+  border-color: rgba(215, 204, 200, 0.55);
+}
+
+body.dark-mode .liquid-goo-layer,
+html.dark-mode .liquid-goo-layer {
+  opacity: 0.72;
+}
+
+body.dark-mode .liquid-droplet-core,
+body.dark-mode .liquid-droplet-bubble,
+html.dark-mode .liquid-droplet-core,
+html.dark-mode .liquid-droplet-bubble {
+  background: radial-gradient(circle at 35% 30%, rgba(165, 243, 252, 0.74) 0%, rgba(14, 79, 92, 0.74) 48%, rgba(5, 22, 26, 0.77) 100%);
+  box-shadow: 0 0 10px var(--track-glow);
+}
+
+body.dark-mode[data-track="backend"] .liquid-droplet-core,
+body.dark-mode[data-track="backend"] .liquid-droplet-bubble,
+html.dark-mode body[data-track="backend"] .liquid-droplet-core,
+html.dark-mode body[data-track="backend"] .liquid-droplet-bubble {
+  background: radial-gradient(circle at 35% 30%, rgba(215, 204, 200, 0.74) 0%, rgba(78, 52, 46, 0.74) 48%, rgba(26, 14, 8, 0.77) 100%);
+}
+
+body.dark-mode[data-track="database"] .liquid-droplet-core,
+body.dark-mode[data-track="database"] .liquid-droplet-bubble,
+html.dark-mode body[data-track="database"] .liquid-droplet-core,
+html.dark-mode body[data-track="database"] .liquid-droplet-bubble {
+  background: radial-gradient(circle at 35% 30%, rgba(232, 198, 232, 0.74) 0%, rgba(78, 43, 78, 0.74) 48%, rgba(25, 11, 25, 0.77) 100%);
+}
+
+body.dark-mode[data-track="database"] .liquid-glass-indicator,
+html.dark-mode body[data-track="database"] .liquid-glass-indicator {
+  background:
+    radial-gradient(120% 85% at 50% 8%, rgba(232, 198, 232, 0.34) 0%, rgba(78, 43, 78, 0.7) 50%, rgba(25, 11, 25, 0.77) 100%);
+  border-color: rgba(223, 182, 223, 0.55);
+}
+
+body.dark-mode .liquid-glass-indicator::before,
+html.dark-mode .liquid-glass-indicator::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+body.dark-mode .liquid-glass-indicator::after,
+html.dark-mode .liquid-glass-indicator::after {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
 }
 
 body.dark-mode .segmented-btn,
 html.dark-mode .segmented-btn {
-  color: #94A3B8 !important;
+  color: rgba(241, 245, 249, 0.85) !important;
+  background: transparent !important;
 }
 
 body.dark-mode .segmented-btn:hover,
 html.dark-mode .segmented-btn:hover {
-  color: #F8FAFC !important;
-  background: rgba(255, 255, 255, 0.06) !important;
+  color: #FFFFFF !important;
+  background: transparent !important;
 }
 
 body.dark-mode .segmented-btn.active,
 html.dark-mode .segmented-btn.active {
-  background: #0F172A !important;
+  background: transparent !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* Dark Mode Capsule Theme Switch */
+body.dark-mode .segmented-btn.active .nav-icon,
+html.dark-mode .segmented-btn.active .nav-icon {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.35));
+}
+
+/* Dark Mode Capsule Theme Switch (Smoked Glass Track) */
 .theme-capsule-switch.dark,
 body.dark-mode .theme-capsule-switch,
 html.dark-mode .theme-capsule-switch {
-  background: #1E293B;
-  border-color: #334155;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.68) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.42);
 }
 
 body.dark-mode .theme-capsule-switch:hover,
 html.dark-mode .theme-capsule-switch:hover {
-  border-color: #475569;
-}
-
-.theme-capsule-switch.dark .icon-sun,
-body.dark-mode .icon-sun,
-html.dark-mode .icon-sun {
-  color: #64748B;
-}
-
-.theme-capsule-switch.dark .icon-moon,
-body.dark-mode .icon-moon,
-html.dark-mode .icon-moon {
-  color: #38BDF8;
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
 /* Dark Mode Cards */
@@ -504,7 +970,7 @@ html.dark-mode .portal-card h3:hover {
 
 body.dark-mode[data-track="frontend"] .portal-card h3:hover,
 html.dark-mode body[data-track="frontend"] .portal-card h3:hover {
-  color: #00F5D4 !important;
+  color: #7DD3DF !important;
 }
 
 /* ==========================================================================
@@ -532,11 +998,11 @@ html.dark-mode body #module-selector-container .btn-track-action {
   font-weight: 800 !important;
 }
 
-/* Frontend Track Active Module Button */
+/* Frontend Track Active Module Button (Top-to-Bottom Vertical Shade Fade matching Light Mode) */
 body.dark-mode[data-track="frontend"] #module-selector-container .btn-track-action,
 html.dark-mode body[data-track="frontend"] #module-selector-container .btn-track-action {
-  background: linear-gradient(135deg, #00D8BC 0%, #00F5D4 100%) !important;
-  box-shadow: 0 4px 14px -2px rgba(0, 245, 212, 0.5) !important;
+  background: linear-gradient(180deg, #05161A 0%, #0E4D5C 55%, #238CA2 100%) !important;
+  box-shadow: 0 4px 14px -2px rgba(34, 211, 238, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
   border: none !important;
@@ -547,8 +1013,8 @@ html.dark-mode body[data-track="frontend"] #module-selector-container .btn-track
 
 body.dark-mode[data-track="frontend"] #module-selector-container .btn-track-action:hover,
 html.dark-mode body[data-track="frontend"] #module-selector-container .btn-track-action:hover {
-  background: linear-gradient(135deg, #00F5D4 0%, #70FFF0 100%) !important;
-  box-shadow: 0 6px 20px -2px rgba(0, 245, 212, 0.75) !important;
+  background: linear-gradient(180deg, #0A2830 0%, #166B80 55%, #34A8BF 100%) !important;
+  box-shadow: 0 6px 20px -2px rgba(103, 232, 249, 0.68), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
   color: #FFFFFF !important;
   border: none !important;
   opacity: 1 !important;
@@ -562,11 +1028,11 @@ html.dark-mode body[data-track="frontend"] #module-selector-container .btn-track
   color: #FFFFFF !important;
 }
 
-/* Backend Track Active Module Button */
+/* Backend Track Active Module Button (Top-to-Bottom Vertical Shade Fade matching Light Mode) */
 body.dark-mode[data-track="backend"] #module-selector-container .btn-track-action,
 html.dark-mode body[data-track="backend"] #module-selector-container .btn-track-action {
-  background: linear-gradient(135deg, #8D6E63 0%, #A1887F 100%) !important;
-  box-shadow: 0 4px 14px -2px rgba(141, 110, 99, 0.5) !important;
+  background: linear-gradient(180deg, #1A0E08 0%, #46291C 55%, #845945 100%) !important;
+  box-shadow: 0 4px 14px -2px rgba(141, 110, 99, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
   border: none !important;
@@ -577,8 +1043,8 @@ html.dark-mode body[data-track="backend"] #module-selector-container .btn-track-
 
 body.dark-mode[data-track="backend"] #module-selector-container .btn-track-action:hover,
 html.dark-mode body[data-track="backend"] #module-selector-container .btn-track-action:hover {
-  background: linear-gradient(135deg, #A1887F 0%, #BCAAA4 100%) !important;
-  box-shadow: 0 6px 20px -2px rgba(141, 110, 99, 0.75) !important;
+  background: linear-gradient(180deg, #2B1810 0%, #5C3B2B 55%, #9B6E59 100%) !important;
+  box-shadow: 0 6px 20px -2px rgba(188, 170, 164, 0.68), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
   color: #FFFFFF !important;
   border: none !important;
   opacity: 1 !important;
@@ -592,11 +1058,11 @@ html.dark-mode body[data-track="backend"] #module-selector-container .btn-track-
   color: #FFFFFF !important;
 }
 
-/* Database Track Active Module Button */
+/* Database Track Active Module Button (Top-to-Bottom Vertical Shade Fade matching Light Mode) */
 body.dark-mode[data-track="database"] #module-selector-container .btn-track-action,
 html.dark-mode body[data-track="database"] #module-selector-container .btn-track-action {
-  background: linear-gradient(135deg, #9E741D 0%, #C4952B 100%) !important;
-  box-shadow: 0 4px 14px -2px rgba(253, 244, 210, 0.45) !important;
+  background: linear-gradient(180deg, #190B19 0%, #472347 55%, #824C82 100%) !important;
+  box-shadow: 0 4px 14px -2px rgba(192, 132, 192, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
   border: none !important;
@@ -607,8 +1073,8 @@ html.dark-mode body[data-track="database"] #module-selector-container .btn-track
 
 body.dark-mode[data-track="database"] #module-selector-container .btn-track-action:hover,
 html.dark-mode body[data-track="database"] #module-selector-container .btn-track-action:hover {
-  background: linear-gradient(135deg, #B88B28 0%, #D8A938 100%) !important;
-  box-shadow: 0 6px 20px -2px rgba(253, 244, 210, 0.75) !important;
+  background: linear-gradient(180deg, #2A142A 0%, #5C305C 55%, #985E98 100%) !important;
+  box-shadow: 0 6px 20px -2px rgba(223, 182, 223, 0.68), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
   color: #FFFFFF !important;
   border: none !important;
   opacity: 1 !important;
@@ -627,12 +1093,12 @@ html.dark-mode body[data-track="database"] #module-selector-container .btn-track
    Reduced background color opacity + High-Opacity Crisp Border (0.75)
    ========================================================================== */
 
-/* Frontend Track: Card Visit & View / Live Button */
+/* Frontend Track: Card Visit & View / Live Button (#05161A, matching Backend & Database pattern) */
 body.dark-mode[data-track="frontend"] .portal-card .btn-track-action,
 html.dark-mode body[data-track="frontend"] .portal-card .btn-track-action {
-  background: linear-gradient(135deg, rgba(0, 180, 160, 0.45) 0%, rgba(0, 245, 212, 0.45) 100%) !important;
-  border: 1px solid rgba(0, 245, 212, 0.75) !important;
-  box-shadow: 0 2px 8px -2px rgba(0, 245, 212, 0.25);
+  background: linear-gradient(135deg, rgba(5, 22, 26, 0.62) 0%, rgba(14, 116, 144, 0.45) 100%) !important;
+  border: 1px solid rgba(103, 232, 249, 0.75) !important;
+  box-shadow: 0 2px 8px -2px rgba(34, 211, 238, 0.25);
   color: #FFFFFF !important;
   font-weight: 800 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -649,9 +1115,9 @@ html.dark-mode body[data-track="frontend"] .portal-card .btn-track-action span {
 
 body.dark-mode[data-track="frontend"] .portal-card .btn-track-action:hover,
 html.dark-mode body[data-track="frontend"] .portal-card .btn-track-action:hover {
-  background: linear-gradient(135deg, #00C4AE 0%, #70FFF0 100%) !important;
-  border-color: #70FFF0 !important;
-  box-shadow: 0 6px 20px -2px rgba(0, 245, 212, 0.75) !important;
+  background: linear-gradient(135deg, #05161A 0%, #166B80 100%) !important;
+  border-color: #CFFAFE !important;
+  box-shadow: 0 6px 20px -2px rgba(103, 232, 249, 0.75) !important;
   color: #FFFFFF !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px) !important;
@@ -665,48 +1131,80 @@ html.dark-mode body[data-track="frontend"] .portal-card .btn-track-action:hover 
   color: #FFFFFF !important;
 }
 
-/* Backend Track: Card Visit & View / Live Button */
+/* Backend Track: Card Visit & View / Live Button (#1A0E08 -> #5C3B2B, matching Frontend #05161A darkness) */
 body.dark-mode[data-track="backend"] .portal-card .btn-track-action,
 html.dark-mode body[data-track="backend"] .portal-card .btn-track-action {
-  background: rgba(141, 110, 99, 0.35) !important;
+  background: linear-gradient(135deg, rgba(26, 14, 8, 0.75) 0%, rgba(92, 59, 43, 0.48) 100%) !important;
   border: 1px solid rgba(188, 170, 164, 0.75) !important;
   box-shadow: 0 2px 8px -2px rgba(141, 110, 99, 0.25);
   color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   opacity: 1 !important;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode[data-track="backend"] .portal-card .btn-track-action svg,
+body.dark-mode[data-track="backend"] .portal-card .btn-track-action span,
+html.dark-mode body[data-track="backend"] .portal-card .btn-track-action svg,
+html.dark-mode body[data-track="backend"] .portal-card .btn-track-action span {
+  color: #FFFFFF !important;
 }
 
 body.dark-mode[data-track="backend"] .portal-card .btn-track-action:hover,
 html.dark-mode body[data-track="backend"] .portal-card .btn-track-action:hover {
-  background: #8D6E63 !important;
-  border-color: #D7CCC8 !important;
-  box-shadow: 0 6px 20px -2px rgba(141, 110, 99, 0.7) !important;
+  background: linear-gradient(135deg, #1A0E08 0%, #6D4C41 100%) !important;
+  border-color: #EFEBE9 !important;
+  box-shadow: 0 6px 20px -2px rgba(188, 170, 164, 0.75) !important;
   color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px) !important;
   opacity: 1 !important;
 }
 
-/* Database Track: Card Visit & View / Live Button */
+body.dark-mode[data-track="backend"] .portal-card .btn-track-action:hover svg,
+body.dark-mode[data-track="backend"] .portal-card .btn-track-action:hover span,
+html.dark-mode body[data-track="backend"] .portal-card .btn-track-action:hover svg,
+html.dark-mode body[data-track="backend"] .portal-card .btn-track-action:hover span {
+  color: #FFFFFF !important;
+}
+
+/* Database Track: Card Visit & View / Live Button (#190B19 -> #5B355B, matching Frontend #05161A & Backend #1A0E08 darkness) */
 body.dark-mode[data-track="database"] .portal-card .btn-track-action,
 html.dark-mode body[data-track="database"] .portal-card .btn-track-action {
-  background: rgba(253, 244, 210, 0.22) !important;
-  border: 1px solid rgba(253, 244, 210, 0.75) !important;
-  box-shadow: 0 2px 8px -2px rgba(253, 244, 210, 0.25);
+  background: linear-gradient(135deg, rgba(25, 11, 25, 0.76) 0%, rgba(91, 53, 91, 0.48) 100%) !important;
+  border: 1px solid rgba(223, 182, 223, 0.75) !important;
+  box-shadow: 0 2px 8px -2px rgba(192, 132, 192, 0.25);
   color: #FFFFFF !important;
   font-weight: 800 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   opacity: 1 !important;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+body.dark-mode[data-track="database"] .portal-card .btn-track-action svg,
+body.dark-mode[data-track="database"] .portal-card .btn-track-action span,
+html.dark-mode body[data-track="database"] .portal-card .btn-track-action svg,
+html.dark-mode body[data-track="database"] .portal-card .btn-track-action span {
+  color: #FFFFFF !important;
+}
+
 body.dark-mode[data-track="database"] .portal-card .btn-track-action:hover,
 html.dark-mode body[data-track="database"] .portal-card .btn-track-action:hover {
-  background: #9E741D !important;
-  border-color: #FDF4D2 !important;
-  box-shadow: 0 6px 20px -2px rgba(253, 244, 210, 0.7) !important;
+  background: linear-gradient(135deg, #190B19 0%, #633863 100%) !important;
+  border-color: #F2DCF2 !important;
+  box-shadow: 0 6px 20px -2px rgba(223, 182, 223, 0.75) !important;
   color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px) !important;
   opacity: 1 !important;
+}
+
+body.dark-mode[data-track="database"] .portal-card .btn-track-action:hover svg,
+body.dark-mode[data-track="database"] .portal-card .btn-track-action:hover span,
+html.dark-mode body[data-track="database"] .portal-card .btn-track-action:hover svg,
+html.dark-mode body[data-track="database"] .portal-card .btn-track-action:hover span {
+  color: #FFFFFF !important;
 }
 
 body.dark-mode[data-track="backend"] .portal-card h3:hover,
@@ -716,13 +1214,15 @@ html.dark-mode body[data-track="backend"] .portal-card h3:hover {
 
 body.dark-mode[data-track="database"] .portal-card h3:hover,
 html.dark-mode body[data-track="database"] .portal-card h3:hover {
-  color: #FDF4D2 !important;
+  color: #DFB6DF !important;
 }
 
 /* Dark Mode Controller Panel & Text */
 body.dark-mode #domain-heading,
-html.dark-mode #domain-heading {
-  color: #F8FAFC !important;
+body.dark-mode #domain-heading span,
+html.dark-mode #domain-heading,
+html.dark-mode #domain-heading span {
+  color: #FFFFFF !important;
 }
 
 body.dark-mode #search-input,
@@ -771,13 +1271,13 @@ html.dark-mode .portal-card span.font-mono.bg-slate-100\/90 {
   border-color: rgba(51, 65, 85, 0.7) !important;
 }
 
-/* Dark Mode Action Buttons (Default Normal -> On Hover: Zip=Light Ash, Git=Milk White) */
+/* Dark Mode Action Buttons (Richer/Darker Original Colors + Unique Live-Style 135deg Glassy Hover) */
 body.dark-mode .btn-zip-action,
 html.dark-mode .btn-zip-action {
-  background: #1E293B !important;
+  background: #162032 !important;
   color: #E2E8F0 !important;
   border-color: #334155 !important;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body.dark-mode .btn-zip-action svg,
@@ -788,39 +1288,47 @@ html.dark-mode .btn-zip-action svg {
 
 body.dark-mode .btn-zip-action:hover,
 html.dark-mode .btn-zip-action:hover {
-  background: #CBD5E1 !important; /* Light Ash on Hover */
-  color: #0F172A !important;
-  border-color: #94A3B8 !important;
-  box-shadow: 0 4px 14px -2px rgba(203, 213, 225, 0.4) !important;
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #334155 0%, #64748B 54%, #94A3B8 100%) !important; /* Deeper Steel-Ash Live-Style Glassy */
+  color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 6px 20px -2px rgba(148, 163, 184, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
+  transform: translateY(-2px);
 }
 
 body.dark-mode .btn-zip-action:hover svg,
-html.dark-mode .btn-zip-action:hover svg {
-  color: #1E293B !important;
+body.dark-mode .btn-zip-action:hover span,
+html.dark-mode .btn-zip-action:hover svg,
+html.dark-mode .btn-zip-action:hover span {
+  color: #FFFFFF !important;
 }
 
 body.dark-mode .btn-git-action,
 html.dark-mode .btn-git-action {
-  background: #1E293B !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(226, 232, 240, 0.11) 55%, rgba(248, 250, 252, 0.14) 100%) !important; /* ~10% White Glassy Default */
   color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.25) !important;
-  transition: all 0.2s ease;
+  border-color: rgba(241, 245, 249, 0.32) !important;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body.dark-mode .btn-git-action svg,
-html.dark-mode .btn-git-action svg {
+body.dark-mode .btn-git-action span,
+html.dark-mode .btn-git-action svg,
+html.dark-mode .btn-git-action span {
   color: #F8FAFC !important;
   transition: color 0.2s ease;
 }
 
 body.dark-mode .btn-git-action:hover,
 html.dark-mode .btn-git-action:hover {
-  background: #FFFFFF !important; /* Milk White on Hover */
+  background: linear-gradient(135deg, #D9E2EC 0%, #EFF3F8 52%, #FFFFFF 100%) !important; /* Symmetric Dense White Boost */
   color: #0F172A !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 4px 14px -2px rgba(255, 255, 255, 0.35) !important;
-  transform: translateY(-1px);
+  border-color: #FFFFFF !important;
+  box-shadow: 0 8px 24px -2px rgba(255, 255, 255, 0.78), inset 0 1px 2px rgba(255, 255, 255, 0.96) !important;
+  text-shadow: none;
+  transform: translateY(-2px);
 }
 
 body.dark-mode .btn-git-action:hover svg,
@@ -884,6 +1392,74 @@ html.dark-mode footer .footer-link {
 body.dark-mode footer .footer-link:hover,
 html.dark-mode footer .footer-link:hover {
   color: #F8FAFC !important;
+}
+
+/* Footer Engineering Roadmap Track Pills (Crisp Visibility in Light & Dark Mode) */
+.footer-roadmap-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-width: 1px;
+  border-style: solid;
+  transition: all 0.2s ease;
+}
+
+.footer-pill-frontend {
+  background-color: rgba(14, 79, 92, 0.12);
+  color: #0E4F5C;
+  border-color: rgba(14, 79, 92, 0.32);
+}
+
+.footer-pill-backend {
+  background-color: rgba(78, 52, 46, 0.12);
+  color: #4E342E;
+  border-color: rgba(78, 52, 46, 0.32);
+}
+
+.footer-pill-database {
+  background-color: rgba(78, 43, 78, 0.12);
+  color: #4E2B4E;
+  border-color: rgba(78, 43, 78, 0.32);
+}
+
+.footer-pill-projects {
+  background-color: rgba(79, 70, 229, 0.12);
+  color: #3730A3;
+  border-color: rgba(79, 70, 229, 0.32);
+}
+
+body.dark-mode .footer-pill-frontend,
+html.dark-mode .footer-pill-frontend {
+  background-color: rgba(14, 79, 92, 0.58) !important;
+  color: #CFFAFE !important;
+  border-color: rgba(103, 232, 249, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(5, 22, 26, 0.35);
+}
+
+body.dark-mode .footer-pill-backend,
+html.dark-mode .footer-pill-backend {
+  background-color: rgba(78, 52, 46, 0.65) !important;
+  color: #F5EBE0 !important;
+  border-color: rgba(215, 204, 200, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(26, 14, 8, 0.35);
+}
+
+body.dark-mode .footer-pill-database,
+html.dark-mode .footer-pill-database {
+  background-color: rgba(78, 43, 78, 0.65) !important;
+  color: #F5DDF5 !important;
+  border-color: rgba(223, 182, 223, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(25, 11, 25, 0.35);
+}
+
+body.dark-mode .footer-pill-projects,
+html.dark-mode .footer-pill-projects {
+  background-color: rgba(67, 56, 202, 0.52) !important;
+  color: #E0E7FF !important;
+  border-color: rgba(165, 180, 252, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(49, 46, 129, 0.35);
 }
 
 /* Dark Mode SMART SURYA (Pure White & Bold Only) */

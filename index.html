@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="assets/img/D-png.webp">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/img/butterfly-favicon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/img/D-logo.png">
   <title>DevTask — Fullstack Engineering Portal</title>
   
   <!-- Premium Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -54,21 +55,36 @@
 </head>
 <body data-track="frontend" class="antialiased flex flex-col min-h-screen relative dark-mode">
 
+  <!-- SVG Gooey Metaball Filter for Liquid Bubble Navigation -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="liquid-bubble-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 20 -8" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Ambient Radiant Background Glowing Orbs -->
   <div class="ambient-glow-1"></div>
   <div class="ambient-glow-2"></div>
 
   <!-- ================= TOP NAVIGATION BAR (PREMIUM FLOATING GLASS DOCK) ================= -->
   <header class="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-    <div class="max-w-7xl mx-auto floating-nav rounded-2xl sm:rounded-3xl px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto floating-nav relative z-[1] rounded-[44px] sm:rounded-full px-5 sm:px-7 py-3">
+      <div class="flex items-center justify-between gap-4 relative z-[1]">
         
         <!-- Left: Brand Logo & Title (Iconic Terminal Code Prompt Style) -->
-        <div onclick="setDomain('frontend', 'HTML-V5')" class="flex items-center gap-3 cursor-pointer group select-none shrink-0">
+        <div onclick="setDomain('frontend', 'HTML-V5')" class="flex items-center gap-3 cursor-pointer group select-none shrink-0 relative z-[1]">
           
-          <!-- 'D' Letter Logo Design -->
-          <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-1 group-hover:scale-105 group-hover:shadow-md transition-all duration-200 shrink-0 overflow-hidden">
-            <img src="assets/img/D-png.webp" alt="D Logo" class="w-full h-full object-contain" />
+          <!-- 'D' Emerald & Gold Logo Design -->
+          <div class="brand-logo-frame w-11 h-11 rounded-2xl shrink-0">
+            <img src="assets/img/D-logo.png" alt="DevTask Logo" class="w-full h-full object-cover" />
           </div>
 
           <!-- Brand Title -->
@@ -77,7 +93,7 @@
               <span class="font-extrabold text-lg tracking-tight text-slate-900">
                 Dev<span style="color: var(--track-primary)">Task</span>
               </span>
-              <span class="hub-track-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold shadow-xs">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider" style="color: var(--track-primary)">
                 <span class="relative flex h-2.5 w-2.5 items-center justify-center">
                   <svg class="animate-ping absolute inline-flex h-full w-full opacity-75" style="color: var(--track-primary)" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -86,7 +102,7 @@
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                   </svg>
                 </span>
-                <span>HUB</span>
+                <span>TASK</span>
               </span>
             </div>
             <p class="leading-none mt-1">
@@ -96,78 +112,82 @@
         </div>
 
         <!-- Center / Right: Segmented Dock Navigation & Theme Mode Switcher -->
-        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0 flex-wrap sm:flex-nowrap justify-end">
+        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0 flex-wrap sm:flex-nowrap justify-end relative z-20">
           
-          <!-- Track Segmented Dock Navigation -->
-          <div class="segmented-control shrink-0">
-            
+          <!-- Track Liquid Glass Dock Navigation -->
+          <nav class="segmented-control liquid-glass-nav relative z-30 shrink-0" aria-label="Track navigation">
+            <!-- Gooey Metaball Liquid Droplets Layer -->
+            <div id="liquidGooLayer" class="liquid-goo-layer" aria-hidden="true"></div>
+            <!-- Sliding Liquid Glass Lens/Droplet -->
+            <span id="liquidNavIndicator" class="liquid-glass-indicator" aria-hidden="true"></span>
+
             <!-- Frontend Tab -->
-            <button id="nav-frontend" onclick="setDomain('frontend', 'HTML-V5')" class="segmented-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 text-slate-900">
-              <svg class="nav-icon w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2" />
-                <line x1="8" y1="21" x2="16" y2="21" stroke-width="2" stroke-linecap="round" />
-                <line x1="12" y1="17" x2="12" y2="21" stroke-width="2" />
+            <button id="nav-frontend" type="button" onclick="setDomain('frontend', 'HTML-V5')" class="segmented-btn active">
+              <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="1.85" />
+                <line x1="8" y1="21" x2="16" y2="21" stroke-width="1.85" stroke-linecap="round" />
+                <line x1="12" y1="17" x2="12" y2="21" stroke-width="1.85" />
               </svg>
-              <span>Frontend</span>
+              <span class="nav-label">Frontend</span>
             </button>
 
             <!-- Core Java Tab -->
-            <button id="nav-backend" onclick="setDomain('backend', 'JAVA-TASKS')" class="segmented-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/50">
-              <svg class="nav-icon w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button id="nav-backend" type="button" onclick="setDomain('backend', 'JAVA-TASKS')" class="segmented-btn">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
                 <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
                 <line x1="6" y1="1" x2="6" y2="4"></line>
                 <line x1="10" y1="1" x2="10" y2="4"></line>
                 <line x1="14" y1="1" x2="14" y2="4"></line>
               </svg>
-              <span>Core Java</span>
+              <span class="nav-label">Core Java</span>
             </button>
 
             <!-- Database Tab -->
-            <button id="nav-database" onclick="setDomain('database', 'SQL-POSTGRES')" class="segmented-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/50">
-              <svg class="nav-icon w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <ellipse cx="12" cy="5" rx="9" ry="3" stroke-width="2" />
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke-width="2" />
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke-width="2" />
+            <button id="nav-database" type="button" onclick="setDomain('database', 'SQL-POSTGRES')" class="segmented-btn">
+              <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <ellipse cx="12" cy="5" rx="9" ry="3" stroke-width="1.85" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke-width="1.85" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke-width="1.85" />
               </svg>
-              <span>Database</span>
+              <span class="nav-label">Database</span>
             </button>
 
-          </div>
+          </nav>
 
-          <!-- Top-Right: Compact & Stylish Capsule Theme Switcher (Default: 🌙 Dark Mode) -->
+          <!-- Top-Right: Liquid Glass Capsule Theme Switcher (Dark / Light) -->
           <button
             id="themeToggleBtn"
             onclick="toggleTheme()"
-            class="theme-capsule-switch shrink-0 dark"
+            class="theme-capsule-switch relative z-30 shrink-0 dark"
             type="button"
             role="switch"
             aria-checked="true"
             aria-label="Toggle light and dark mode"
-            title="Current: 🌙 Dark mode (Click to switch to ☀️ Light mode)"
+            title="Current: Dark mode (Click to switch to Light mode)"
           >
-            <!-- Sliding Indicator Knob -->
-            <span class="theme-switch-knob"></span>
+            <!-- Track Labels -->
+            <span class="theme-label theme-label-dark">Dark</span>
+            <span class="theme-label theme-label-light">Light</span>
 
-            <!-- Sun Icon (☀️ Light) -->
-            <span class="theme-switch-icon icon-sun" title="Light Mode">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            <!-- Overhanging Liquid Glass Lens Knob with Active Icon -->
+            <span class="theme-switch-knob" aria-hidden="true">
+              <!-- Sun Icon (Light Mode) -->
+              <svg class="theme-knob-icon knob-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle>
+                <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
               </svg>
-            </span>
 
-            <!-- Moon Icon (🌙 Dark) -->
-            <span class="theme-switch-icon icon-moon" title="Dark Mode">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M21.64 13a1 1 0 00-1.05-.14 8.049 8.049 0 01-3.37.73 8.15 8.15 0 01-8.14-8.14 8.08 8.08 0 01.74-3.39 1 1 0 00-.23-1.08 1 1 0 00-1.09-.17A10.02 10.02 0 002 10c0 5.52 4.48 10 10 10a9.96 9.96 0 008.82-5.32 1 1 0 00-.18-1.08z" />
+              <!-- Crescent Moon Icon (Dark Mode) -->
+              <svg class="theme-knob-icon knob-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
               </svg>
             </span>
           </button>
@@ -189,13 +209,19 @@
         
         <div>
           <div class="flex items-center gap-2 mb-1.5">
-            <span id="domain-pulse-dot" class="w-2.5 h-2.5 rounded-full animate-pulse" style="background-color: var(--track-primary)"></span>
+            <span id="domain-pulse-dot" class="inline-flex items-center justify-center animate-pulse" style="color: var(--track-primary)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2" />
+                <line x1="8" y1="21" x2="16" y2="21" stroke-width="2" stroke-linecap="round" />
+                <line x1="12" y1="17" x2="12" y2="21" stroke-width="2" />
+              </svg>
+            </span>
             <span id="domain-badge-text" class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--track-primary)">
               Frontend Development
             </span>
           </div>
           <h1 id="domain-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            HTML-V5 <span class="text-indigo-600">Tasks</span>
+            HTML-V5
           </h1>
         </div>
 
@@ -242,16 +268,19 @@
         <!-- Col 1 (5 Cols): Smart Surya Brand & Bio -->
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center p-1 shrink-0 overflow-hidden">
-              <img src="assets/img/D-png.webp" alt="D Logo" class="w-full h-full object-contain" />
+            <div class="brand-logo-frame w-11 h-11 rounded-2xl shrink-0">
+              <img src="assets/img/D-logo.png" alt="DevTask Logo" class="w-full h-full object-cover" />
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-black text-lg tracking-tight text-slate-900">
                   Dev<span style="color: var(--track-primary)">Task</span>
                 </span>
-                <span class="hub-track-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold shadow-xs">
-                  <span>HUB</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider" style="color: var(--track-primary)">
+                  <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  <span>TASK</span>
                 </span>
               </div>
               <p class="text-xs font-bold text-slate-500">By <span class="smart-surya-text text-xs">SMART SURYA</span></p>
@@ -277,49 +306,56 @@
           </h4>
           <ul class="space-y-2 text-xs">
             <li>
-              <button onclick="setDomain('frontend', 'HTML-V5')" class="footer-link text-slate-600 hover:text-teal-600 dark:hover:text-[#00F5D4] transition flex items-center gap-2 text-left w-full cursor-pointer">
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 dark:bg-[#00F5D4]/10 text-teal-700 dark:text-[#00F5D4] border border-teal-200 dark:border-[#00F5D4]/30">Frontend</span>
+              <button onclick="setDomain('frontend', 'HTML-V5')" class="footer-link text-slate-600 transition flex items-center gap-2 text-left w-full cursor-pointer">
+                <span class="footer-roadmap-pill footer-pill-frontend text-[10px] font-mono font-bold px-2 py-0.5 rounded">Frontend</span>
                 <span>HTML5 • CSS3 • JavaScript V24</span>
               </button>
             </li>
             <li>
-              <button onclick="setDomain('backend', 'JAVA-TASKS')" class="footer-link text-slate-600 hover:text-[#8D6E63] transition flex items-center gap-2 text-left w-full cursor-pointer">
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#8D6E63]/15 text-[#8D6E63] dark:text-[#D7CCC8] border border-[#8D6E63]/30">Core Java</span>
+              <button onclick="setDomain('backend', 'JAVA-TASKS')" class="footer-link text-slate-600 transition flex items-center gap-2 text-left w-full cursor-pointer">
+                <span class="footer-roadmap-pill footer-pill-backend text-[10px] font-mono font-bold px-2 py-0.5 rounded">Core Java</span>
                 <span>Java SE • OOPs • Collections • Practical Labs</span>
               </button>
             </li>
             <li>
-              <button onclick="setDomain('database', 'SQL-POSTGRES')" class="footer-link text-slate-600 hover:text-[#9E741D] dark:hover:text-[#FDF4D2] transition flex items-center gap-2 text-left w-full cursor-pointer">
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FDF4D2] dark:bg-[#FDF4D2]/20 text-[#594109] dark:text-[#FDF4D2] border border-[#E8D494] dark:border-[#FDF4D2]/40">Database</span>
+              <button onclick="setDomain('database', 'SQL-POSTGRES')" class="footer-link text-slate-600 transition flex items-center gap-2 text-left w-full cursor-pointer">
+                <span class="footer-roadmap-pill footer-pill-database text-[10px] font-mono font-bold px-2 py-0.5 rounded">Database</span>
                 <span>SQL • PostgreSQL • Relational Schemas</span>
               </button>
             </li>
             <li>
-              <button onclick="setDomain(activeDomain, 'MY PROJECT')" class="footer-link text-slate-600 hover:text-indigo-600 transition flex items-center gap-2 text-left w-full cursor-pointer">
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">Projects</span>
+              <button onclick="setDomain(activeDomain, 'MY PROJECT')" class="footer-link text-slate-600 transition flex items-center gap-2 text-left w-full cursor-pointer">
+                <span class="footer-roadmap-pill footer-pill-projects text-[10px] font-mono font-bold px-2 py-0.5 rounded">Projects</span>
                 <span>Capstone 1 to 4 • Instant .Zip Archives</span>
               </button>
             </li>
           </ul>
         </div>
 
-        <!-- Col 3 (3 Cols): Developer Capabilities & Quick Jump -->
+        <!-- Col 3 (3 Cols): Task Capabilities & Quick Jump -->
         <div class="md:col-span-3 space-y-3">
           <h4 class="text-xs font-bold font-mono uppercase tracking-wider text-slate-800 footer-title flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-            Developer Hub
+            Task
           </h4>
           <div class="space-y-2.5 text-xs text-slate-500">
             <div class="flex items-center gap-2">
-              <span class="text-slate-400">⚡</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
               <span>100% Offline Compatible</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-slate-400">📦</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
               <span>In-Browser Client ZIP Engine</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-slate-400">💻</span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2" stroke-width="2" />
+                <line x1="2" y1="20" x2="22" y2="20" stroke-width="2" stroke-linecap="round" />
+              </svg>
               <span>Direct GitHub Code Previews</span>
             </div>
             <div class="pt-1.5">
@@ -336,7 +372,7 @@
       <!-- Bottom Divider & Copyright Bar -->
       <div class="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p class="text-center sm:text-left">
-          © 2026 <span class="font-extrabold text-slate-800">DevTask HUB</span> • Designed & Developed with precision by <span class="font-extrabold" style="color: var(--track-primary)">Smart Surya</span>
+          © 2026 <span class="font-extrabold text-slate-800">DevTask TASK</span> • Designed & Developed with precision by <span class="font-extrabold" style="color: var(--track-primary)">Smart Surya</span>
         </p>
 
         <!-- Tech Stack Pill Badges -->
@@ -533,6 +569,7 @@
 
 
     function setDomain(domainKey, defaultModule) {
+      const prevDomain = activeDomain;
       activeDomain = domainKey;
       activeModule = defaultModule || PORTAL_DATA[domainKey].modules[0];
       try {
@@ -543,25 +580,202 @@
       // Update Body Track Attribute for Dynamic CSS Themes
       document.body.setAttribute('data-track', domainKey);
 
-      // Update Segmented Nav Buttons
+      // Update Liquid Glass Nav Buttons
       ['frontend', 'backend', 'database'].forEach(key => {
         const btn = document.getElementById(`nav-${key}`);
-        const icon = btn.querySelector('.nav-icon');
-        if (key === domainKey) {
-          btn.className = 'segmented-btn active px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 text-slate-900';
-          if (icon) {
-            icon.classList.remove('text-slate-400');
-          }
-        } else {
-          btn.className = 'segmented-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/50';
-          if (icon) {
-            icon.classList.add('text-slate-400');
-          }
-        }
+        if (!btn) return;
+        const isActive = key === domainKey;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
+      updateLiquidNavIndicator(_liquidNavInitialized && prevDomain !== domainKey, prevDomain, domainKey);
+      _liquidNavInitialized = true;
 
       renderModuleSelector();
       updateUI();
+    }
+
+    let _liquidNavInitialized = false;
+    let _liquidNavAnimations = [];
+    let _liquidNavTimers = [];
+
+    function clearLiquidDroplets() {
+      _liquidNavAnimations.forEach(anim => {
+        try { anim.cancel(); } catch (e) {}
+      });
+      _liquidNavAnimations = [];
+      _liquidNavTimers.forEach(t => clearTimeout(t));
+      _liquidNavTimers = [];
+      const gooLayer = document.getElementById('liquidGooLayer');
+      if (gooLayer) gooLayer.innerHTML = '';
+    }
+
+    function updateLiquidNavIndicator(animate, fromKey, toKey) {
+      const nav = document.querySelector('.liquid-glass-nav');
+      const indicator = document.getElementById('liquidNavIndicator');
+      const gooLayer = document.getElementById('liquidGooLayer');
+      const activeBtn = nav ? nav.querySelector('.segmented-btn.active') : null;
+      if (!nav || !indicator || !activeBtn) return;
+
+      const d = activeBtn.offsetHeight;
+      const x = activeBtn.offsetLeft + (activeBtn.offsetWidth - d) / 2;
+      const y = activeBtn.offsetTop;
+
+      if (!animate || !fromKey || !toKey || fromKey === toKey || !gooLayer) {
+        clearLiquidDroplets();
+        indicator.style.transition = 'none';
+        indicator.style.width = `${d}px`;
+        indicator.style.height = `${d}px`;
+        indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+        indicator.style.opacity = '1';
+        indicator.offsetHeight;
+        indicator.style.transition = '';
+        return;
+      }
+
+      const fromBtn = document.getElementById(`nav-${fromKey}`);
+      if (!fromBtn) {
+        updateLiquidNavIndicator(false);
+        return;
+      }
+
+      clearLiquidDroplets();
+
+      const d0 = fromBtn.offsetHeight;
+      const startCenter = fromBtn.offsetLeft + fromBtn.offsetWidth / 2;
+      const startTopCenter = fromBtn.offsetTop + d0 / 2;
+      const endCenter = activeBtn.offsetLeft + activeBtn.offsetWidth / 2;
+      const endTopCenter = activeBtn.offsetTop + d / 2;
+      const dir = endCenter >= startCenter ? 1 : -1;
+      const distance = Math.abs(endCenter - startCenter);
+
+      // Phase 1: Origin round glass sphere pinches & breaks apart into liquid droplets
+      const originSize = d0 * 0.88;
+      const originGhost = document.createElement('span');
+      originGhost.className = 'liquid-droplet-core';
+      originGhost.style.width = `${originSize}px`;
+      originGhost.style.height = `${originSize}px`;
+      originGhost.style.left = `${startCenter - originSize / 2}px`;
+      originGhost.style.top = `${startTopCenter - originSize / 2}px`;
+      gooLayer.appendChild(originGhost);
+
+      const ghostAnim = originGhost.animate([
+        { transform: 'scale(1, 1)', opacity: 0.92 },
+        { transform: `translate(${dir * 8}px, 0) scale(0.7, 0.84)`, opacity: 0.72, offset: 0.35 },
+        { transform: `translate(${dir * 16}px, 0) scale(0.24, 0.45)`, opacity: 0 }
+      ], {
+        duration: 420,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        fill: 'forwards'
+      });
+      _liquidNavAnimations.push(ghostAnim);
+
+      // Hide crisp glass sphere briefly, then swell & coalesce as droplets arrive
+      indicator.style.transition = 'none';
+      indicator.style.width = `${d}px`;
+      indicator.style.height = `${d}px`;
+      indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(0.22)`;
+      indicator.style.opacity = '0';
+      indicator.offsetHeight;
+
+      // Phase 2: Staggered liquid bubbles break off one by one and travel across
+      const bubbles = [
+        { size: 22, delay: 40,  dur: 620, yAmp: -5 },
+        { size: 15, delay: 130, dur: 640, yAmp: 6 },
+        { size: 25, delay: 220, dur: 660, yAmp: -4 },
+        { size: 13, delay: 320, dur: 650, yAmp: 5 },
+        { size: 19, delay: 420, dur: 640, yAmp: -6 },
+        { size: 11, delay: 520, dur: 610, yAmp: 4 }
+      ];
+
+      bubbles.forEach((b, idx) => {
+        const drop = document.createElement('span');
+        drop.className = 'liquid-droplet-bubble';
+        drop.style.width = `${b.size}px`;
+        drop.style.height = `${b.size}px`;
+        const topPx = startTopCenter - b.size / 2;
+        const startLeft = startCenter - b.size / 2 + (dir * (idx % 2 === 0 ? 4 : -4));
+        const travelX = (endCenter - b.size / 2) - startLeft;
+        const travelY = (endTopCenter - b.size / 2) - topPx;
+        drop.style.left = `${startLeft}px`;
+        drop.style.top = `${topPx}px`;
+        drop.style.opacity = '0';
+        gooLayer.appendChild(drop);
+
+        const stretchX = distance > 110 ? 1.32 : 1.18;
+        const anim = drop.animate([
+          { transform: 'translate3d(0, 0, 0) scale(0.45)', opacity: 0 },
+          { transform: `translate3d(${travelX * 0.14}px, ${travelY * 0.14 + b.yAmp * 0.7}px, 0) scale(${stretchX}, 0.84)`, opacity: 0.95, offset: 0.18 },
+          { transform: `translate3d(${travelX * 0.52}px, ${travelY * 0.52 - b.yAmp}px, 0) scale(${stretchX * 1.04}, 0.82)`, opacity: 0.98, offset: 0.52 },
+          { transform: `translate3d(${travelX * 0.86}px, ${travelY * 0.86 + b.yAmp * 0.5}px, 0) scale(0.95, 1.05)`, opacity: 0.88, offset: 0.84 },
+          { transform: `translate3d(${travelX}px, ${travelY}px, 0) scale(0.35)`, opacity: 0 }
+        ], {
+          duration: b.dur,
+          delay: b.delay,
+          easing: 'cubic-bezier(0.25, 0.8, 0.3, 1)',
+          fill: 'forwards'
+        });
+        _liquidNavAnimations.push(anim);
+      });
+
+      // Destination receiving round goo core that absorbs each incoming bubble
+      const targetSize = d * 0.9;
+      const targetCore = document.createElement('span');
+      targetCore.className = 'liquid-droplet-core';
+      targetCore.style.width = `${targetSize}px`;
+      targetCore.style.height = `${targetSize}px`;
+      targetCore.style.left = `${endCenter - targetSize / 2}px`;
+      targetCore.style.top = `${endTopCenter - targetSize / 2}px`;
+      targetCore.style.opacity = '0';
+      gooLayer.appendChild(targetCore);
+
+      const coreAnim = targetCore.animate([
+        { transform: 'scale(0.22, 0.35)', opacity: 0 },
+        { transform: 'scale(0.45, 0.62)', opacity: 0.55, offset: 0.38 },
+        { transform: 'scale(0.84, 0.94)', opacity: 0.85, offset: 0.72 },
+        { transform: 'scale(1.04, 0.97)', opacity: 0.45, offset: 0.88 },
+        { transform: 'scale(1, 1)', opacity: 0 }
+      ], {
+        duration: 760,
+        delay: 420,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards'
+      });
+      _liquidNavAnimations.push(coreAnim);
+
+      // Phase 3: Crisp Round Liquid Glass sphere inflates smoothly as droplets merge
+      const indicatorAnim = indicator.animate([
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.28, 0.45)`, opacity: 0 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.62, 0.78)`, opacity: 0.55, offset: 0.42 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(1.04, 0.96)`, opacity: 0.98, offset: 0.78 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.985, 1.015)`, opacity: 1, offset: 0.9 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(1, 1)`, opacity: 1 }
+      ], {
+        duration: 780,
+        delay: 420,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards'
+      });
+      _liquidNavAnimations.push(indicatorAnim);
+
+      const cleanupTimer = setTimeout(() => {
+        try { indicatorAnim.cancel(); } catch (e) {}
+        indicator.style.transition = 'none';
+        indicator.style.width = `${d}px`;
+        indicator.style.height = `${d}px`;
+        indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+        indicator.style.opacity = '1';
+        indicator.offsetHeight;
+        indicator.style.transition = '';
+        clearLiquidDroplets();
+      }, 1220);
+      _liquidNavTimers.push(cleanupTimer);
+    }
+
+    window.addEventListener('resize', () => updateLiquidNavIndicator(false));
+    window.addEventListener('load', () => updateLiquidNavIndicator(false));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateLiquidNavIndicator(false));
     }
 
     function setModule(moduleKey) {
@@ -616,14 +830,24 @@
       renderCards();
     }
 
+    const TRACK_BADGE_ICONS = {
+      frontend: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2" /><line x1="8" y1="21" x2="16" y2="21" stroke-width="2" stroke-linecap="round" /><line x1="12" y1="17" x2="12" y2="21" stroke-width="2" /></svg>`,
+      backend: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>`,
+      database: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" stroke-width="2" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" stroke-width="2" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" stroke-width="2" /></svg>`
+    };
+
     function updateUI() {
       const domain = PORTAL_DATA[activeDomain];
       document.getElementById('domain-badge-text').innerText = domain.name;
       document.getElementById('domain-badge-text').style.color = "var(--track-primary)";
-      document.getElementById('domain-pulse-dot').style.backgroundColor = "var(--track-primary)";
+      const dotEl = document.getElementById('domain-pulse-dot');
+      if (dotEl) {
+        dotEl.style.color = "var(--track-primary)";
+        dotEl.innerHTML = TRACK_BADGE_ICONS[activeDomain] || TRACK_BADGE_ICONS.frontend;
+      }
 
       const headingPrefix = activeModule.replace(/-TASKS?$/, '');
-      document.getElementById('domain-heading').innerHTML = `${headingPrefix} <span style="color: var(--track-primary)">Tasks</span>`;
+      document.getElementById('domain-heading').textContent = headingPrefix;
 
       renderCards();
     }
@@ -748,12 +972,15 @@
         }
 
         // 2. FOR ALL 9 STANDARD ROADMAP MODULES:
-        // Left top: Day X, Right top: Task, Action Buttons: .Zip File and Visit (Opens 2 options)
-        let rightBadgeText = 'Task';
-        if (activeModule === 'JAVASCRIPT-V24') rightBadgeText = 'JS Task';
-        else if (activeModule === 'HTML-V5') rightBadgeText = 'HTML Task';
-        else if (activeModule === 'CSS-V3') rightBadgeText = 'CSS Task';
-        else if (activeDomain === 'backend' || activeModule.includes('JAVA') || activeModule.includes('COLLECTIONS')) rightBadgeText = 'Java Task';
+        // Left top: Day X, Right top: TECH-TASK, Action Buttons: .Zip File and Visit (Opens 2 options)
+        let rightBadgeText = 'SQL-TASK';
+        if (activeModule === 'JAVASCRIPT-V24') rightBadgeText = 'JS-TASK';
+        else if (activeModule === 'HTML-V5') rightBadgeText = 'HTML-TASK';
+        else if (activeModule === 'CSS-V3') rightBadgeText = 'CSS-TASK';
+        else if (activeDomain === 'backend' || activeModule.includes('JAVA') || activeModule.includes('COLLECTIONS')) rightBadgeText = 'JAVA-TASK';
+        else if (activeModule === 'SQL-POSTGRES') rightBadgeText = 'SQL-TASK';
+        else if (activeModule === 'MONGODB-V7') rightBadgeText = 'MONGODB-TASK';
+        else if (activeModule === 'REDIS-V7') rightBadgeText = 'REDIS-TASK';
 
         const actionButtons = `
           <div class="pt-3 border-t border-slate-100 flex items-center justify-center gap-2.5 sm:gap-3">
