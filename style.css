@@ -367,6 +367,20 @@ body:not(.dark-mode)[data-track="database"] .liquid-glass-indicator {
   opacity: 1;
 }
 
+/* Light Mode Only: Card & Project hover top shade — 0% to 60% from left +3% color darkness */
+html:not(.dark-mode) body:not(.dark-mode) .portal-card::before,
+html:not(.dark-mode) body:not(.dark-mode)[data-track="frontend"] .portal-card::before {
+  background: linear-gradient(90deg, rgba(6, 44, 53, 0.99) 0%, rgba(14, 78, 93, 0.71) 60%, rgba(38, 126, 144, 0.35) 100%);
+}
+
+html:not(.dark-mode) body:not(.dark-mode)[data-track="backend"] .portal-card::before {
+  background: linear-gradient(90deg, rgba(42, 23, 15, 0.99) 0%, rgba(76, 48, 36, 0.71) 60%, rgba(125, 90, 74, 0.35) 100%);
+}
+
+html:not(.dark-mode) body:not(.dark-mode)[data-track="database"] .portal-card::before {
+  background: linear-gradient(90deg, rgba(43, 20, 43, 0.99) 0%, rgba(78, 41, 78, 0.71) 60%, rgba(124, 78, 124, 0.35) 100%);
+}
+
 .portal-card h3:hover {
   color: var(--track-primary) !important;
 }
@@ -937,6 +951,24 @@ html.dark-mode .portal-card:hover {
   box-shadow: 0 16px 36px -8px var(--track-glow), 0 6px 16px -3px rgba(0, 0, 0, 0.45);
 }
 
+/* Dark Mode Only: Card hover top bar — 35% from right side (65% to 100%) -28% darkness (-8% more) */
+body.dark-mode .portal-card::before,
+html.dark-mode .portal-card::before,
+body.dark-mode[data-track="frontend"] .portal-card::before,
+html.dark-mode body[data-track="frontend"] .portal-card::before {
+  background: linear-gradient(135deg, #05161A 0%, #0E4D5C 50%, #569CA9 65%, #60DFF3 100%);
+}
+
+body.dark-mode[data-track="backend"] .portal-card::before,
+html.dark-mode body[data-track="backend"] .portal-card::before {
+  background: linear-gradient(135deg, #1A0E08 0%, #3A2418 50%, #8D7E77 65%, #CFC2BD 100%);
+}
+
+body.dark-mode[data-track="database"] .portal-card::before,
+html.dark-mode body[data-track="database"] .portal-card::before {
+  background: linear-gradient(135deg, #190B19 0%, #2E1A2E 50%, #887188 65%, #D2A6D2 100%);
+}
+
 /* Dark Mode Card Typography */
 body.dark-mode .portal-card h3,
 html.dark-mode .portal-card h3 {
@@ -1249,6 +1281,15 @@ html.dark-mode .portal-card span.font-mono.bg-slate-100\/90 {
   background-color: rgba(30, 41, 59, 0.9) !important;
   color: #CBD5E1 !important;
   border-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+/* Dark Mode Only: Project & Task card header badges (Project 1 / Day 1 & Project / Task) pure white text */
+body.dark-mode .portal-card .track-day-badge,
+html.dark-mode .portal-card .track-day-badge,
+body.dark-mode .portal-card span.rounded-full.font-mono.bg-slate-100\/90,
+html.dark-mode .portal-card span.rounded-full.font-mono.bg-slate-100\/90 {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 /* Dark Mode Action Buttons (Richer/Darker Original Colors + Unique Live-Style 135deg Glassy Hover) */
