@@ -578,164 +578,152 @@ body:not(.dark-mode)[data-track="database"] .btn-track-action:hover {
 ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
 /* ==========================================================================
-   Liquid Glass Capsule Theme Switcher (3D Glassy Lens + Black Moon)
+   Navbar Far-Right Corner Hanging Round Globe Clear Glass Bulb (+15% Scaled)
    ========================================================================== */
-.theme-capsule-switch {
-  position: relative;
-  z-index: 30;
-  width: 70px;
-  height: 24px;
-  background: linear-gradient(180deg, rgba(203, 213, 225, 0.72) 0%, rgba(241, 245, 249, 0.88) 100%);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 9999px;
-  padding: 0 8px;
+.theme-bulb-switch {
+  position: absolute;
+  top: 2px;
+  right: 10px;
+  z-index: 40;
+  width: 40px;
+  height: 68px;
+  padding: 0;
+  background: transparent;
+  border: none;
   display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: center;
   cursor: pointer;
   outline: none;
   overflow: visible;
-  transition: background 0.38s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-  box-shadow:
-    inset 0 1.5px 3px rgba(15, 23, 42, 0.14),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.95),
-    0 4px 14px rgba(15, 23, 42, 0.1);
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.theme-capsule-switch:hover {
-  box-shadow:
-    inset 0 1.5px 3px rgba(15, 23, 42, 0.16),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.95),
-    0 6px 18px rgba(15, 23, 42, 0.16);
+@media (min-width: 640px) {
+  .theme-bulb-switch {
+    right: 13px;
+  }
 }
 
-/* Track Text Labels ("Dark" / "Light") */
-.theme-label {
+.bulb-pendant {
   position: relative;
-  z-index: 1;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  pointer-events: none;
-  transition: opacity 0.28s ease, color 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.theme-label-dark {
-  color: rgba(255, 255, 255, 0.68);
-  opacity: 0;
+.theme-bulb-switch:hover .bulb-pendant {
+  transform: rotate(-5deg) translateY(1px);
 }
 
-.theme-label-light {
-  color: #334155;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
-  opacity: 1;
+.theme-bulb-switch:active .bulb-pendant {
+  transform: scale(0.95) translateY(2px);
 }
 
-.theme-capsule-switch.dark .theme-label-dark {
-  opacity: 1;
+/* Natural Hanging Cord Attached to Navbar Corner Rim */
+.bulb-cord-svg {
+  width: 11px;
+  height: 15px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.25));
 }
 
-.theme-capsule-switch.dark .theme-label-light {
-  opacity: 0;
+@media (max-width: 639px) {
+  .bulb-cord-svg {
+    height: 11px;
+  }
 }
 
-/* Overhanging 3D Translucent Liquid Glass Lens Knob */
-.theme-switch-knob {
-  position: absolute;
-  top: -4px;
-  left: -3px;
-  width: 36px;
-  height: 32px;
-  border-radius: 9999px;
+/* +15% Scaled Round Globe Clear Glass Bulb (37px wide x 46px tall) */
+.bulb-body-wrap {
+  position: relative;
+  width: 37px;
+  height: 46px;
+  margin-top: -1px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.42) 52%, rgba(255, 255, 255, 0.78) 100%);
-  backdrop-filter: blur(14px) saturate(190%) brightness(1.08);
-  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.08);
-  border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow:
-    0 6px 16px rgba(15, 23, 42, 0.18),
-    0 0 14px rgba(255, 255, 255, 0.75),
-    inset 0 2px 3px rgba(255, 255, 255, 1),
-    inset 0 -2px 5px rgba(148, 163, 184, 0.32);
-  transition: transform 0.42s cubic-bezier(0.32, 1.24, 0.5, 1), background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
-  z-index: 2;
-  overflow: hidden;
 }
 
-.theme-switch-knob::before {
-  content: "";
+.bulb-realistic-svg {
+  width: 37px;
+  height: 46px;
+  display: block;
+  overflow: visible;
+  filter:
+    drop-shadow(0 5px 10px rgba(15, 23, 42, 0.16))
+    drop-shadow(0 0 15px rgba(251, 191, 36, 0.72))
+    drop-shadow(0 0 24px rgba(245, 158, 11, 0.45));
+  transition: filter 0.35s ease;
+}
+
+.bulb-glass-shell {
+  fill: url(#glassLightGrad);
+  transition: fill 0.35s ease;
+}
+
+/* Dark Mode: Clear Crystal Glass Bulb with Pure Black Moon Inside */
+.theme-bulb-switch.dark .bulb-cord-svg {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+}
+
+.theme-bulb-switch.dark .bulb-realistic-svg {
+  filter:
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.34));
+}
+
+.theme-bulb-switch.dark .bulb-glass-shell {
+  fill: url(#glassDarkGrad);
+}
+
+/* Centered Sun / Black Moon Icon inside the Round Glass Globe */
+.bulb-icon-slot {
   position: absolute;
-  top: 2px;
-  left: 12%;
-  right: 12%;
-  height: 45%;
-  border-radius: 9999px 9999px 50% 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.08) 100%);
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
-.theme-switch-knob::after {
-  content: "";
-  position: absolute;
-  bottom: 2px;
-  left: 20%;
-  right: 20%;
-  height: 18%;
-  border-radius: 9999px;
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.55) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-/* When in dark mode: Crystal Liquid Glass Knob slides right with Black Moon */
-.theme-capsule-switch.dark .theme-switch-knob {
-  transform: translateX(40px);
-  background:
-    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.88) 0%, rgba(203, 213, 225, 0.46) 54%, rgba(248, 250, 252, 0.68) 100%);
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 8px 20px -2px rgba(0, 0, 0, 0.55),
-    0 0 14px rgba(255, 255, 255, 0.28),
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 5px rgba(100, 116, 139, 0.32);
-}
-
-/* Icons inside the Liquid Glass Knob */
 .theme-knob-icon {
   position: absolute;
   z-index: 2;
-  width: 13.5px;
-  height: 13.5px;
+  width: 17px;
+  height: 17px;
   transition: opacity 0.26s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
 }
 
 .knob-sun {
   color: #D97706;
-  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.45));
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.85));
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
 
 .knob-moon {
-  color: #090D16;
-  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.45));
+  color: #000000;
+  filter: drop-shadow(0 0.5px 1px rgba(255, 255, 255, 0.6));
   opacity: 0;
   transform: scale(0.6) rotate(-35deg);
 }
 
-.theme-capsule-switch.dark .knob-sun {
+.theme-bulb-switch.dark .knob-sun {
   opacity: 0;
   transform: scale(0.6) rotate(40deg);
 }
 
-.theme-capsule-switch.dark .knob-moon {
+.theme-bulb-switch.dark .knob-moon {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
@@ -791,7 +779,7 @@ html.dark-mode body {
 
 body.dark-mode::before,
 html.dark-mode body::before {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.064) 1px, transparent 1px);
 }
 
 /* Dark Mode Floating Glass Navbar */
@@ -815,8 +803,12 @@ html.dark-mode .brand-logo-frame {
 }
 
 body.dark-mode header span.text-slate-900,
-html.dark-mode header span.text-slate-900 {
-  color: #F8FAFC !important;
+html.dark-mode header span.text-slate-900,
+body.dark-mode footer span.text-slate-900,
+html.dark-mode footer span.text-slate-900,
+body.dark-mode .brand-ev-text,
+html.dark-mode .brand-ev-text {
+  color: #FFFFFF !important;
 }
 
 /* Dark Mode Liquid Glass Dock Navigation (No Long Outer Capsule, Round Liquid Sphere) */
@@ -923,23 +915,11 @@ html.dark-mode .segmented-btn.active .nav-icon {
   filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.35));
 }
 
-/* Dark Mode Capsule Theme Switch (Smoked Glass Track) */
-.theme-capsule-switch.dark,
-body.dark-mode .theme-capsule-switch,
-html.dark-mode .theme-capsule-switch {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.68) 100%);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1.5px 4px rgba(0, 0, 0, 0.65),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.14),
-    0 6px 18px rgba(0, 0, 0, 0.42);
-}
-
-body.dark-mode .theme-capsule-switch:hover,
-html.dark-mode .theme-capsule-switch:hover {
-  border-color: rgba(255, 255, 255, 0.34);
+/* Dark Mode Hanging Bulb Theme Switch (No Outer Capsule, Pure Hanging Bulb) */
+.theme-bulb-switch.dark,
+body.dark-mode .theme-bulb-switch,
+html.dark-mode .theme-bulb-switch {
+  background: transparent;
 }
 
 /* Dark Mode Cards */
@@ -1382,6 +1362,18 @@ html.dark-mode footer.site-footer {
 body.dark-mode footer .footer-title,
 html.dark-mode footer .footer-title {
   color: #F8FAFC !important;
+}
+
+body.dark-mode .footer-by-text,
+html.dark-mode .footer-by-text {
+  color: #3B82F6 !important;
+}
+
+body.dark-mode .footer-copyright-lead,
+body.dark-mode .footer-copyright-brand,
+html.dark-mode .footer-copyright-lead,
+html.dark-mode .footer-copyright-brand {
+  color: #FFFFFF !important;
 }
 
 body.dark-mode footer .footer-link,
