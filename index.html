@@ -55,7 +55,7 @@
 </head>
 <body data-track="frontend" class="antialiased flex flex-col min-h-screen relative dark-mode">
 
-  <!-- SVG Gooey Metaball Filter for Liquid Bubble Navigation -->
+  <!-- SVG Gooey Metaball Filter & Logo-Shaped Clip Paths for Liquid Bubble Navigation -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
     <defs>
       <filter id="liquid-bubble-goo">
@@ -67,6 +67,21 @@
           0 0 0 20 -8" result="goo" />
         <feComposite in="SourceGraphic" in2="goo" operator="atop" />
       </filter>
+
+      <!-- Frontend: Monitor / System Liquid Silhouette -->
+      <clipPath id="liquid-shape-frontend" clipPathUnits="objectBoundingBox">
+        <path d="M 0.14 0.06 Q 0.50 0.04 0.86 0.06 Q 0.95 0.06 0.95 0.15 L 0.95 0.70 Q 0.95 0.79 0.85 0.79 L 0.60 0.79 Q 0.57 0.79 0.57 0.84 L 0.58 0.87 Q 0.58 0.89 0.66 0.90 Q 0.74 0.91 0.74 0.935 Q 0.74 0.96 0.66 0.96 L 0.34 0.96 Q 0.26 0.96 0.26 0.935 Q 0.26 0.91 0.34 0.90 Q 0.42 0.89 0.42 0.87 L 0.43 0.84 Q 0.43 0.79 0.40 0.79 L 0.15 0.79 Q 0.05 0.79 0.05 0.70 L 0.05 0.15 Q 0.05 0.06 0.14 0.06 Z" />
+      </clipPath>
+
+      <!-- Core Java: Coffee Cup + Handle Liquid Silhouette -->
+      <clipPath id="liquid-shape-backend" clipPathUnits="objectBoundingBox">
+        <path clip-rule="evenodd" d="M 0.09 0.12 Q 0.405 0.07 0.72 0.12 Q 0.76 0.13 0.76 0.19 L 0.76 0.25 C 0.93 0.24 0.98 0.35 0.98 0.49 C 0.98 0.63 0.92 0.72 0.75 0.71 C 0.72 0.84 0.63 0.93 0.49 0.95 L 0.32 0.95 C 0.17 0.93 0.08 0.83 0.06 0.63 L 0.05 0.19 Q 0.05 0.13 0.09 0.12 Z M 0.76 0.34 L 0.75 0.63 C 0.87 0.63 0.90 0.57 0.90 0.49 C 0.90 0.41 0.87 0.34 0.76 0.34 Z" />
+      </clipPath>
+
+      <!-- Database: 3D Cylinder Liquid Silhouette -->
+      <clipPath id="liquid-shape-database" clipPathUnits="objectBoundingBox">
+        <path d="M 0.11 0.20 C 0.11 0.06 0.89 0.06 0.89 0.20 L 0.89 0.79 C 0.89 0.94 0.11 0.94 0.11 0.79 L 0.11 0.20 Z" />
+      </clipPath>
     </defs>
   </svg>
 
@@ -118,8 +133,37 @@
           <nav class="segmented-control liquid-glass-nav relative z-30 shrink-0" aria-label="Track navigation">
             <!-- Gooey Metaball Liquid Droplets Layer -->
             <div id="liquidGooLayer" class="liquid-goo-layer" aria-hidden="true"></div>
-            <!-- Sliding Liquid Glass Lens/Droplet -->
-            <span id="liquidNavIndicator" class="liquid-glass-indicator" aria-hidden="true"></span>
+            <!-- Sliding Liquid Glass Lens/Droplet (Morphs to Active Logo Silhouette) -->
+            <span id="liquidNavIndicator" class="liquid-glass-indicator" data-shape="frontend" aria-hidden="true">
+              <span class="liquid-glass-body">
+                <span id="liquidFillPrimary" class="liquid-fill-layer liquid-fill-primary"></span>
+                <span id="liquidFillSecondary" class="liquid-fill-layer liquid-fill-secondary"></span>
+              </span>
+              <svg class="liquid-glass-rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Frontend Monitor Rim -->
+                <g class="rim-group rim-frontend">
+                  <path class="rim-outline" d="M 14 6 Q 50 4 86 6 Q 95 6 95 15 L 95 70 Q 95 79 85 79 L 60 79 Q 57 79 57 84 L 58 87 Q 58 89 66 90 Q 74 91 74 93.5 Q 74 96 66 96 L 34 96 Q 26 96 26 93.5 Q 26 91 34 90 Q 42 89 42 87 L 43 84 Q 43 79 40 79 L 15 79 Q 5 79 5 70 L 5 15 Q 5 6 14 6 Z" />
+                  <path class="rim-specular" d="M 14 8.5 Q 50 6.5 86 8.5" />
+                  <path class="rim-detail" d="M 14 75.5 Q 50 76.5 86 75.5" />
+                  <path class="rim-bottom" d="M 33 93.5 L 67 93.5" />
+                </g>
+                <!-- Core Java Coffee Cup Rim -->
+                <g class="rim-group rim-backend">
+                  <path class="rim-outline" fill-rule="evenodd" d="M 9 12 Q 40.5 7 72 12 Q 76 13 76 19 L 76 25 C 93 24 98 35 98 49 C 98 63 92 72 75 71 C 72 84 63 93 49 95 L 32 95 C 17 93 8 83 6 63 L 5 19 Q 5 13 9 12 Z M 76 34 L 75 63 C 87 63 90 57 90 49 C 90 41 87 34 76 34 Z" />
+                  <path class="rim-specular" d="M 12 14 Q 40.5 9.5 69 14" />
+                  <path class="rim-detail" d="M 11 17.5 Q 40.5 23 70 17.5" />
+                  <path class="rim-bottom" d="M 28 92.5 L 53 92.5" />
+                </g>
+                <!-- Database Cylinder Rim -->
+                <g class="rim-group rim-database">
+                  <path class="rim-outline" d="M 11 20 C 11 6 89 6 89 20 L 89 79 C 89 94 11 94 11 79 L 11 20 Z" />
+                  <path class="rim-specular" d="M 16 16 C 28 9.5 72 9.5 84 16" />
+                  <path class="rim-detail" d="M 13 21.5 C 29 30 71 30 87 21.5" />
+                  <path class="rim-detail-soft" d="M 13 51 C 29 58 71 58 87 51" />
+                  <path class="rim-bottom" d="M 22 86.5 C 36 91.5 64 91.5 78 86.5" />
+                </g>
+              </svg>
+            </span>
 
             <!-- Frontend Tab -->
             <button id="nav-frontend" type="button" onclick="setDomain('frontend', 'HTML-V5')" class="segmented-btn active">
@@ -701,24 +745,53 @@
       _liquidNavTimers = [];
       const gooLayer = document.getElementById('liquidGooLayer');
       if (gooLayer) gooLayer.innerHTML = '';
+      const fillPrimary = document.getElementById('liquidFillPrimary');
+      const fillSecondary = document.getElementById('liquidFillSecondary');
+      if (fillPrimary) {
+        fillPrimary.style.clipPath = 'inset(0 0 0 0)';
+        fillPrimary.style.opacity = '1';
+      }
+      if (fillSecondary) {
+        fillSecondary.style.clipPath = 'inset(0 0 0 0)';
+        fillSecondary.style.opacity = '0';
+      }
+    }
+
+    const LIQUID_SHAPE_METRICS = {
+      frontend: { wScale: 1.12, hScale: 0.93, xOffsetScale: 0,    yOffsetScale: 0 },
+      backend:  { wScale: 1.17, hScale: 0.98, xOffsetScale: 0.11, yOffsetScale: 0 },
+      database: { wScale: 1.03, hScale: 1.00, xOffsetScale: 0,    yOffsetScale: 0 }
+    };
+
+    function getLiquidShapeBox(activeBtn, trackKey) {
+      const d = activeBtn.offsetHeight;
+      const m = LIQUID_SHAPE_METRICS[trackKey] || LIQUID_SHAPE_METRICS.frontend;
+      const w = Math.round(d * m.wScale);
+      const h = Math.round(d * m.hScale);
+      const x = Math.round(activeBtn.offsetLeft + (activeBtn.offsetWidth - w) / 2 + d * m.xOffsetScale);
+      const y = Math.round(activeBtn.offsetTop + (d - h) / 2 + d * m.yOffsetScale);
+      return { d, w, h, x, y };
     }
 
     function updateLiquidNavIndicator(animate, fromKey, toKey) {
       const nav = document.querySelector('.liquid-glass-nav');
       const indicator = document.getElementById('liquidNavIndicator');
       const gooLayer = document.getElementById('liquidGooLayer');
+      const fillPrimary = document.getElementById('liquidFillPrimary');
+      const fillSecondary = document.getElementById('liquidFillSecondary');
       const activeBtn = nav ? nav.querySelector('.segmented-btn.active') : null;
       if (!nav || !indicator || !activeBtn) return;
 
-      const d = activeBtn.offsetHeight;
-      const x = activeBtn.offsetLeft + (activeBtn.offsetWidth - d) / 2;
-      const y = activeBtn.offsetTop;
+      const shapeKey = toKey || activeDomain || 'frontend';
+      indicator.setAttribute('data-shape', shapeKey);
+
+      const { d, w, h, x, y } = getLiquidShapeBox(activeBtn, shapeKey);
 
       if (!animate || !fromKey || !toKey || fromKey === toKey || !gooLayer) {
         clearLiquidDroplets();
         indicator.style.transition = 'none';
-        indicator.style.width = `${d}px`;
-        indicator.style.height = `${d}px`;
+        indicator.style.width = `${w}px`;
+        indicator.style.height = `${h}px`;
         indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
         indicator.style.opacity = '1';
         indicator.offsetHeight;
@@ -742,8 +815,8 @@
       const dir = endCenter >= startCenter ? 1 : -1;
       const distance = Math.abs(endCenter - startCenter);
 
-      // Phase 1: Origin round glass sphere pinches & breaks apart into liquid droplets
-      const originSize = d0 * 0.88;
+      // Phase 1: Origin glass bubble pinches & breaks apart into liquid droplets
+      const originSize = d0 * 0.78;
       const originGhost = document.createElement('span');
       originGhost.className = 'liquid-droplet-core';
       originGhost.style.width = `${originSize}px`;
@@ -753,32 +826,38 @@
       gooLayer.appendChild(originGhost);
 
       const ghostAnim = originGhost.animate([
-        { transform: 'scale(1, 1)', opacity: 0.92 },
-        { transform: `translate(${dir * 8}px, 0) scale(0.7, 0.84)`, opacity: 0.72, offset: 0.35 },
+        { transform: 'scale(1, 1)', opacity: 0.9 },
+        { transform: `translate(${dir * 8}px, 0) scale(0.7, 0.84)`, opacity: 0.68, offset: 0.35 },
         { transform: `translate(${dir * 16}px, 0) scale(0.24, 0.45)`, opacity: 0 }
       ], {
-        duration: 420,
+        duration: 600,
         easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
         fill: 'forwards'
       });
       _liquidNavAnimations.push(ghostAnim);
 
-      // Hide crisp glass sphere briefly, then swell & coalesce as droplets arrive
+      // Prepare target glass container & directional fill layers
       indicator.style.transition = 'none';
-      indicator.style.width = `${d}px`;
-      indicator.style.height = `${d}px`;
-      indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(0.22)`;
+      indicator.style.width = `${w}px`;
+      indicator.style.height = `${h}px`;
+      indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(0.92)`;
       indicator.style.opacity = '0';
+      if (fillPrimary) {
+        fillPrimary.style.opacity = '0';
+      }
+      if (fillSecondary) {
+        fillSecondary.style.opacity = '0';
+      }
       indicator.offsetHeight;
 
-      // Phase 2: Staggered liquid bubbles break off one by one and travel across
+      // Phase 2: Staggered liquid bubbles travel across
       const bubbles = [
-        { size: 22, delay: 40,  dur: 620, yAmp: -5 },
-        { size: 15, delay: 130, dur: 640, yAmp: 6 },
-        { size: 25, delay: 220, dur: 660, yAmp: -4 },
-        { size: 13, delay: 320, dur: 650, yAmp: 5 },
-        { size: 19, delay: 420, dur: 640, yAmp: -6 },
-        { size: 11, delay: 520, dur: 610, yAmp: 4 }
+        { size: 16, delay: 65,  dur: 920, yArc: 6, targetYOffset: h * 0.24 },
+        { size: 11, delay: 190, dur: 950, yArc: 9, targetYOffset: h * 0.14 },
+        { size: 18, delay: 320, dur: 980, yArc: 5, targetYOffset: h * 0.04 },
+        { size: 10, delay: 455, dur: 960, yArc: 8, targetYOffset: -h * 0.05 },
+        { size: 14, delay: 595, dur: 950, yArc: 6, targetYOffset: -h * 0.14 },
+        { size: 8,  delay: 740, dur: 920, yArc: 4, targetYOffset: -h * 0.20 }
       ];
 
       bubbles.forEach((b, idx) => {
@@ -789,20 +868,22 @@
         const topPx = startTopCenter - b.size / 2;
         const startLeft = startCenter - b.size / 2 + (dir * (idx % 2 === 0 ? 4 : -4));
         const travelX = (endCenter - b.size / 2) - startLeft;
-        const travelY = (endTopCenter - b.size / 2) - topPx;
+        const travelY = (endTopCenter + b.targetYOffset - b.size / 2) - topPx;
         drop.style.left = `${startLeft}px`;
         drop.style.top = `${topPx}px`;
         drop.style.opacity = '0';
         gooLayer.appendChild(drop);
 
-        const stretchX = distance > 110 ? 1.32 : 1.18;
-        const anim = drop.animate([
+        const stretchX = distance > 110 ? 1.28 : 1.15;
+        const keyframes = [
           { transform: 'translate3d(0, 0, 0) scale(0.45)', opacity: 0 },
-          { transform: `translate3d(${travelX * 0.14}px, ${travelY * 0.14 + b.yAmp * 0.7}px, 0) scale(${stretchX}, 0.84)`, opacity: 0.95, offset: 0.18 },
-          { transform: `translate3d(${travelX * 0.52}px, ${travelY * 0.52 - b.yAmp}px, 0) scale(${stretchX * 1.04}, 0.82)`, opacity: 0.98, offset: 0.52 },
-          { transform: `translate3d(${travelX * 0.86}px, ${travelY * 0.86 + b.yAmp * 0.5}px, 0) scale(0.95, 1.05)`, opacity: 0.88, offset: 0.84 },
+          { transform: `translate3d(${travelX * 0.16}px, ${travelY * 0.16 + b.yArc * 0.7}px, 0) scale(${stretchX}, 0.84)`, opacity: 0.94, offset: 0.2 },
+          { transform: `translate3d(${travelX * 0.54}px, ${travelY * 0.54 - b.yArc * 0.5}px, 0) scale(${stretchX * 1.02}, 0.84)`, opacity: 0.96, offset: 0.54 },
+          { transform: `translate3d(${travelX * 0.88}px, ${travelY * 0.88 + b.yArc * 0.4}px, 0) scale(0.94, 1.04)`, opacity: 0.84, offset: 0.84 },
           { transform: `translate3d(${travelX}px, ${travelY}px, 0) scale(0.35)`, opacity: 0 }
-        ], {
+        ];
+
+        const anim = drop.animate(keyframes, {
           duration: b.dur,
           delay: b.delay,
           easing: 'cubic-bezier(0.25, 0.8, 0.3, 1)',
@@ -811,57 +892,70 @@
         _liquidNavAnimations.push(anim);
       });
 
-      // Destination receiving round goo core that absorbs each incoming bubble
-      const targetSize = d * 0.9;
+      // Subtle receiving droplet core at arrival point
+      const targetSize = d * 0.54;
       const targetCore = document.createElement('span');
       targetCore.className = 'liquid-droplet-core';
       targetCore.style.width = `${targetSize}px`;
       targetCore.style.height = `${targetSize}px`;
       targetCore.style.left = `${endCenter - targetSize / 2}px`;
-      targetCore.style.top = `${endTopCenter - targetSize / 2}px`;
+      targetCore.style.top = `${endTopCenter + h * 0.24 - targetSize / 2}px`;
       targetCore.style.opacity = '0';
       gooLayer.appendChild(targetCore);
 
       const coreAnim = targetCore.animate([
-        { transform: 'scale(0.22, 0.35)', opacity: 0 },
-        { transform: 'scale(0.45, 0.62)', opacity: 0.55, offset: 0.38 },
-        { transform: 'scale(0.84, 0.94)', opacity: 0.85, offset: 0.72 },
-        { transform: 'scale(1.04, 0.97)', opacity: 0.45, offset: 0.88 },
-        { transform: 'scale(1, 1)', opacity: 0 }
+        { transform: 'scale(0.25)', opacity: 0 },
+        { transform: 'scale(0.85)', opacity: 0.6, offset: 0.45 },
+        { transform: 'scale(0.6)',  opacity: 0 }
       ], {
-        duration: 760,
-        delay: 420,
+        duration: 880,
+        delay: 470,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'forwards'
       });
       _liquidNavAnimations.push(coreAnim);
 
-      // Phase 3: Crisp Round Liquid Glass sphere inflates smoothly as droplets merge
-      const indicatorAnim = indicator.animate([
-        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.28, 0.45)`, opacity: 0 },
-        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.62, 0.78)`, opacity: 0.55, offset: 0.42 },
-        { transform: `translate3d(${x}px, ${y}px, 0) scale(1.04, 0.96)`, opacity: 0.98, offset: 0.78 },
-        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.985, 1.015)`, opacity: 1, offset: 0.9 },
-        { transform: `translate3d(${x}px, ${y}px, 0) scale(1, 1)`, opacity: 1 }
+      // Phase 3: Glass shell appears cleanly, then all shapes rise Bottom-to-Top
+      const shellAnim = indicator.animate([
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(0.92)`, opacity: 0 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(1.01)`, opacity: 1, offset: 0.45 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(1)`,    opacity: 1 }
       ], {
-        duration: 780,
-        delay: 420,
+        duration: 820,
+        delay: 380,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'forwards'
       });
-      _liquidNavAnimations.push(indicatorAnim);
+      _liquidNavAnimations.push(shellAnim);
+
+      const totalMs = 2020;
+
+      if (fillPrimary) {
+        fillPrimary.style.opacity = '1';
+        const fillAnim = fillPrimary.animate([
+          { clipPath: 'inset(100% 0 0 0)', opacity: 0.94 },
+          { clipPath: 'inset(64% 0 0 0)',  opacity: 0.98, offset: 0.36 },
+          { clipPath: 'inset(26% 0 0 0)',  opacity: 1,    offset: 0.72 },
+          { clipPath: 'inset(0% 0 0 0)',   opacity: 1 }
+        ], {
+          duration: 1450,
+          delay: 500,
+          easing: 'cubic-bezier(0.22, 0.95, 0.36, 1)',
+          fill: 'forwards'
+        });
+        _liquidNavAnimations.push(fillAnim);
+      }
 
       const cleanupTimer = setTimeout(() => {
-        try { indicatorAnim.cancel(); } catch (e) {}
+        clearLiquidDroplets();
         indicator.style.transition = 'none';
-        indicator.style.width = `${d}px`;
-        indicator.style.height = `${d}px`;
+        indicator.style.width = `${w}px`;
+        indicator.style.height = `${h}px`;
         indicator.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
         indicator.style.opacity = '1';
         indicator.offsetHeight;
         indicator.style.transition = '';
-        clearLiquidDroplets();
-      }, 1220);
+      }, totalMs);
       _liquidNavTimers.push(cleanupTimer);
     }
 
