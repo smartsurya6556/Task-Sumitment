@@ -90,15 +90,15 @@
   <div class="ambient-glow-2"></div>
 
   <!-- ================= TOP NAVIGATION BAR (PREMIUM FLOATING GLASS DOCK) ================= -->
-  <header class="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-    <div class="max-w-7xl mx-auto floating-nav relative z-[1] rounded-[44px] sm:rounded-full px-5 sm:px-7 py-3">
-      <div class="flex items-center justify-between gap-4 relative z-[1] pr-12 sm:pr-14">
+  <header class="sticky top-0 z-50 w-full px-2.5 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-1 sm:pb-2">
+    <div class="max-w-7xl mx-auto floating-nav relative z-[1] rounded-[22px] sm:rounded-full px-3.5 sm:px-7 py-2 sm:py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 relative z-[1] pr-0 sm:pr-14">
         
         <!-- Left: Brand Logo & Title (Iconic Terminal Code Prompt Style) -->
-        <div onclick="setDomain('frontend', 'HTML-V5')" class="flex items-center gap-3 cursor-pointer group select-none shrink-0 relative z-[1]">
+        <div onclick="setDomain('frontend', 'HTML-V5')" class="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none shrink-0 relative z-[1] pr-10 sm:pr-0">
           
           <!-- 'D' Emerald & Gold Logo Design -->
-          <div class="brand-logo-frame w-11 h-11 rounded-2xl shrink-0">
+          <div class="brand-logo-frame w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl shrink-0">
             <img src="assets/img/D-logo.png" alt="DevTask Logo" class="w-full h-full object-cover" />
           </div>
 
@@ -127,7 +127,7 @@
         </div>
 
         <!-- Center / Right: Segmented Dock Navigation & Theme Mode Switcher -->
-        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0 flex-wrap sm:flex-nowrap justify-end relative z-20">
+        <div class="flex items-center gap-2 sm:gap-3.5 shrink-0 w-full sm:w-auto justify-center sm:justify-end relative z-20">
           
           <!-- Track Liquid Glass Dock Navigation -->
           <nav class="segmented-control liquid-glass-nav relative z-30 shrink-0" aria-label="Track navigation">
@@ -332,16 +332,16 @@
   </header>
 
   <!-- ================= MAIN CONTENT WRAPPER ================= -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full space-y-6 relative z-10">
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 flex-1 w-full space-y-5 sm:space-y-6 relative z-10">
 
     <!-- ================= CONTROLLER PANEL ================= -->
-    <div class="portal-card p-6 sm:p-8 space-y-6">
+    <div class="portal-card p-3.5 sm:p-8 space-y-3.5 sm:space-y-6">
       
       <!-- Title & Smart Search Bar -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         
         <div>
-          <div class="flex items-center gap-2 mb-1.5">
+          <div class="flex items-center gap-2 mb-1 sm:mb-1.5">
             <span id="domain-pulse-dot" class="inline-flex items-center justify-center animate-pulse" style="color: var(--track-primary)">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2" />
@@ -349,11 +349,11 @@
                 <line x1="12" y1="17" x2="12" y2="21" stroke-width="2" />
               </svg>
             </span>
-            <span id="domain-badge-text" class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--track-primary)">
+            <span id="domain-badge-text" class="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--track-primary)">
               Frontend Development
             </span>
           </div>
-          <h1 id="domain-heading" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h1 id="domain-heading" class="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
             HTML-V5
           </h1>
         </div>
@@ -365,7 +365,7 @@
             id="search-input"
             oninput="handleSearch(this.value)"
             placeholder="Type Day 1-10 or Title Letters..."
-            class="w-full pl-9 pr-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400/20 focus:border-slate-400 transition"
+            class="w-full pl-9 pr-8 py-2 sm:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[13px] sm:text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-400/20 focus:border-slate-400 transition"
           />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -378,7 +378,7 @@
       </div>
 
       <!-- Dynamic 4-Module Switcher (3 Core Modules + 1 My Project for each Track) -->
-      <div id="module-selector-container" class="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-2 sm:gap-2.5">
+      <div id="module-selector-container" class="pt-3.5 sm:pt-5 border-t border-slate-100 flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto sm:overflow-visible no-scrollbar -mx-1 px-1 sm:mx-0 sm:px-0">
         <!-- Dynamically rendered 4 module buttons based on active track -->
       </div>
 
@@ -988,7 +988,7 @@
           : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200';
 
         html += `
-          <button onclick="setModule('${modKey}')" class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${activeClass}">
+          <button onclick="setModule('${modKey}')" class="shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 cursor-pointer ${activeClass}">
             ${iconSvg}
             <span>${modKey}</span>
           </button>
@@ -1116,7 +1116,7 @@
         // Left top: Project X, Right top: Project, Action Buttons: .Zip, Git, Live
         if (isProjectModule) {
           return `
-            <div class="portal-card card-animate p-5 flex flex-col justify-between h-full space-y-4" style="${animDelay}">
+            <div class="portal-card card-animate p-4 sm:p-5 flex flex-col justify-between h-full space-y-4" style="${animDelay}">
               
               <!-- Card Header: Left top = Project X, Right top = Project -->
               <div>
@@ -1148,9 +1148,9 @@
                   <span>Git</span>
                 </a>
 
-                <a href="${t.live || t.visit}" ${(t.live || t.visit || '').startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} title="Open Live Application" class="btn-track-action flex-1 max-w-[95px] sm:max-w-[105px] py-1.5 sm:py-2 px-2 rounded-xl font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm">
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                  <span>Live</span>
+                <a href="${t.live || t.visit}" ${(t.live || t.visit || '').startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} title="Open Live Application" class="btn-track-action flex-1 max-w-[95px] sm:max-w-[105px] py-1.5 sm:py-2 px-2 rounded-xl font-bold text-[13px] sm:text-[13.5px] leading-4 flex items-center justify-center gap-1.5 shadow-sm">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  <span aria-label="Live"><span aria-hidden="true">L<span class="raised-i">&#x0131;<svg class="raised-i-dot" viewBox="0 0 12 12" shape-rendering="geometricPrecision"><circle cx="6" cy="6" r="5.2" fill="currentColor"/></svg></span>ve</span></span>
                 </a>
               </div>
 
@@ -1178,18 +1178,18 @@
               <span>.Zip File</span>
             </a>
 
-            <button onclick="openViewChooser(${t.day}, '${t.title.replace(/'/g, "\\'")}', '${t.html || t.visit}', '${t.css || t.js || t.code || t.visit}', '${activeModule}', '${(t.git || '').replace(/'/g, "\\'")}')" title="Visit Options: Live Webpage or Source Code" class="btn-track-action flex-1 max-w-[125px] sm:max-w-[135px] py-1.5 sm:py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            <button onclick="openViewChooser(${t.day}, '${t.title.replace(/'/g, "\\'")}', '${t.html || t.visit}', '${t.css || t.js || t.code || t.visit}', '${activeModule}', '${(t.git || '').replace(/'/g, "\\'")}')" title="Visit Options: Live Webpage or Source Code" class="btn-track-action flex-1 max-w-[125px] sm:max-w-[135px] py-1.5 sm:py-2 px-3 rounded-xl font-bold text-[13.5px] sm:text-sm leading-4 flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
-              <span>Visit</span>
+              <span aria-label="Visit"><span aria-hidden="true">V<span class="raised-i">&#x0131;<svg class="raised-i-dot" viewBox="0 0 12 12" shape-rendering="geometricPrecision"><circle cx="6" cy="6" r="5.2" fill="currentColor"/></svg></span>s<span class="raised-i">&#x0131;<svg class="raised-i-dot" viewBox="0 0 12 12" shape-rendering="geometricPrecision"><circle cx="6" cy="6" r="5.2" fill="currentColor"/></svg></span>t</span></span>
             </button>
           </div>
         `;
 
         return `
-          <div class="portal-card card-animate p-5 flex flex-col justify-between h-full space-y-4" style="${animDelay}">
+          <div class="portal-card card-animate p-4 sm:p-5 flex flex-col justify-between h-full space-y-4" style="${animDelay}">
             
             <!-- Card Header: Left top = Day X, Right top = Task/JS Task -->
             <div>
